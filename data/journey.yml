@@ -4,6 +4,8 @@
   organization: "FHNW – University of Applied Sciences Northwestern Switzerland"
   period: "Feb 2026 – Jul 2026"
   type: experience
+  icon: science
+  image: "/assets/icons/fhnw.jpg"
   tags: [Multi-Agent Systems, Reinforcement Learning, RAG, LLMs, Python, Research]
   description: |
     Conducting my Bachelor thesis embedded in the KI-4-KMU research project, focused on
@@ -18,6 +20,8 @@
   organization: "Lead The Future Mentorship"
   period: "Sep 2025 – Present"
   type: activity
+  icon: star
+  image: "/assets/icons/lead_the_future.jpg"
   tags: [Mentorship, STEM, Leadership, Career Development]
   link: "https://leadthefuture.tech"
   description: |
@@ -32,6 +36,8 @@
   organization: "Linux Day"
   period: "Oct 2025"
   type: activity
+  icon: mic
+  image: "/assets/icons/fermolug_logo.jpg"
   tags: [Public Speaking, Open Source, AI Ethics, Linux Day]
   description: |
     Delivered a public talk at Linux Day — Italy's annual open-source community event —
@@ -45,6 +51,8 @@
   organization: "Silicon Valley Study Tour"
   period: "Aug 2025"
   type: activity
+  icon: flight
+  image: "/assets/icons/silicon_valley_study_tour_logo.jpg"
   tags: [Silicon Valley, Innovation, Networking, Tech Culture]
   description: |
     Participated in an immersive study tour through Silicon Valley, visiting leading
@@ -58,6 +66,8 @@
   organization: "Università di Camerino"
   period: "Apr 2025 – Sep 2025"
   type: experience
+  icon: code
+  image: "/assets/icons/unicam.jpg"
   tags: [PowerApps, Power Automate, SharePoint, CRM, Microsoft 365]
   description: |
     Built internal tools to digitize and manage university–company partnership agreements.
@@ -72,6 +82,7 @@
   organization: "Hackathon Valtellina / MIND Milano"
   period: "Jun 2025"
   type: award
+  icon: emoji_events
   tags: [Hackathon, Streamlit, MVP, Sports Tech, 1st Place]
   description: |
     Won first place in a competitive innovation hackathon by designing and presenting an
@@ -85,6 +96,7 @@
   organization: "Personal Project"
   period: "2025"
   type: project
+  icon: compress
   tags: [FastAPI, LLM, Context Compression, Python, Reverse Proxy, NLP]
   description: |
     Engineered a FastAPI reverse proxy that sits between any LLM client and its API,
@@ -99,6 +111,7 @@
   organization: "Personal Project"
   period: "2025"
   type: project
+  icon: record_voice_over
   tags: [Voice Cloning, TTS, Docker, NVIDIA CUDA, FastAPI, Qwen3, AI]
   description: |
     Built a production-ready voice cloning engine on top of the Qwen3-TTS model,
@@ -113,6 +126,7 @@
   organization: "Personal Project"
   period: "2025"
   type: project
+  icon: fact_check
   tags: [AI, Fact Checking, Transcription, LLM, RAG, Python]
   description: |
     Created an AI-powered tool that transcribes short-form video content and automatically
@@ -126,6 +140,7 @@
   organization: "Personal Project"
   period: "2025"
   type: project
+  icon: hub
   tags: [OpenAI, OpenRouter, Helicone, LLM Observability, TypeScript, SDK]
   description: |
     Developed an enriched interface for OpenAI's client SDK, adding seamless OpenRouter
@@ -139,6 +154,8 @@
   organization: "Hugging Face"
   period: "2025"
   type: activity
+  icon: workspace_premium
+  image: "/assets/icons/huggingface_logo.jpg"
   tags: [Hugging Face, AI Agents, MCP, Certification, LLM]
   description: |
     Completed the official Hugging Face Agents Course, covering the design and
@@ -152,6 +169,8 @@
   organization: "United Network Europa — IMUN Rome"
   period: "Oct 2024 – Nov 2024"
   type: activity
+  icon: groups
+  image: "/assets/icons/united_network_europa_logo.jpg"
   tags: [MUN, Leadership, Event Management, International Relations]
   description: |
     Returned to IMUN Rome — one of Italy's largest Model United Nations simulations —
@@ -165,6 +184,8 @@
   organization: "Università di Camerino (UNICAM)"
   period: "Sep 2023 – 2026"
   type: education
+  icon: school
+  image: "/assets/icons/unicam.jpg"
   tags: [Computer Science, AI, Software Engineering, UNICAM, Bachelor]
   description: |
     Enrolled in the Bachelor's degree in Computer Science and Digital Communication
@@ -178,13 +199,14 @@
   organization: "Global EEE — UAE Electric Vehicle Grand Prix"
   period: "Mar 2023"
   type: award
+  icon: emoji_events
+  image: "/assets/icons/abu_dhabi_EEE.jpg"
   tags: [Telemetry, Electric Vehicles, Embedded Systems, Competition, 3rd Place]
   description: |
     Achieved third place in the Future Mobility Challenge by developing custom telemetry
     software for an electric vehicle competing in the UAE Electric Vehicle Grand Prix.
     The software collected, processed, and visualized real-time sensor data from the
-    vehicle, enabling performance analysis and live race monitoring for the
-    engineering team.
+    vehicle, enabling performance analysis and live race monitoring for the engineering team.
 
 - id: fiverr-freelance-2021
   year: 2021
@@ -192,6 +214,8 @@
   organization: "Fiverr"
   period: "Jan 2021 – Jan 2023"
   type: experience
+  icon: laptop_mac
+  image: "/assets/icons/fiverr_com_logo.jpg"
   tags: [Java, SQL, Full Stack, Freelance, Client Management]
   link: "https://fiverr.com"
   description: |
@@ -206,6 +230,7 @@
   organization: "Italian Rowing Federation"
   period: "Jun 2022"
   type: award
+  icon: emoji_events
   tags: [Rowing, Gold Medal, National Championship, Sports]
   description: |
     Won a gold medal at the National Gozzo Boating Championship, competing at the
@@ -219,6 +244,8 @@
   organization: "United Network Europa"
   period: "Feb 2022"
   type: award
+  icon: military_tech
+  image: "/assets/icons/united_network_europa_logo.jpg"
   tags: [MUN, Public Speaking, Diplomacy, International Relations]
   description: |
     Received an Honourable Mention at IMUN Rome for presenting a well-researched Draft
@@ -232,6 +259,8 @@
   organization: "MICOPERI Srl"
   period: "Jan 2022 – Feb 2022"
   type: experience
+  icon: security
+  image: "/assets/icons/micoperi.jpg"
   tags: [Workplace Security, Industrial Safety, Internship]
   description: |
     Completed a workplace security internship at MICOPERI, a leading Italian offshore
@@ -245,6 +274,7 @@
   organization: "Italian Rowing Federation"
   period: "2021"
   type: award
+  icon: emoji_events
   tags: [Rowing, Gold Medal, Coppa Italia, Sports]
   description: |
     Won the Coppa Italia di Canottaggio gold medal, one of the most prestigious national
