@@ -10,7 +10,7 @@ services:
       - MODEL_ID=${MODEL_ID}
       - DATA_PATH=${DATA_PATH}
     expose:
-      - "8000"
+      - "8000:8000"
 
   frontend:
     build: ./frontend

@@ -3,6 +3,7 @@ from ..models.schemas import GenerateRequest, GenerateResponse
 import os
 from openai import AsyncOpenAI
 from .journey import load_journey
+from pathlib import Path
 
 router = APIRouter(prefix="/api/v1", tags=["generation"])
 
@@ -13,8 +14,12 @@ model_id = os.getenv("MODEL_ID")
 if not api_key or not base_url or not model_id:
     raise ValueError("API_KEY, BASE_URL, and MODEL_ID environment variables are required")
 
-with open("./prompts/journey_teller.md", "r", encoding="utf-8") as f:
+PROMPTS_DIR = Path(__file__).parent.parent / "prompts"
+
+# Lazy load inside the function, or load once correctly at module level:
+with open(PROMPTS_DIR / "journey_teller.md", "r", encoding="utf-8") as f:
     base_system_prompt = f.read()
+
 
 def build_system_prompt() -> str:
     entries = load_journey()
