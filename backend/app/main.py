@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .router.generate import router as generate_router
 from .router.journey import router as journey_router
 from .router.resume import router as resume_router
+from .router.projects import router as projects_router
 import os
 
 app = FastAPI(
@@ -31,6 +32,7 @@ app.add_middleware(
 app.include_router(generate_router)
 app.include_router(journey_router)
 app.include_router(resume_router)
+app.include_router(projects_router)
 
 
 @app.get("/")
