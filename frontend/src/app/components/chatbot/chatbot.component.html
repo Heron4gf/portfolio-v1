@@ -1,0 +1,14 @@
+<div class="glass-search-container">
+  <button mat-icon-button class="icon-btn">
+    <mat-icon>mic</mat-icon>
+  </button>
+  <input
+    type="text"
+    [(ngModel)]="currentQuery"
+    placeholder="Ask me anything..."
+    (keydown.enter)="onSend()"
+  />
+  <button mat-icon-button (click)="onSend()" [disabled]="!currentQuery().trim()" class="icon-btn">
+    <mat-icon>send</mat-icon>
+  </button>
+</div>

@@ -1,0 +1,108 @@
+<div class="portfolio-container">
+  <div class="fixed-background"></div>
+  
+  <main class="main-content">
+    <header class="header" #header>
+      <nav class="nav-container">
+        <div class="logo">
+          <span class="text-2xl font-bold text-gray-800 font-['Space_Grotesk']">
+            Portfolio
+          </span>
+        </div>
+        
+        <div class="social-links">
+          <a 
+            href="https://github.com" 
+            target="_blank" 
+            rel="noopener"
+            class="social-link"
+            mat-icon-button
+          >
+            <i class="fa-brands fa-square-github"></i>
+          </a>
+          <a 
+            href="https://linkedin.com" 
+            target="_blank" 
+            rel="noopener"
+            class="social-link"
+            mat-icon-button
+          >
+            <i class="fa-brands fa-square-linkedin"></i>
+          </a>
+          <button 
+            mat-raised-button 
+            class="cv-button"
+            (click)="downloadCV()"
+          >
+            <i class="fa-solid fa-circle-down"></i>
+            <span>CV.pdf</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero" #hero>
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            <span class="title-line text-gray-600">Hello, I'm</span>
+            <span class="title-line gradient-text">Your Name</span>
+          </h1>
+          <p class="hero-subtitle text-gray-700">
+            Full-Stack Developer & Creative Technologist
+          </p>
+          <p class="hero-description text-gray-500">
+            Crafting digital experiences through code. Explore my journey below.
+          </p>
+        </div>
+        
+        <div class="scroll-indicator" #scrollIndicator>
+          <mat-icon class="bounce-arrow">keyboard_arrow_down</mat-icon>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" #timelineSection>
+      <div class="section-header">
+        <h2 class="section-title">My Journey</h2>
+        <p class="section-subtitle text-gray-500">A timeline of my professional experiences</p>
+      </div>
+
+      <div class="timeline">
+        @for (group of yearGroups(); track group.year) {
+          <div class="year-group" [attr.data-year]="group.year">
+            <div class="year-marker sticky-year">
+              <div class="year-badge">
+                <span class="year-text">{{ group.year }}</span>
+                <div class="year-line"></div>
+              </div>
+            </div>
+
+            <div class="year-experiences">
+              @for (exp of group.experiences; track exp.id) {
+                <div class="experience-wrapper">
+                  <app-timeline-card [data]="exp"></app-timeline-card>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <app-chatbot></app-chatbot>
+  </main>
+
+  <footer class="footer" #footer>
+    <div class="footer-content">
+      <p class="text-gray-500">&copy; 2025 My Portfolio. Built with Angular, Material Design, and lots of coffee.</p>
+      <div class="footer-links">
+        <a href="https://github.com" class="text-gray-600 hover:text-gray-900">GitHub</a>
+        <span class="text-gray-400">&bull;</span>
+        <a href="https://linkedin.com" class="text-gray-600 hover:text-gray-900">LinkedIn</a>
+        <span class="text-gray-400">&bull;</span>
+        <a href="mailto:email@example.com" class="text-gray-600 hover:text-gray-900">Email</a>
+      </div>
+    </div>
+  </footer>
+</div>
