@@ -1,59 +1,291 @@
-# Frontend
+# AI-Powered Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.2.
+An interactive personal portfolio website featuring an AI-powered chatbot that can answer questions about the owner's professional journey, experience, and projects. The chatbot leverages LLMs with RAG (Retrieval Augmented Generation) to provide context-aware responses based on real portfolio data.
 
-## Development server
+## 📋 Overview
 
-To start a local development server, run:
+This project is a full-stack web application consisting of:
 
-```bash
-ng serve
+- **Frontend**: Angular 21 application with a modern, responsive UI
+- **Backend**: FastAPI-based REST API with AI generation capabilities
+- **Data Layer**: YAML-based configuration for resume and journey data
+- **Containerization**: Docker Compose for both development and production environments
+
+## ✨ Features
+
+- **AI Chatbot**: Ask questions about the portfolio owner's experience, projects, and career journey
+- **Dynamic Resume**: Data-driven resume section populated from YAML files
+- **Journey Timeline**: Interactive timeline showcasing professional and personal achievements
+- **GitHub Projects**: Automatic fetching and display of GitHub repositories
+- **Responsive Design**: Mobile-friendly interface with smooth animations
+- **LLM Integration**: Configurable LLM backend with OpenAI-compatible API support
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                      Docker Compose                          │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ┌─────────────────────┐         ┌─────────────────────┐   │
+│  │       Frontend      │         │       Backend        │   │
+│  │    (Angular + NGINX) │◄───────►│    (FastAPI)        │   │
+│  │      Port: 80        │         │      Port: 8000     │   │
+│  └─────────────────────┘         └─────────────────────┘   │
+│                                                              │
+│                                          │                   │
+│                                          ▼                   │
+│                                   ┌─────────────┐           │
+│                                   │  LLM API    │           │
+│                                   │ (Groq/etc.) │           │
+│                                   └─────────────┘           │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Backend (FastAPI)
 
-## Code scaffolding
+- **REST API** with endpoints for:
+  - `/api/v1/generate` - AI-powered response generation
+  - `/api/v1/journey` - Career journey data
+  - `/api/v1/resume` - Resume information
+  - `/api/v1/projects` - GitHub repositories
+- **RAG System**: Combines user queries with portfolio journey data
+- **CORS Support**: Configurable origins for cross-origin requests
+- **OpenAI-compatible**: Works with Groq, OpenRouter, and other OpenAI-compatible APIs
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Frontend (Angular)
 
-```bash
-ng generate component component-name
+- **Standalone Components**: Modern Angular architecture
+- **Material Design**: UI components from Angular Material
+- **Smooth Animations**: GSAP and Lenis for scrolling effects
+- **Chat Interface**: Interactive chatbot with loading states
+- **Responsive Layout**: Tailwind CSS for styling
+
+## 📁 Project Structure
+
+```
+portfolio/
+├── docker-compose.yml          # Development Docker Compose
+├── docker-compose.prod.yml      # Production Docker Compose
+├── .env.example                 # Environment variables template
+├── backend/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── app/
+│       ├── main.py              # FastAPI application entry
+│       ├── router/               # API route handlers
+│       │   ├── generate.py       # AI generation endpoint
+│       │   ├── journey.py        # Journey data endpoint
+│       │   ├── resume.py         # Resume data endpoint
+│       │   └── projects.py      # GitHub projects endpoint
+│       ├── models/
+│       │   └── schemas.py        # Pydantic models
+│       └── prompts/
+│           └── journey_teller.md # System prompt for AI
+├── frontend/
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   ├── package.json
+│   └── src/
+│       ├── app/
+│       │   ├── components/       # Angular components
+│       │   │   ├── chatbot/      # AI chatbot component
+│       │   │   ├── header/        # Header component
+│       │   │   ├── footer/        # Footer component
+│       │   │   ├── timeline-card/ # Journey timeline card
+│       │   │   ├── project-card/  # GitHub project card
+│       │   │   └── resume-subsection/
+│       │   └── app.ts            # Main application
+│       └── environments/         # Environment configs
+└── data/
+    ├── resume.yml                # Resume data
+    └── journey.yml               # Journey/timeline data
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Getting Started
 
-```bash
-ng generate --help
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) and Docker Compose
+- LLM API key (Groq, OpenAI, OpenRouter, etc.)
+
+### Development Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Heron4gf/portfolio-v1.git
+   cd portfolio-v1
+   ```
+
+2. **Configure environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+
+3. **Edit `.env`** with your API credentials:
+   ```env
+   BASE_URL="https://api.groq.com/openai/v1"
+   API_KEY="your-api-key"
+   MODEL_ID="openai/gpt-4o"
+   CORS_ORIGINS="*"
+   GITHUB_USERNAME="your_github_username"
+   ```
+
+4. **Start development environment**
+   ```bash
+   docker compose up
+   ```
+
+5. **Access the application**
+   - Frontend: http://localhost
+   - Backend API: http://localhost:8000
+   - API Docs: http://localhost:8000/docs
+
+### Production Deployment
+
+1. **Configure production environment**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Edit `.env`** with production values:
+   ```env
+   BASE_URL="https://api.groq.com/openai/v1"
+   API_KEY="your-production-api-key"
+   MODEL_ID="openai/gpt-4o"
+   CORS_ORIGINS="https://yourdomain.com"
+   GITHUB_USERNAME="your_github_username"
+   GITHUB_ACCESS_TOKEN="your-github-token"
+   API_URL="https://yourdomain.com"
+   ```
+
+3. **Deploy with production compose**
+   ```bash
+   docker compose -f docker-compose.prod.yml up -d
+   ```
+
+## 🔧 Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `BASE_URL` | LLM API base URL | `https://api.groq.com/openai/v1` |
+| `API_KEY` | LLM API key | Required |
+| `MODEL_ID` | LLM model identifier | Required |
+| `DATA_PATH` | Path to data directory | `/data` |
+| `CORS_ORIGINS` | Allowed CORS origins | `*` |
+| `API_URL` | Backend API URL | `http://localhost:8000` |
+| `GITHUB_USERNAME` | GitHub username for projects | Required |
+| `GITHUB_TOKEN` | GitHub access token (optional) | Empty |
+
+## 🌐 API Endpoints
+
+### AI Generation
+```
+POST /api/v1/generate
+Body: { "query": "string" }
+Response: { "response": "string" }
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
+### Journey Data
+```
+GET /api/v1/journey
+Response: Array of journey entries
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+### Resume Data
+```
+GET /api/v1/resume
+Response: Resume object with work, education, certifications
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+### GitHub Projects
+```
+GET /api/v1/projects
+Response: Array of repository objects with stars, commits, etc.
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Health Check
+```
+GET /health
+Response: { "status": "healthy" }
+```
 
-## Additional Resources
+## 🛠️ Tech Stack
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Backend
+- **FastAPI** - Modern Python web framework
+- **Pydantic** - Data validation
+- **httpx** - Async HTTP client
+- **PyYAML** - YAML parsing
+- **OpenAI Python** - LLM API client
+
+### Frontend
+- **Angular 21** - Frontend framework
+- **Angular Material** - UI components
+- **Tailwind CSS** - Utility-first CSS
+- **GSAP** - Animation library
+- **Lenis** - Smooth scrolling
+- **Marked** - Markdown parsing
+
+### Infrastructure
+- **Docker** - Containerization
+- **NGINX** - Frontend web server
+- **Docker Compose** - Orchestration
+
+## 📝 Data Configuration
+
+### Resume Data (`data/resume.yml`)
+```yaml
+work_experience:
+  - title: "Job Title"
+    organization: "Company"
+    period: "Jan 2020 – Present"
+    description: "Description..."
+    tags: ["Skill1", "Skill2"]
+
+studies:
+  - title: "Degree"
+    organization: "University"
+    period: "2020 – 2024"
+    description: "Description..."
+
+certifications:
+  - title: "Certification"
+    organization: "Issuer"
+    period: "2024"
+    description: "Description..."
+```
+
+### Journey Data (`data/journey.yml`)
+```yaml
+- id: unique-id
+  year: 2024
+  title: "Event Title"
+  organization: "Organization"
+  period: "Jan 2024"
+  type: experience  # experience, education, award, activity, project
+  icon: work
+  tags: ["Tag1", "Tag2"]
+  description: "Description..."
+```
+
+## 🔒 Security Considerations
+
+- Never commit `.env` files to version control
+- Use GitHub tokens for increased API rate limits
+- Configure strict CORS origins in production
+- Keep API keys in secure secret management
+
+## 📜 License
+
+This project is for personal portfolio use.
+
+## 👤 Author
+
+**Aldo Giambuzzi**
+- GitHub: [Heron4gf](https://github.com/Heron4gf)
+- Website: Your Portfolio URL
+
+---
+
+Built with ❤️ using FastAPI, Angular, and Docker

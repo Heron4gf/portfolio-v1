@@ -10,6 +10,8 @@ services:
       - MODEL_ID=${MODEL_ID}
       - DATA_PATH=${DATA_PATH}
       - CORS_ORIGINS=*
+      - GITHUB_USERNAME=${GITHUB_USERNAME}
+      - GITHUB_ACCESS_TOKEN=${GITHUB_ACCESS_TOKEN}
     ports:
       - "8000:8000"
 
