@@ -32,11 +32,22 @@
           <button 
             mat-raised-button 
             class="cv-button"
-            (click)="downloadCV()"
+            [matMenuTriggerFor]="cvMenu"
           >
-            <i class="fa-solid fa-circle-down"></i>
             <span>CV.pdf</span>
+            <i class="fa-solid fa-chevron-down cv-chevron"></i>
           </button>
+
+          <mat-menu #cvMenu="matMenu" class="cv-dropdown">
+            <button mat-menu-item (click)="downloadCV()">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>CV.pdf</span>
+            </button>
+            <button mat-menu-item (click)="copyMarkdown()">
+              <i class="fa-brands fa-markdown"></i>
+              <span>CV_llm.md</span>
+            </button>
+          </mat-menu>
         </div>
       </nav>
     </header>

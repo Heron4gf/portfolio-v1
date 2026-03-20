@@ -69,6 +69,20 @@ html.lenis, html.lenis body {
   line-height: 1;
 }
 
+.cv-button i.cv-chevron {
+      margin-right: 0;
+      margin-left: 8px;
+      font-size: 12px;
+    }
+
+    /* Style the icons inside the material menu */
+    ::ng-deep .cv-dropdown .mat-mdc-menu-item i {
+      margin-right: 12px;
+      font-size: 18px;
+      color: #333;
+      vertical-align: middle;
+    }
+
 .cv-button span {
   color: #ffffff !important;
   line-height: 1;

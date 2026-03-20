@@ -9,7 +9,7 @@ services:
       - API_KEY=${API_KEY}
       - MODEL_ID=${MODEL_ID}
       - DATA_PATH=${DATA_PATH}
-    expose:
+    ports:
       - "8000:8000"
 
   frontend:

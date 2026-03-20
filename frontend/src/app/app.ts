@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { TimelineCardComponent } from './components/timeline-card/timeline-card.component';
 import { ChatbotComponent } from './components/chatbot/chatbot.component';
 import { environment } from '../environments/environment';
+import { MatMenuModule } from '@angular/material/menu';
 import Lenis from 'lenis';
 
 export interface JourneyEntry {
@@ -30,7 +31,7 @@ export interface YearGroup {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, MatIconModule, MatButtonModule, TimelineCardComponent, ChatbotComponent],
+  imports: [CommonModule, MatIconModule, MatButtonModule, TimelineCardComponent, MatMenuModule, ChatbotComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
@@ -87,8 +88,22 @@ export class App implements OnInit {
 
   downloadCV() {
     const link = document.createElement('a');
-    link.href = '/assets/ALDO_GIAMBUZZI_CV.pdf';
+    link.href = '/assets/cv/ALDO_GIAMBUZZI_CV.pdf';
     link.download = 'ALDO_GIAMBUZZI_CV.pdf';
     link.click();
+  }
+
+  async copyMarkdown() {
+    try {
+      const response = await fetch('/assets/cv/ALDO_GIAMBUZZI_CV.md');
+      if (!response.ok) throw new Error('Markdown file not found');
+      
+      const text = await response.text();
+      await navigator.clipboard.writeText(text);
+      alert('Markdown CV copied to clipboard!'); // You can replace this with a nicer toast/snackbar later!
+    } catch (err) {
+      console.error('Failed to copy markdown:', err);
+      alert('Could not find or copy cv.md. Make sure it is in your public folder!');
+    }
   }
 }
