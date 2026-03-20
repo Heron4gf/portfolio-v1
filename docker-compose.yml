@@ -9,6 +9,7 @@ services:
       - API_KEY=${API_KEY}
       - MODEL_ID=${MODEL_ID}
       - DATA_PATH=${DATA_PATH}
+      - CORS_ORIGINS=*
     ports:
       - "8000:8000"
 
@@ -18,3 +19,5 @@ services:
       - "80:80"
     depends_on:
       - backend
+    environment:
+      - API_URL=http://localhost:8000

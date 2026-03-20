@@ -3,11 +3,13 @@ import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 import { TimelineCardComponent, Experience } from './components/timeline-card/timeline-card.component';
 import { ChatbotComponent } from './components/chatbot/chatbot.component';
+import { HeaderComponent } from './components/header/header.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { ResumeSubsectionComponent, ResumeSubsectionData } from './components/resume-subsection/resume-subsection.component';
+import { ProjectCardComponent, Project } from './components/project-card/project-card.component';
 import { environment } from '../environments/environment';
-import { MatMenuModule } from '@angular/material/menu';
 import Lenis from 'lenis';
 
 
@@ -16,10 +18,25 @@ export interface YearGroup {
   experiences: Experience[];
 }
 
+export interface ResumeData {
+  work_experience: any[];
+  studies: any[];
+  certifications: any[];
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, MatIconModule, MatButtonModule, TimelineCardComponent, MatMenuModule, ChatbotComponent],
+  imports: [
+    CommonModule,
+    MatIconModule,
+    TimelineCardComponent,
+    ChatbotComponent,
+    HeaderComponent,
+    FooterComponent,
+    ResumeSubsectionComponent,
+    ProjectCardComponent
+  ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
@@ -28,9 +45,43 @@ export class App implements OnInit {
   private http = inject(HttpClient);
   private lenis: Lenis | null = null;
 
+  // Tab state
+  activeTab: 'journey' | 'resume' | 'projects' = 'journey';
+
+  // Journey data
   yearGroups = signal<YearGroup[]>([]);
+
+  // Resume data
+  resumeData = signal<ResumeData | null>(null);
+
+  // Projects data
+  projects = signal<Project[]>([]);
+
   loading = signal(true);
   error = signal<string | null>(null);
+
+  // Resume subsections computed from resumeData
+  resumeSubsections = (): ResumeSubsectionData[] => {
+    const data = this.resumeData();
+    if (!data) return [];
+    return [
+      {
+        title: 'Work Experience',
+        icon: 'work',
+        items: data.work_experience || []
+      },
+      {
+        title: 'Studies',
+        icon: 'school',
+        items: data.studies || []
+      },
+      {
+        title: 'Certifications',
+        icon: 'workspace_premium',
+        items: data.certifications || []
+      }
+    ];
+  };
 
   constructor() {
     effect(() => {
@@ -42,11 +93,15 @@ export class App implements OnInit {
 
   async ngOnInit() {
     try {
-      const entries = await firstValueFrom(
-        this.http.get<Experience[]>(`${environment.apiUrl}/journey`)
-      );
+      // Load all three data sources in parallel
+      const [journeyData, resumeResponse, projectsData] = await Promise.all([
+        firstValueFrom(this.http.get<Experience[]>(`${environment.apiUrl}/journey`)),
+        firstValueFrom(this.http.get<ResumeData>(`${environment.apiUrl}/resume`)),
+        firstValueFrom(this.http.get<Project[]>(`${environment.apiUrl}/projects`))
+      ]);
 
-      const grouped = entries.reduce((acc, entry) => {
+      // Process journey data into year groups
+      const grouped = journeyData.reduce((acc, entry) => {
         const year = String(entry.year);
         acc[year] = acc[year] ? [...acc[year], entry] : [entry];
         return acc;
@@ -57,8 +112,16 @@ export class App implements OnInit {
           .sort(([a], [b]) => Number(b) - Number(a))
           .map(([year, experiences]) => ({ year, experiences }))
       );
+
+      // Set resume data
+      this.resumeData.set(resumeResponse);
+
+      // Set projects data
+      this.projects.set(projectsData);
+
     } catch (e) {
-      this.error.set('Failed to load journey data.');
+      this.error.set('Failed to load data.');
+      console.error('Error loading data:', e);
     } finally {
       this.loading.set(false);
     }
@@ -73,24 +136,5 @@ export class App implements OnInit {
     });
     const raf = (time: number) => { this.lenis?.raf(time); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
-  }
-
-  downloadCV() {
-    const link = document.createElement('a');
-    link.href = '/assets/cv/ALDO_GIAMBUZZI_CV.pdf';
-    link.download = 'ALDO_GIAMBUZZI_CV.pdf';
-    link.click();
-  }
-
-  async copyMarkdown() {
-    try {
-      const response = await fetch('/cv.md');
-      if (!response.ok) return;
-      
-      const text = await response.text();
-      await navigator.clipboard.writeText(text);
-    } catch (err) {
-      console.error(err);
-    }
   }
 }

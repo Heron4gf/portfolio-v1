@@ -2,49 +2,7 @@
   <div class="fixed-background"></div>
   
   <main class="main-content">
-    <header class="header" #header>
-      <nav class="nav-container">
-        <div class="logo">
-          <span class="text-2xl font-bold text-gray-800 font-['Space_Grotesk']">
-            Portfolio
-          </span>
-        </div>
-        
-        <div class="social-links">
-          <a 
-            href="https://github.com/Heron4gf" 
-            target="_blank" 
-            rel="noopener"
-            class="social-link"
-            mat-icon-button
-          >
-            <i class="fa-brands fa-square-github"></i>
-          </a>
-          <a 
-            href="https://www.linkedin.com/in/aldo-giambuzzi/" 
-            target="_blank" 
-            rel="noopener"
-            class="social-link"
-            mat-icon-button
-          >
-            <i class="fa-brands fa-square-linkedin"></i>
-          </a>
-          
-          <div class="cv-text-dropdown">
-            <span class="cv-main-link" (click)="downloadCV()">CV.pdf</span>
-            <button class="cv-trigger-btn" [matMenuTriggerFor]="cvMenu">
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-          </div>
-
-          <mat-menu #cvMenu="matMenu" yPosition="below" xPosition="before" class="cv-dropdown">
-            <button mat-menu-item (click)="copyMarkdown()">
-              <span class="cv-menu-item">CV_llm.md</span>
-            </button>
-          </mat-menu>
-        </div>
-      </nav>
-    </header>
+    <app-header></app-header>
 
     <section class="hero" #hero>
       <div class="hero-content">
@@ -94,16 +52,5 @@
     <app-chatbot></app-chatbot>
   </main>
 
-  <footer class="footer" #footer>
-    <div class="footer-content">
-      <p class="text-gray-500">&copy; 2025 My Portfolio. Built with Angular, Material Design, and lots of coffee.</p>
-      <div class="footer-links">
-        <a href="https://github.com/Heron4gf" class="text-gray-600 hover:text-gray-900">GitHub</a>
-        <span class="text-gray-400">&bull;</span>
-        <a href="https://www.linkedin.com/in/aldo-giambuzzi/" class="text-gray-600 hover:text-gray-900">LinkedIn</a>
-        <span class="text-gray-400">&bull;</span>
-        <a href="mailto:email@example.com" class="text-gray-600 hover:text-gray-900">Email</a>
-      </div>
-    </div>
-  </footer>
+  <app-footer></app-footer>
 </div>

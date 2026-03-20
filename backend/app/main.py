@@ -2,18 +2,26 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .router.generate import router as generate_router
 from .router.journey import router as journey_router
+from .router.resume import router as resume_router
+import os
 
-# Create FastAPI application
 app = FastAPI(
     title="AI Generation API",
     description="API for generating AI responses using OpenAI",
     version="1.0.0"
 )
 
-# Add CORS middleware
+# Get CORS origins from environment variable, default to "*" for development
+cors_origins = os.getenv("CORS_ORIGINS", "*")
+# Handle comma-separated list of origins
+if cors_origins == "*":
+    allow_origins = ["*"]
+else:
+    allow_origins = [origin.strip() for origin in cors_origins.split(",")]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, replace with specific origins
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -22,7 +30,7 @@ app.add_middleware(
 # Include routers
 app.include_router(generate_router)
 app.include_router(journey_router)
-
+app.include_router(resume_router)
 
 
 @app.get("/")

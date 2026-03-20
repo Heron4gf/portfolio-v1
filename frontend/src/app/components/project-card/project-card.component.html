@@ -1,0 +1,41 @@
+<div class="project-card" (click)="openProject()" role="button" tabindex="0" (keydown.enter)="openProject()">
+  <div class="project-header">
+    <div class="project-icon">
+      <mat-icon>code</mat-icon>
+    </div>
+    <div class="project-meta">
+      <div class="project-stats">
+        @if (project.stars > 0) {
+          <span class="stat">
+            <mat-icon class="stat-icon">star</mat-icon>
+            {{ project.stars }}
+          </span>
+        }
+        @if (project.commits > 0) {
+          <span class="stat">
+            <mat-icon class="stat-icon">commit</mat-icon>
+            {{ project.commits }}
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <h3 class="project-name">{{ project.name }}</h3>
+  
+  @if (project.description) {
+    <p class="project-description">{{ project.description }}</p>
+  } @else {
+    <p class="project-description no-description">No description available</p>
+  }
+
+  <div class="project-footer">
+    <span class="updated-at">
+      <mat-icon class="update-icon">update</mat-icon>
+      {{ formatDate(project.last_updated) }}
+    </span>
+    <button class="view-button" (click)="$event.stopPropagation()">
+      View <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>
