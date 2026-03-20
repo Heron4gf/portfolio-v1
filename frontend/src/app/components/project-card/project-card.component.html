@@ -34,7 +34,7 @@
       <mat-icon class="update-icon">update</mat-icon>
       {{ formatDate(project.last_updated) }}
     </span>
-    <button class="view-button" (click)="$event.stopPropagation()">
+    <button class="view-button" (click)="openProject()">
       View <mat-icon class="arrow-icon">arrow_forward</mat-icon>
     </button>
   </div>

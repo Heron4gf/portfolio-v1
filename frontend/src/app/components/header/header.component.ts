@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
@@ -11,6 +11,10 @@ import { MatMenuModule } from '@angular/material/menu';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent {
+  title = signal('Portfolio');
+  isLeaving = false;
+  isEntering = false;
+
   downloadCV() {
     const link = document.createElement('a');
     link.href = '/assets/cv/ALDO_GIAMBUZZI_CV.pdf';
@@ -18,15 +22,24 @@ export class HeaderComponent {
     link.click();
   }
 
-  async copyMarkdown() {
-    try {
-      const response = await fetch('/cv.md');
-      if (!response.ok) return;
+  @HostListener('window:scroll')
+  onScroll() {
+    const threshold = window.innerHeight / 2;
+    const scrolled = window.scrollY > threshold;
+    const newTitle = scrolled ? 'Aldo Giambuzzi' : 'Portfolio';
+
+    if (newTitle !== this.title() && !this.isLeaving && !this.isEntering) {
+      this.isLeaving = true;
       
-      const text = await response.text();
-      await navigator.clipboard.writeText(text);
-    } catch (err) {
-      console.error(err);
+      setTimeout(() => {
+        this.title.set(newTitle);
+        this.isLeaving = false;
+        this.isEntering = true;
+        
+        setTimeout(() => {
+          this.isEntering = false;
+        }, 20);
+      }, 300);
     }
   }
 }

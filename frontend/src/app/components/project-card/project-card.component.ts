@@ -1,42 +1,52 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 
 export interface Project {
   name: string;
-  description: string;
+  description: string | null;
   url: string;
   stars: number;
-  commits: number;
   last_updated: string;
+  commits: number;
 }
 
 @Component({
   selector: 'app-project-card',
   standalone: true,
-  imports: [CommonModule, MatIconModule, MatButtonModule],
+  imports: [CommonModule, MatIconModule],
   templateUrl: './project-card.component.html',
-  styleUrls: ['./project-card.component.css']
+  styleUrl: './project-card.component.css' 
 })
 export class ProjectCardComponent {
-  @Input() project!: Project;
+  @Input({ required: true }) project!: Project;
 
-  formatDate(dateString: string): string {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffTime = Math.abs(now.getTime() - date.getTime());
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    openProject() {
+        window.open(this.project.url, '_blank');
+    }
 
-    if (diffDays === 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
-    if (diffDays < 7) return `${diffDays} days ago`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
-    if (diffDays < 365) return `${Math.floor(diffDays / 30)} months ago`;
-    return `${Math.floor(diffDays / 365)} years ago`;
-  }
+    formatDate(dateString: string) {
+        const date = new Date(dateString);
+        const today = new Date();
 
-  openProject(): void {
-    window.open(this.project.url, '_blank', 'noopener,noreferrer');
-  }
+        // Normalize times to midnight for accurate day comparison
+        const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+        const diffInMs = t.getTime() - d.getTime();
+        const diffInDays = diffInMs / (1000 * 60 * 60 * 24);
+
+        if (diffInDays === 0) {
+            return "Today";
+        }
+
+        if (diffInDays === 1) {
+            return "Yesterday";
+        }
+
+        return date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long"
+        });
+    }
 }

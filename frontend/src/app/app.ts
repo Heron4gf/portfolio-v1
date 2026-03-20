@@ -93,14 +93,13 @@ export class App implements OnInit {
 
   async ngOnInit() {
     try {
-      // Load all three data sources in parallel
-      const [journeyData, resumeResponse, projectsData] = await Promise.all([
+      // Load Journey + Resume first (fast)
+      const [journeyData, resumeResponse] = await Promise.all([
         firstValueFrom(this.http.get<Experience[]>(`${environment.apiUrl}/journey`)),
-        firstValueFrom(this.http.get<ResumeData>(`${environment.apiUrl}/resume`)),
-        firstValueFrom(this.http.get<Project[]>(`${environment.apiUrl}/projects`))
+        firstValueFrom(this.http.get<ResumeData>(`${environment.apiUrl}/resume`))
       ]);
 
-      // Process journey data into year groups
+      // Process journey
       const grouped = journeyData.reduce((acc, entry) => {
         const year = String(entry.year);
         acc[year] = acc[year] ? [...acc[year], entry] : [entry];
@@ -113,16 +112,22 @@ export class App implements OnInit {
           .map(([year, experiences]) => ({ year, experiences }))
       );
 
-      // Set resume data
+      // Set resume
       this.resumeData.set(resumeResponse);
 
-      // Set projects data
-      this.projects.set(projectsData);
+      // UI can now render
+      this.loading.set(false);
+
+      // 🔥 Load projects in the background (slow)
+      this.http.get<Project[]>(`${environment.apiUrl}/projects`)
+        .subscribe({
+          next: (projectsData) => this.projects.set(projectsData),
+          error: () => console.error("Failed to load projects")
+        });
 
     } catch (e) {
       this.error.set('Failed to load data.');
       console.error('Error loading data:', e);
-    } finally {
       this.loading.set(false);
     }
   }

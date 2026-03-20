@@ -1,43 +1,41 @@
 <header class="header">
   <nav class="nav-container">
     <div class="logo">
-      <span class="text-2xl font-bold text-gray-800 font-['Space_Grotesk']">
-        Portfolio
+      <span
+        class="header-title"
+        [class.leaving]="isLeaving"
+        [class.entering]="isEntering"
+      >
+        {{ title() }}
       </span>
     </div>
-    
+
     <div class="social-links">
-      <a 
-        href="https://github.com/Heron4gf" 
-        target="_blank" 
+      <a
+        href="https://github.com/Heron4gf"
+        target="_blank"
         rel="noopener"
         class="social-link"
         mat-icon-button
       >
         <i class="fa-brands fa-square-github"></i>
       </a>
-      <a 
-        href="https://www.linkedin.com/in/aldo-giambuzzi/" 
-        target="_blank" 
+      <a
+        href="https://www.linkedin.com/in/aldo-giambuzzi/"
+        target="_blank"
         rel="noopener"
         class="social-link"
         mat-icon-button
       >
         <i class="fa-brands fa-square-linkedin"></i>
       </a>
-      
+
       <div class="cv-text-dropdown">
         <span class="cv-main-link" (click)="downloadCV()">CV.pdf</span>
-        <button class="cv-trigger-btn" [matMenuTriggerFor]="cvMenu">
-          <i class="fa-solid fa-chevron-down"></i>
+        <button class="cv-trigger-btn" mat-icon-button (click)="downloadCV()">
+          <i class="fa-solid fa-file-arrow-down"></i>
         </button>
       </div>
-
-      <mat-menu #cvMenu="matMenu" yPosition="below" xPosition="before" class="cv-dropdown">
-        <button mat-menu-item (click)="copyMarkdown()">
-          <span class="cv-menu-item">CV_llm.md</span>
-        </button>
-      </mat-menu>
     </div>
   </nav>
 </header>
