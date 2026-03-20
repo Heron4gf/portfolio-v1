@@ -18,7 +18,7 @@
     <input
       type="text"
       [(ngModel)]="queryText"
-      placeholder="Ask me anything..."
+      placeholder="Ask something about me..."
       (keydown.enter)="onSend()"
     />
     <button mat-icon-button (click)="onSend()" [disabled]="!queryText.trim() || isLoading()" class="icon-btn">

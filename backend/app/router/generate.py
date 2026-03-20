@@ -50,7 +50,8 @@ async def generate_ai_response(request: GenerateRequest):
             messages=[
                 {"role": "system", "content": full_system_prompt},
                 {"role": "user", "content": request.query}
-            ]
+            ],
+            max_tokens=100
         )
         
         return GenerateResponse(response=completion.choices[0].message.content)
