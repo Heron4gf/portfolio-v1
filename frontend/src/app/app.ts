@@ -139,8 +139,8 @@ export class App {
 
   downloadCV() {
     const link = document.createElement('a');
-    link.href = 'data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94Ww';
-    link.download = 'My_CV.pdf';
+    link.href = '/assets/ALDO_GIAMBUZZI_CV.pdf';
+    link.download = 'ALDO_GIAMBUZZI_CV.pdf';
     link.click();
   }
 }
