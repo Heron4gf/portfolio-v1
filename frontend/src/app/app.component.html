@@ -29,23 +29,17 @@
           >
             <i class="fa-brands fa-square-linkedin"></i>
           </a>
-          <button 
-            mat-raised-button 
-            class="cv-button"
-            [matMenuTriggerFor]="cvMenu"
-          >
-            <span>CV.pdf</span>
-            <i class="fa-solid fa-chevron-down cv-chevron"></i>
-          </button>
-
-          <mat-menu #cvMenu="matMenu" class="cv-dropdown">
-            <button mat-menu-item (click)="downloadCV()">
-              <i class="fa-solid fa-file-pdf"></i>
-              <span>CV.pdf</span>
+          
+          <div class="cv-text-dropdown">
+            <span class="cv-main-link" (click)="downloadCV()">CV.pdf</span>
+            <button class="cv-trigger-btn" [matMenuTriggerFor]="cvMenu">
+              <i class="fa-solid fa-chevron-down"></i>
             </button>
+          </div>
+
+          <mat-menu #cvMenu="matMenu" yPosition="below" xPosition="before" class="cv-dropdown">
             <button mat-menu-item (click)="copyMarkdown()">
-              <i class="fa-brands fa-markdown"></i>
-              <span>CV_llm.md</span>
+              <span class="cv-menu-item">CV_llm.md</span>
             </button>
           </mat-menu>
         </div>
@@ -56,14 +50,14 @@
       <div class="hero-content">
         <div class="hero-text">
           <h1 class="hero-title">
-            <span class="title-line text-gray-600">Hello, I'm</span>
-            <span class="title-line gradient-text">Your Name</span>
+            <span class="title-line text-gray-800">Aldo Giambuzzi</span>
+            <span class="title-line gradient-text">Builder.</span>
           </h1>
           <p class="hero-subtitle text-gray-700">
-            Full-Stack Developer & Creative Technologist
+            CS student & AI developer.
           </p>
           <p class="hero-description text-gray-500">
-            Crafting digital experiences through code. Explore my journey below.
+            Pragmatic, direct, and focused on writing lean code.
           </p>
         </div>
         
@@ -73,7 +67,6 @@
       </div>
     </section>
 
-    
     <section class="timeline-section" #timelineSection>
       <div class="section-header">
         <h2 class="section-title">My Journey</h2>

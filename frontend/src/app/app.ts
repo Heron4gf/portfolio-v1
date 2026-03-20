@@ -4,28 +4,16 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { TimelineCardComponent } from './components/timeline-card/timeline-card.component';
+import { TimelineCardComponent, Experience } from './components/timeline-card/timeline-card.component';
 import { ChatbotComponent } from './components/chatbot/chatbot.component';
 import { environment } from '../environments/environment';
 import { MatMenuModule } from '@angular/material/menu';
 import Lenis from 'lenis';
 
-export interface JourneyEntry {
-  id: string;
-  year: number;
-  title: string;
-  organization: string;
-  period: string;
-  type: string;
-  description: string;
-  tags: string[];
-  link?: string;
-  icon?: string;
-}
 
 export interface YearGroup {
   year: string;
-  experiences: JourneyEntry[];
+  experiences: Experience[];
 }
 
 @Component({
@@ -55,13 +43,14 @@ export class App implements OnInit {
   async ngOnInit() {
     try {
       const entries = await firstValueFrom(
-        this.http.get<JourneyEntry[]>(`${environment.apiUrl}/journey`)
+        this.http.get<Experience[]>(`${environment.apiUrl}/journey`)
       );
+
       const grouped = entries.reduce((acc, entry) => {
         const year = String(entry.year);
         acc[year] = acc[year] ? [...acc[year], entry] : [entry];
         return acc;
-      }, {} as Record<string, JourneyEntry[]>);
+      }, {} as Record<string, Experience[]>);
 
       this.yearGroups.set(
         Object.entries(grouped)
@@ -95,15 +84,13 @@ export class App implements OnInit {
 
   async copyMarkdown() {
     try {
-      const response = await fetch('/assets/cv/ALDO_GIAMBUZZI_CV.md');
-      if (!response.ok) throw new Error('Markdown file not found');
+      const response = await fetch('/cv.md');
+      if (!response.ok) return;
       
       const text = await response.text();
       await navigator.clipboard.writeText(text);
-      alert('Markdown CV copied to clipboard!'); // You can replace this with a nicer toast/snackbar later!
     } catch (err) {
-      console.error('Failed to copy markdown:', err);
-      alert('Could not find or copy cv.md. Make sure it is in your public folder!');
+      console.error(err);
     }
   }
 }

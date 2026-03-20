@@ -2,7 +2,7 @@
   <div class="flex items-start gap-6 p-6">
     <div class="flex-shrink-0">
       <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center shadow-md">
-        <mat-icon class="text-white text-2xl">{{ experience().icon }}</mat-icon>
+        <mat-icon class="text-white text-2xl">{{ experience().icon || 'work' }}</mat-icon>
       </div>
     </div>
 
@@ -12,7 +12,7 @@
           <h3 class="text-xl font-semibold text-gray-800 mb-1 font-['Space_Grotesk']">
             {{ experience().title }}
           </h3>
-          <p class="text-gray-600 font-medium">{{ experience().company }}</p>
+          <p class="text-gray-600 font-medium">{{ experience().organization }}</p>
         </div>
         <div class="flex items-center gap-2 text-gray-400 text-sm">
           <mat-icon class="text-lg">calendar_today</mat-icon>
@@ -22,9 +22,7 @@
 
       <div class="flex items-start gap-4 mt-4">
         <div class="mt-1 flex-shrink-0 transition-transform duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]" [class.rotate-90]="isExpanded()">
-          <mat-icon class="text-gray-400 group-hover:text-gray-800">
-            chevron_right
-          </mat-icon>
+          <mat-icon class="text-gray-400 group-hover:text-gray-800">chevron_right</mat-icon>
         </div>
 
         <div class="relative overflow-hidden transition-[max-height] duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] w-full" [style.max-height]="isExpanded() ? '800px' : '4.5rem'">
@@ -34,8 +32,8 @@
       </div>
 
       <div class="flex flex-wrap gap-2 mt-6">
-        @for (tech of experience().technologies; track tech) {
-          <span class="glass-chip">{{ tech }}</span>
+        @for (tag of experience().tags; track tag) {
+          <span class="glass-chip">{{ tag }}</span>
         }
       </div>
     </div>

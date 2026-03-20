@@ -8,11 +8,13 @@ import { marked } from 'marked';
 export interface Experience {
   id: string;
   title: string;
-  company: string;
+  organization: string;
   period: string;
   description: string;
-  technologies: string[];
-  icon: string;
+  tags: string[];
+  icon?: string;
+  type?: string;
+  year?: number;
 }
 
 @Component({
@@ -29,10 +31,10 @@ export class TimelineCardComponent {
   experience = signal<Experience>({
     id: '',
     title: '',
-    company: '',
+    organization: '',
     period: '',
     description: '',
-    technologies: [],
+    tags: [],
     icon: 'work'
   });
 
