@@ -13,9 +13,11 @@ export interface Experience {
   description: string;
   tags: string[];
   icon?: string;
+  image?: string;   // ← add this
   type?: string;
   year?: number;
 }
+
 
 @Component({
   selector: 'app-timeline-card',
