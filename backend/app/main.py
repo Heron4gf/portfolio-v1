@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .router.generate import router as generate_router
+from .router.journey import router as journey_router
 
 # Create FastAPI application
 app = FastAPI(
@@ -20,6 +21,8 @@ app.add_middleware(
 
 # Include routers
 app.include_router(generate_router)
+app.include_router(journey_router)
+
 
 
 @app.get("/")

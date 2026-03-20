@@ -1,0 +1,253 @@
+- id: fhnw-thesis-2026
+  year: 2026
+  title: "AI Research Intern — KI-4-KMU"
+  organization: "FHNW – University of Applied Sciences Northwestern Switzerland"
+  period: "Feb 2026 – Jul 2026"
+  type: experience
+  tags: [Multi-Agent Systems, Reinforcement Learning, RAG, LLMs, Python, Research]
+  description: |
+    Conducting my Bachelor thesis embedded in the KI-4-KMU research project, focused on
+    accelerating AI adoption for Swiss SMEs. Engineered a multi-agent orchestration system
+    combining Reinforcement Learning and Hybrid-RAG to automate domain-specific reasoning
+    pipelines. Working alongside FHNW researchers in a bilingual (DE/EN) environment in
+    Olten, Switzerland.
+
+- id: lead-the-future-2025
+  year: 2025
+  title: "Mentee"
+  organization: "Lead The Future Mentorship"
+  period: "Sep 2025 – Present"
+  type: activity
+  tags: [Mentorship, STEM, Leadership, Career Development]
+  link: "https://leadthefuture.tech"
+  description: |
+    Selected among the few Italian STEM students admitted to LeadTheFuture, an elite
+    non-profit mentorship organization with an acceptance rate below 20%. Paired with a
+    high-impact mentor from Silicon Valley, receiving one-on-one guidance on career
+    strategy, AI research, and professional growth in top-tier innovation ecosystems.
+
+- id: linux-day-speaker-2025
+  year: 2025
+  title: 'Speaker — "Openwashing in the AI Era"'
+  organization: "Linux Day"
+  period: "Oct 2025"
+  type: activity
+  tags: [Public Speaking, Open Source, AI Ethics, Linux Day]
+  description: |
+    Delivered a public talk at Linux Day — Italy's annual open-source community event —
+    exposing the phenomenon of "openwashing" in AI: how companies falsely market proprietary
+    systems as open-source to gain trust and regulatory advantage. The talk covered
+    real-world case studies, licensing grey zones, and what true open AI should look like.
+
+- id: silicon-valley-2025
+  year: 2025
+  title: "Silicon Valley Study Tour"
+  organization: "Silicon Valley Study Tour"
+  period: "Aug 2025"
+  type: activity
+  tags: [Silicon Valley, Innovation, Networking, Tech Culture]
+  description: |
+    Participated in an immersive study tour through Silicon Valley, visiting leading
+    technology companies and innovation hubs. Connected with entrepreneurs, researchers,
+    and engineers shaping the future of AI and software. A defining experience that
+    broadened my perspective on product culture, startup velocity, and global tech trends.
+
+- id: unicam-dev-2025
+  year: 2025
+  title: "Software Developer (Part-Time)"
+  organization: "Università di Camerino"
+  period: "Apr 2025 – Sep 2025"
+  type: experience
+  tags: [PowerApps, Power Automate, SharePoint, CRM, Microsoft 365]
+  description: |
+    Built internal tools to digitize and manage university–company partnership agreements.
+    Designed and shipped low-code applications using Microsoft PowerApps and Power Automate,
+    integrating with SharePoint for document management. Streamlined administrative
+    workflows previously handled manually, reducing processing overhead for the
+    university staff.
+
+- id: hackathon-valtellina-2025
+  year: 2025
+  title: "🥇 1st Place — Hackathon Valtellina & MIND Smart Land Now"
+  organization: "Hackathon Valtellina / MIND Milano"
+  period: "Jun 2025"
+  type: award
+  tags: [Hackathon, Streamlit, MVP, Sports Tech, 1st Place]
+  description: |
+    Won first place in a competitive innovation hackathon by designing and presenting an
+    MVP sports management platform. Built with Streamlit for rapid prototyping, the
+    solution tackled real operational challenges for sports associations in the Valtellina
+    region. Presented the MVP to a jury of industry experts and local stakeholders.
+
+- id: context-resizer-2025
+  year: 2025
+  title: "ContextResizer"
+  organization: "Personal Project"
+  period: "2025"
+  type: project
+  tags: [FastAPI, LLM, Context Compression, Python, Reverse Proxy, NLP]
+  description: |
+    Engineered a FastAPI reverse proxy that sits between any LLM client and its API,
+    dynamically compressing conversation context by up to 50% while preserving semantic
+    accuracy. Uses extractive summarization and token-budget heuristics to reduce costs
+    and latency on long-running sessions. Designed to be model-agnostic and drop-in
+    compatible with OpenAI-compatible APIs.
+
+- id: qwen3-tts-2025
+  year: 2025
+  title: "Qwen3-TTS Real-Time Voice Cloning API"
+  organization: "Personal Project"
+  period: "2025"
+  type: project
+  tags: [Voice Cloning, TTS, Docker, NVIDIA CUDA, FastAPI, Qwen3, AI]
+  description: |
+    Built a production-ready voice cloning engine on top of the Qwen3-TTS model,
+    containerized with Docker and accelerated via NVIDIA Container Toolkit for GPU
+    inference. Exposed as a REST API for enterprise live AI interactions, enabling
+    real-time voice synthesis with sub-second latency. Designed for scalable deployment
+    on GPU-enabled cloud infrastructure.
+
+- id: video-fact-checker-2025
+  year: 2025
+  title: "Video Fact Checker"
+  organization: "Personal Project"
+  period: "2025"
+  type: project
+  tags: [AI, Fact Checking, Transcription, LLM, RAG, Python]
+  description: |
+    Created an AI-powered tool that transcribes short-form video content and automatically
+    verifies factual claims using LLM reasoning and real-time web sources. Outputs a
+    structured fact-check report with confidence scores, supporting sources, and
+    chain-of-thought reasoning — built to counter misinformation in viral video content.
+
+- id: opencoder-2025
+  year: 2025
+  title: "OpenCoder"
+  organization: "Personal Project"
+  period: "2025"
+  type: project
+  tags: [OpenAI, OpenRouter, Helicone, LLM Observability, TypeScript, SDK]
+  description: |
+    Developed an enriched interface for OpenAI's client SDK, adding seamless OpenRouter
+    model routing and Helicone observability integration. OpenCoder gives developers a
+    unified API surface to switch between models, track token usage, monitor latency,
+    and control costs — all without changing application code.
+
+- id: hf-agents-cert-2025
+  year: 2025
+  title: "Hugging Face Agents Course Certificate"
+  organization: "Hugging Face"
+  period: "2025"
+  type: activity
+  tags: [Hugging Face, AI Agents, MCP, Certification, LLM]
+  description: |
+    Completed the official Hugging Face Agents Course, covering the design and
+    implementation of autonomous AI agents, tool use, multi-agent systems, and MCP
+    (Model Context Protocol) automation pipelines. Also completed Unit 3: Automation
+    in Production, focusing on deploying agents in real-world workflows.
+
+- id: imun-staff-2024
+  year: 2024
+  title: "Technical Staff"
+  organization: "United Network Europa — IMUN Rome"
+  period: "Oct 2024 – Nov 2024"
+  type: activity
+  tags: [MUN, Leadership, Event Management, International Relations]
+  description: |
+    Returned to IMUN Rome — one of Italy's largest Model United Nations simulations —
+    as a member of the technical staff after two prior participations as a student
+    delegate. Coordinated logistical and technical aspects of the conference,
+    supporting committee sessions, delegate communications, and the overall event workflow.
+
+- id: unicam-enrollment-2023
+  year: 2023
+  title: "BSc Computer Science & Digital Communication"
+  organization: "Università di Camerino (UNICAM)"
+  period: "Sep 2023 – 2026"
+  type: education
+  tags: [Computer Science, AI, Software Engineering, UNICAM, Bachelor]
+  description: |
+    Enrolled in the Bachelor's degree in Computer Science and Digital Communication
+    at UNICAM, one of Italy's oldest universities. Curriculum spans algorithms, software
+    engineering, databases, computer networks, and AI. Actively involved in research
+    projects and university-industry collaboration programs throughout the degree.
+
+- id: future-mobility-2023
+  year: 2023
+  title: "🥉 3rd Place — Future Mobility Challenge"
+  organization: "Global EEE — UAE Electric Vehicle Grand Prix"
+  period: "Mar 2023"
+  type: award
+  tags: [Telemetry, Electric Vehicles, Embedded Systems, Competition, 3rd Place]
+  description: |
+    Achieved third place in the Future Mobility Challenge by developing custom telemetry
+    software for an electric vehicle competing in the UAE Electric Vehicle Grand Prix.
+    The software collected, processed, and visualized real-time sensor data from the
+    vehicle, enabling performance analysis and live race monitoring for the
+    engineering team.
+
+- id: fiverr-freelance-2021
+  year: 2021
+  title: "Freelance Full Stack Developer"
+  organization: "Fiverr"
+  period: "Jan 2021 – Jan 2023"
+  type: experience
+  tags: [Java, SQL, Full Stack, Freelance, Client Management]
+  link: "https://fiverr.com"
+  description: |
+    Built and shipped software solutions for 60+ international clients across two years
+    of freelancing. Specialized in Java backend systems and SQL database architecture.
+    Developed proprietary products actively deployed on 500+ game servers, managing
+    the full lifecycle from requirements gathering to delivery and post-release support.
+
+- id: rowing-gold-2022
+  year: 2022
+  title: "🥇 Gold Medal — National Gozzo Boating Championship"
+  organization: "Italian Rowing Federation"
+  period: "Jun 2022"
+  type: award
+  tags: [Rowing, Gold Medal, National Championship, Sports]
+  description: |
+    Won a gold medal at the National Gozzo Boating Championship, competing at the
+    highest national level in traditional Italian coastal rowing. A testament to years
+    of training, team coordination, and physical discipline maintained alongside
+    academic and professional commitments.
+
+- id: imun-delegate-2022
+  year: 2022
+  title: "Honourable Mention — IMUN Rome"
+  organization: "United Network Europa"
+  period: "Feb 2022"
+  type: award
+  tags: [MUN, Public Speaking, Diplomacy, International Relations]
+  description: |
+    Received an Honourable Mention at IMUN Rome for presenting a well-researched Draft
+    Resolution in a committee session. Honed skills in international diplomacy, public
+    speaking, and negotiation by representing a country's position on geopolitical issues
+    before a diverse panel of student delegates from across Europe.
+
+- id: micoperi-stage-2022
+  year: 2022
+  title: "Security Internship"
+  organization: "MICOPERI Srl"
+  period: "Jan 2022 – Feb 2022"
+  type: experience
+  tags: [Workplace Security, Industrial Safety, Internship]
+  description: |
+    Completed a workplace security internship at MICOPERI, a leading Italian offshore
+    marine contractor. Shadowed security experts through both general and specialized
+    safety training, gaining insight into workplace risk assessment, compliance protocols,
+    and the responsibilities of a security professional in industrial environments.
+
+- id: rowing-coppa-2021
+  year: 2021
+  title: "🥇 Gold Medal — Coppa Italia di Canottaggio"
+  organization: "Italian Rowing Federation"
+  period: "2021"
+  type: award
+  tags: [Rowing, Gold Medal, Coppa Italia, Sports]
+  description: |
+    Won the Coppa Italia di Canottaggio gold medal, one of the most prestigious national
+    rowing competitions in Italy. Demonstrated exceptional athletic performance and
+    teamwork, balancing intensive sports training with the early stages of a freelance
+    software development career.

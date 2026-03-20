@@ -1,18 +1,36 @@
 from fastapi import APIRouter, HTTPException
 from ..models.schemas import GenerateRequest, GenerateResponse
-from ..core.ai_service import AIService
 import os
+from dotenv import load_dotenv
+from openai import AsyncOpenAI
+from .journey import load_journey
+
+load_dotenv()
 
 router = APIRouter(prefix="/api/v1", tags=["generation"])
 
-api_key = os.getenv("OPENAI_API_KEY")
-if not api_key:
-    raise ValueError("OPENAI_API_KEY environment variable is required")
+api_key = os.getenv("API_KEY")
+base_url = os.getenv("BASE_URL")
+model_id = os.getenv("MODEL_ID")
 
-with open("./prompts/journey.md", "r", encoding="utf-8") as f:
-    system_prompt = f.read()
+if not api_key or not base_url or not model_id:
+    raise ValueError("API_KEY, BASE_URL, and MODEL_ID environment variables are required")
 
-ai_service = AIService(api_key=api_key, model="gpt-5-nano", system_prompt=system_prompt)
+with open("./prompts/journey_teller.md", "r", encoding="utf-8") as f:
+    base_system_prompt = f.read()
+
+def build_system_prompt() -> str:
+    entries = load_journey()
+    journey_text = "\n\n".join(
+        f"**{e['title']}** at {e['organization']} ({e['period']})\n{e['description']}"
+        for e in entries
+    )
+    return f"{base_system_prompt}\n\n--- JOURNEY ---\n{journey_text}"
+
+client = AsyncOpenAI(
+    api_key=api_key,
+    base_url=base_url
+)
 
 @router.post("/generate", response_model=GenerateResponse)
 async def generate_ai_response(request: GenerateRequest):
@@ -23,7 +41,17 @@ async def generate_ai_response(request: GenerateRequest):
         )
     
     try:
-        return await ai_service.generate_response(request)
+        full_system_prompt = build_system_prompt()
+        
+        completion = await client.chat.completions.create(
+            model=model_id,
+            messages=[
+                {"role": "system", "content": full_system_prompt},
+                {"role": "user", "content": request.query}
+            ]
+        )
+        
+        return GenerateResponse(response=completion.choices[0].message.content)
             
     except Exception as e:
         print(f"Error generating AI response: {str(e)}")
