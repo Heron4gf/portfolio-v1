@@ -1,11 +1,8 @@
 from fastapi import APIRouter, HTTPException
 from ..models.schemas import GenerateRequest, GenerateResponse
 import os
-from dotenv import load_dotenv
 from openai import AsyncOpenAI
 from .journey import load_journey
-
-load_dotenv()
 
 router = APIRouter(prefix="/api/v1", tags=["generation"])
 

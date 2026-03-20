@@ -1,3 +1,4 @@
+.env
 backend/.env
 __pycache__/
 *.py[cod]
@@ -18,3 +19,4 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+frontend/environments/environment.prod.ts
