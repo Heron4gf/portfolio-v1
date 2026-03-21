@@ -1,9 +1,10 @@
 from fastapi import APIRouter, HTTPException
-from ..models.schemas import GenerateRequest, GenerateResponse
+from ..models.schemas import GenerateRequest, GenerateResponse, ToolCall
 import os
 import json
 from openai import AsyncOpenAI
-from ..utils.prompt import build_system_prompt, prevent_jailbreak_prompt, sanitizeQuery
+from ..utils.prompt import build_index_prompt, resolve_tool_call
+from ..models.agent_tools import TOOLS
 
 router = APIRouter(prefix="/api/v1", tags=["generation"])
 
@@ -19,44 +20,6 @@ client = AsyncOpenAI(
     base_url=base_url
 )
 
-# Tool definitions for OpenAI function calling
-TOOLS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "go_to_section",
-            "description": "Navigates the portfolio UI to a named section tab. Use this when the user asks to see a specific section like Journey, Projects, or Resume, or when your answer is about something shown in one of those tabs.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "section_id": {
-                        "type": "string",
-                        "enum": ["journey", "projects", "resume"],
-                        "description": "The section tab to navigate to."
-                    }
-                },
-                "required": ["section_id"]
-            }
-        }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "go_to_card",
-            "description": "Scrolls to and highlights a specific card in the portfolio by its ID. Use this when your answer mentions a specific job, project, study or certification entry.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "card_id": {
-                        "type": "string",
-                        "description": "The unique identifier of the card to scroll to, e.g. 'AI Research Intern — KI-4-KMU' or 'FlashcardsAPI'."
-                    }
-                },
-                "required": ["card_id"]
-            }
-        }
-    }
-]
 
 @router.post("/generate", response_model=GenerateResponse)
 async def generate_ai_response(request: GenerateRequest):
@@ -67,36 +30,53 @@ async def generate_ai_response(request: GenerateRequest):
         )
 
     try:
-        full_system_prompt = build_system_prompt()
-        sanitized_query = sanitizeQuery(request.query)
+        messages = [
+            {"role": "system", "content": build_index_prompt()},
+            {"role": "user", "content": request.query}
+        ]
 
-        completion = await client.chat.completions.create(
+        # Step 1 — model decides which tool to call (low token budget)
+        first_completion = await client.chat.completions.create(
             model=model_id,
-            messages=[
-                {"role": "system", "content": f"{full_system_prompt}"},
-                {"role": "user", "content": f"{sanitized_query}"},
-                {"role": "system", "content": f"{prevent_jailbreak_prompt}"}
-            ],
+            messages=messages,
             tools=TOOLS,
             tool_choice="auto",
-            max_completion_tokens=800,
-            reasoning_effort="low"
+            max_completion_tokens=100,
+            reasoning_effort="low",
+            temperature=0.2
         )
 
-        message = completion.choices[0].message
+        first_message = first_completion.choices[0].message
+        tool_calls_made = []
 
-        # Parse tool calls if any
-        tool_calls = []
-        if message.tool_calls:
-            for tc in message.tool_calls:
-                tool_calls.append({
-                    "name": tc.function.name,
-                    "args": json.loads(tc.function.arguments)
+        if first_message.tool_calls:
+            # Step 2 — resolve tool calls and inject results
+            messages.append(first_message)
+
+            for tc in first_message.tool_calls:
+                args = json.loads(tc.function.arguments)
+                tool_calls_made.append(ToolCall(name=tc.function.name, args=args))
+                result = resolve_tool_call(tc.function.name, args)
+                messages.append({
+                    "role": "tool",
+                    "tool_call_id": tc.id,
+                    "content": result
                 })
 
-        response_text = message.content or ""
+                # Step 3 — model generates final answer with real data
+                second_completion = await client.chat.completions.create(
+                    model=model_id,
+                    messages=messages,
+                    max_completion_tokens=800,
+                    reasoning_effort="low",
+                    temperature=0.2
+                )
+                response_text = second_completion.choices[0].message.content or ""
+        else:
+            # Model answered directly without needing a tool
+            response_text = first_message.content or ""
 
-        return GenerateResponse(response=response_text, tool_calls=tool_calls)
+        return GenerateResponse(response=response_text, tool_calls=tool_calls_made)
 
     except Exception as e:
         print(f"Error generating AI response: {str(e)}")

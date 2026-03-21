@@ -4,21 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { marked } from 'marked';
-
-export interface ResumeItem {
-  title: string;
-  organization: string;
-  period: string;
-  description: string;
-  tags?: string[];
-  image?: string;
-  icon?: string;
-}
-
-export interface ResumeSubsectionData {
-  title: string;
-  items: ResumeItem[];
-}
+import { ResumeItem, ResumeSubsectionData } from '../../models/types';
 
 @Component({
   selector: 'app-resume-subsection',
@@ -38,7 +24,10 @@ export class ResumeSubsectionComponent {
     this.expandedState[title] = !this.expandedState[title];
   }
 
-  parseMarkdown(content: string): SafeHtml {
+  parseMarkdown(content: string | undefined): SafeHtml {
+    if (!content) {
+      return '';
+    }
     const html = marked.parse(content, { async: false }) as string;
     return this.sanitizer.bypassSecurityTrustHtml(html);
   }

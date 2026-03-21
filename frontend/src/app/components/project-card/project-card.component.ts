@@ -4,17 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { DomSanitizer } from '@angular/platform-browser';
 import { marked } from 'marked';
-
-export interface Project {
-  name: string;
-  featured?: boolean;
-  description: string | null;
-  url: string;
-  stars: number;
-  last_updated: string;
-  commits: number;
-  tags?: string[];
-}
+import { Project } from '../../models/types';
 
 @Component({
   selector: 'app-project-card',

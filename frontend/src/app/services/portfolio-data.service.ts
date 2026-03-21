@@ -2,19 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Experience } from '../components/timeline-card/timeline-card.component';
-import { Project } from '../components/project-card/project-card.component';
-
-export interface ResumeData {
-  work_experience: any[];
-  studies: any[];
-  certifications: any[];
-}
-
-export interface YearGroup {
-  year: string;
-  experiences: Experience[];
-}
+import { Experience, Project, YearGroup, ResumeData } from '../models/types';
 
 @Injectable({
   providedIn: 'root'

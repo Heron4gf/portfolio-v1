@@ -1,12 +1,12 @@
-import { Component, inject, PLATFORM_ID, OnInit, computed, ViewChild } from '@angular/core';
+import { Component, inject, PLATFORM_ID, OnInit, AfterViewInit, computed, ViewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ChatbotComponent, NavigationCommand } from './components/chatbot/chatbot.component';
+import { ChatbotComponent } from './components/chatbot/chatbot.component';
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
 import { ExperienceSectionComponent } from './components/experience-section/experience-section.component';
 import { PortfolioDataService } from './services/portfolio-data.service';
-import { ResumeSubsectionData } from './components/resume-subsection/resume-subsection.component';
+import { ResumeSubsectionData, NavigationCommand } from './models/types';
 import Lenis from 'lenis';
 
 @Component({
@@ -61,7 +61,7 @@ import Lenis from 'lenis';
     }
   `]
 })
-export class App implements OnInit {
+export class App implements OnInit, AfterViewInit {
   @ViewChild('experienceSection') experienceSection!: ExperienceSectionComponent;
   
   private platformId = inject(PLATFORM_ID);
@@ -87,12 +87,14 @@ export class App implements OnInit {
   }
 
   async ngOnInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.initLenis();
-    }
     await this.dataService.loadInitialData();
   }
 
+  ngAfterViewInit() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.initLenis();
+    }
+  }
   private initLenis() {
     this.lenis = new Lenis({
       duration: 1.2,

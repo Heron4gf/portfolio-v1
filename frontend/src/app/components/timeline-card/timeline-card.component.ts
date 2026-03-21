@@ -4,19 +4,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { marked } from 'marked';
-
-export interface Experience {
-  id: string;
-  title: string;
-  organization: string;
-  period: string;
-  description: string;
-  tags: string[];
-  icon?: string;
-  image?: string;   // ← add this
-  type?: string;
-  year?: number;
-}
+import { Experience } from '../../models/types';
 
 
 @Component({

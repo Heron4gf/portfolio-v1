@@ -5,16 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-
-export interface ToolCall {
-  name: string;
-  args: Record<string, string>;
-}
-
-export interface NavigationCommand {
-  type: 'go_to_section' | 'go_to_card';
-  payload: string;
-}
+import { ToolCall, NavigationCommand } from '../../models/types';
 
 @Component({
   selector: 'app-chatbot',

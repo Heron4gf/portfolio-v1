@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TimelineCardComponent } from '../timeline-card/timeline-card.component';
-import { ResumeSubsectionComponent, ResumeSubsectionData } from '../resume-subsection/resume-subsection.component';
-import { ProjectCardComponent, Project } from '../project-card/project-card.component';
+import { ResumeSubsectionComponent } from '../resume-subsection/resume-subsection.component';
+import { ProjectCardComponent } from '../project-card/project-card.component';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
+import { Project, ResumeSubsectionData } from '../../models/types';
 import Lenis from 'lenis';
 
 @Component({
@@ -63,23 +64,24 @@ export class ExperienceSectionComponent {
     }, 50);
   }
 
-  goToCard(cardId: string) {
-    const isProject = this.projects().some(p => p.name === cardId);
-    const isJourney = this.yearGroups().some((g: any) =>
-      g.experiences.some((e: any) => e.title === cardId)
-    );
+    goToCard(cardId: string) {
+        const isProject = this.projects().some(p => p.name === cardId);
+        const isJourney = this.yearGroups().some((g: any) =>
+            g.experiences.some((e: any) => e.id === cardId)
+        );
 
-    if (isProject) this.activeTab = 'projects';
-    else if (isJourney) this.activeTab = 'journey';
-    else this.activeTab = 'resume';
+        // Don't navigate at all if the card ID isn't recognized
+        if (!isProject && !isJourney) return;
 
-    setTimeout(() => {
-      const el = document.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`);
-      if (el) {
-        this.scrollTo(el);
-        el.classList.add('card-highlight');
-        setTimeout(() => el.classList.remove('card-highlight'), 2000);
-      }
-    }, 150);
-  }
+        this.activeTab = isProject ? 'projects' : 'journey';
+
+        setTimeout(() => {
+            const el = document.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`);
+            if (el) {
+                this.scrollTo(el);
+                el.classList.add('card-highlight');
+                setTimeout(() => el.classList.remove('card-highlight'), 2000);
+            }
+        }, 150);
+    }
 }
