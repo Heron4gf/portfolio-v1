@@ -6,8 +6,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
-export interface ScrollToSectionArgs {
-  year: string;
+export interface ToolCall {
+  name: string;
+  args: Record<string, string>;
+}
+
+export interface NavigationCommand {
+  type: 'go_to_section' | 'go_to_card';
+  payload: string;
 }
 
 @Component({
@@ -24,7 +30,7 @@ export class ChatbotComponent {
   queryText = '';
   isLoading = signal(false);
   response = signal<string | null>(null);
-  scrollTarget = output<string>(); // emits a year string
+  navigationCommand = output<NavigationCommand>();
 
   formatBoldText(text: string | null): SafeHtml {
     if (!text) return '';
@@ -45,16 +51,21 @@ export class ChatbotComponent {
     this.response.set(null);
 
     // 3. Fire the request
-    this.http.post<{ response: string; tool_call?: { name: string; args: ScrollToSectionArgs } }>(
+    this.http.post<{ response: string; tool_calls: ToolCall[] }>(
       '/api/v1/generate',
       { query: text }
     ).subscribe({
       next: (res) => {
         this.isLoading.set(false);
-        this.response.set(res.response); // This triggers the @if to reveal the popup again
-        
-        if (res.tool_call?.name === 'scroll_to_section') {
-          this.scrollTarget.emit(res.tool_call.args.year);
+        this.response.set(res.response);
+
+        // Process tool calls
+        for (const tc of res.tool_calls ?? []) {
+          if (tc.name === 'go_to_section') {
+            this.navigationCommand.emit({ type: 'go_to_section', payload: tc.args['section_id'] });
+          } else if (tc.name === 'go_to_card') {
+            this.navigationCommand.emit({ type: 'go_to_card', payload: tc.args['card_id'] });
+          }
         }
       },
       error: () => {

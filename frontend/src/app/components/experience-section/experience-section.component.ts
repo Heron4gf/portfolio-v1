@@ -47,4 +47,23 @@ export class ExperienceSectionComponent {
     );
     return sorted.slice(0, 10);
   });
+
+  goToSection(sectionId: string) {
+    this.activeTab = sectionId as 'journey' | 'resume' | 'projects';
+    setTimeout(() => {
+      document.querySelector('app-experience-section')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
+  goToCard(cardId: string) {
+    setTimeout(() => {
+      const el = document.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('card-highlight');
+        setTimeout(() => el.classList.remove('card-highlight'), 2000);
+      }
+    }, 100);
+  }
 }

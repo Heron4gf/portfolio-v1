@@ -1,4 +1,4 @@
-<mat-card class="timeline-card group cursor-pointer" [class.expanded]="isExpanded()" (click)="toggleExpand()">
+<mat-card class="timeline-card group cursor-pointer" [class.expanded]="isExpanded()" [attr.data-card-id]="experience().title" (click)="toggleExpand()">
   <div class="flex items-start gap-4 sm:gap-6 p-6">
 
     <div class="flex-shrink-0">
