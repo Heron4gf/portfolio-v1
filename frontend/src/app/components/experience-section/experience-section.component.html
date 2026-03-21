@@ -1,0 +1,82 @@
+<section class="timeline-section" #timelineSection>
+  <div class="section-header">
+    <h2 class="section-title">My Experience</h2>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p class="loading-text">Loading portfolio data...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error()) {
+    <div class="error-container">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p class="error-text">{{ error() }}</p>
+      <button class="btn-primary" (click)="dataService.loadInitialData()">Retry</button>
+    </div>
+  }
+
+  <!-- Main Content -->
+  @if (!loading() && !error()) {
+    <div class="tabs-container">
+      <button [class.active]="activeTab === 'journey'" (click)="activeTab = 'journey'">Journey</button>
+      <button [class.active]="activeTab === 'resume'" (click)="activeTab = 'resume'">Resume</button>
+      <button [class.active]="activeTab === 'projects'" (click)="activeTab = 'projects'">Projects</button>
+    </div>
+
+    <div class="tab-content">
+      @if (activeTab === 'journey') {
+        <div class="timeline">
+          @for (group of yearGroups(); track group.year) {
+            <div class="year-group" [attr.data-year]="group.year">
+              <div class="year-marker sticky-year">
+                <div class="year-badge">
+                  <span class="year-text">{{ group.year }}</span>
+                  <div class="year-line"></div>
+                </div>
+              </div>
+
+              <div class="year-experiences">
+                @for (exp of group.experiences; track exp.id) {
+                  <div class="experience-wrapper">
+                    <app-timeline-card [data]="$any(exp)"></app-timeline-card>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      @if (activeTab === 'resume') {
+        <div class="resume-container">
+          @for (section of resumeSubsections(); track section.title) {
+            <app-resume-subsection [data]="section"></app-resume-subsection>
+          }
+        </div>
+      }
+
+      @if (activeTab === 'projects') {
+        @defer (on viewport) {
+          <div class="projects-grid">
+            @for (project of projects(); track project.name) {
+              <app-project-card [project]="project"></app-project-card>
+            }
+          </div>
+        } @placeholder {
+          <div class="projects-loading">
+            <mat-spinner diameter="36"></mat-spinner>
+          </div>
+        } @loading (minimum 200ms) {
+          <div class="projects-loading">
+            <mat-spinner diameter="36"></mat-spinner>
+          </div>
+        }
+      }
+    </div>
+  }
+</section>

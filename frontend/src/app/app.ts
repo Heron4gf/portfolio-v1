@@ -1,68 +1,74 @@
-import { Component, signal, effect, inject, PLATFORM_ID, OnInit } from '@angular/core';
-import { isPlatformBrowser, CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
-import { MatIconModule } from '@angular/material/icon';
-import { TimelineCardComponent, Experience } from './components/timeline-card/timeline-card.component';
+import { Component, effect, inject, PLATFORM_ID, OnInit, computed } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ChatbotComponent } from './components/chatbot/chatbot.component';
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { ResumeSubsectionComponent, ResumeSubsectionData } from './components/resume-subsection/resume-subsection.component';
-import { ProjectCardComponent, Project } from './components/project-card/project-card.component';
-import { environment } from '../environments/environment';
+import { HeroSectionComponent } from './components/hero-section/hero-section.component';
+import { ExperienceSectionComponent } from './components/experience-section/experience-section.component';
+import { PortfolioDataService } from './services/portfolio-data.service';
+import { ResumeSubsectionData } from './components/resume-subsection/resume-subsection.component';
 import Lenis from 'lenis';
-
-
-export interface YearGroup {
-  year: string;
-  experiences: Experience[];
-}
-
-export interface ResumeData {
-  work_experience: any[];
-  studies: any[];
-  certifications: any[];
-}
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    CommonModule,
-    MatIconModule,
-    TimelineCardComponent,
     ChatbotComponent,
     HeaderComponent,
     FooterComponent,
-    ResumeSubsectionComponent,
-    ProjectCardComponent
+    HeroSectionComponent,
+    ExperienceSectionComponent
   ],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  template: `
+    <div class="portfolio-container">
+      <div class="fixed-background"></div>
+      
+      <main class="main-content">
+        <app-header></app-header>
+        <app-hero-section></app-hero-section>
+        <app-experience-section [resumeSubsections]="resumeSubsections"></app-experience-section>
+        <app-chatbot></app-chatbot>
+      </main>
+
+      <app-footer></app-footer>
+    </div>
+  `,
+  styles: [`
+    :host {
+      display: block;
+      min-height: 100vh;
+    }
+
+    .fixed-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f1f3f4 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .portfolio-container {
+      min-height: 100vh;
+      background: #f8f9fa;
+    }
+
+    .main-content {
+      position: relative;
+      padding-bottom: 40px;
+    }
+  `]
 })
 export class App implements OnInit {
   private platformId = inject(PLATFORM_ID);
-  private http = inject(HttpClient);
+  dataService = inject(PortfolioDataService);
   private lenis: Lenis | null = null;
 
-  // Tab state
-  activeTab: 'journey' | 'resume' | 'projects' = 'journey';
-
-  // Journey data
-  yearGroups = signal<YearGroup[]>([]);
-
-  // Resume data
-  resumeData = signal<ResumeData | null>(null);
-
-  // Projects data
-  projects = signal<Project[]>([]);
-
-  loading = signal(true);
-  error = signal<string | null>(null);
-
-  // Resume subsections computed from resumeData
-  resumeSubsections = (): ResumeSubsectionData[] => {
-    const data = this.resumeData();
+  // Resume subsections as computed signal
+  resumeSubsections = computed<ResumeSubsectionData[]>(() => {
+    const data = this.dataService.resumeData();
     if (!data) return [];
     return [
       {
@@ -81,7 +87,7 @@ export class App implements OnInit {
         items: data.certifications || []
       }
     ];
-  };
+  });
 
   constructor() {
     effect(() => {
@@ -92,44 +98,7 @@ export class App implements OnInit {
   }
 
   async ngOnInit() {
-    try {
-      // Load Journey + Resume first (fast)
-      const [journeyData, resumeResponse] = await Promise.all([
-        firstValueFrom(this.http.get<Experience[]>(`${environment.apiUrl}/journey`)),
-        firstValueFrom(this.http.get<ResumeData>(`${environment.apiUrl}/resume`))
-      ]);
-
-      // Process journey
-      const grouped = journeyData.reduce((acc, entry) => {
-        const year = String(entry.year);
-        acc[year] = acc[year] ? [...acc[year], entry] : [entry];
-        return acc;
-      }, {} as Record<string, Experience[]>);
-
-      this.yearGroups.set(
-        Object.entries(grouped)
-          .sort(([a], [b]) => Number(b) - Number(a))
-          .map(([year, experiences]) => ({ year, experiences }))
-      );
-
-      // Set resume
-      this.resumeData.set(resumeResponse);
-
-      // UI can now render
-      this.loading.set(false);
-
-      // 🔥 Load projects in the background (slow)
-      this.http.get<Project[]>(`${environment.apiUrl}/projects`)
-        .subscribe({
-          next: (projectsData) => this.projects.set(projectsData),
-          error: () => console.error("Failed to load projects")
-        });
-
-    } catch (e) {
-      this.error.set('Failed to load data.');
-      console.error('Error loading data:', e);
-      this.loading.set(false);
-    }
+    await this.dataService.loadInitialData();
   }
 
   private initLenis() {
