@@ -2,7 +2,19 @@
   display: block;
 }
 
-/* Use global .card-base + .glass-effect classes */
-.timeline-card {
-  /* Uses global .card-base and .glass-effect classes in template */
+.timeline-card.mat-mdc-card {
+  background: rgba(255, 255, 255, 0.02) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s ease !important;
+  padding: 0;
+}
+
+.timeline-card.mat-mdc-card:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
 }

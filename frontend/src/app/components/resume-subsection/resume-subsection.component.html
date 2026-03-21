@@ -42,7 +42,9 @@
               </div>
 
               <div class="relative overflow-hidden transition-[max-height] duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] w-full" [style.max-height]="expandedState[item.title] ? '800px' : '4.5rem'">
-                <div class="text-gray-600 leading-relaxed">{{ item.description }}</div>
+                <div class="markdown-body text-gray-600 leading-relaxed" 
+                     [innerHTML]="parseMarkdown(item.description)">
+                </div>
                 <div class="absolute bottom-0 left-0 right-0 h-12 fade-overlay pointer-events-none transition-opacity duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]" [class.opacity-0]="expandedState[item.title]"></div>
               </div>
             </div>
