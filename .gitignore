@@ -20,3 +20,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 frontend/environments/environment.prod.ts
+
+# AI interaction logs (mounted directory)
+logs/

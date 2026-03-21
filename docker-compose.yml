@@ -3,6 +3,7 @@ services:
     build: ./backend
     volumes:
       - ./data:/data
+      - ./logs:/app/logs
       - ./.env:/app/.env:ro
     environment:
       - BASE_URL=${BASE_URL}
@@ -12,6 +13,9 @@ services:
       - CORS_ORIGINS=*
       - GITHUB_USERNAME=${GITHUB_USERNAME}
       - GITHUB_ACCESS_TOKEN=${GITHUB_ACCESS_TOKEN}
+      - LOGS_DIR=/app/logs
+      - MAX_RETRIES=${MAX_RETRIES:-3}
+      - RETRY_DELAY=${RETRY_DELAY:-0.5}
     ports:
       - "8000:8000"
 
