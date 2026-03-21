@@ -1,18 +1,88 @@
 work_experience:
-  - title: "AI Research Intern — KI-4-KMU"
-    organization: "FHNW"
+  - title: "Thesis & Internship — KI-4-KMU"
+    organization: "FHNW – University of Applied Sciences and Arts Northwestern Switzerland"
     period: "Feb 2026 – Jul 2026"
-    description: "..."
-    tags: [...]
+    description: >
+      Research internship and bachelor thesis focused on accelerating AI adoption for Swiss SMEs.
+      Engineering multi-agent orchestration pipelines using Reinforcement Learning and Hybrid-RAG
+      to leverage Small Language Models (SLMs) as cost-effective alternatives to large commercial LLMs.
+      Achieving superior performance with models up to 97x smaller than traditional LLMs,
+      translating advanced AI research into measurable, practical business outcomes for local enterprises.
+    tags: [AI, Multi-Agent, RAG, Reinforcement Learning, SLM, Python, Research, Switzerland]
+    link: "https://www.fhnw.ch"
+
+  - title: "Software Developer (Part-Time)"
+    organization: "Università di Camerino"
+    period: "Apr 2025 – Sep 2025"
+    description: >
+      Developed internal tools for the university's administrative division to manage
+      university–company agreements and institutional workflows on Microsoft SharePoint.
+      Built automated processes using PowerApps and Power Automate to reduce manual overhead.
+      Collaborated directly with university staff to gather requirements and iterate on solutions.
+      Delivered production-ready tools within an academic-institutional environment.
+    tags: [PowerApps, Power Automate, SharePoint, Microsoft 365, Full Stack]
+    link: "https://www.unicam.it"
+
+  - title: "Freelance Full Stack Developer"
+    organization: "Fiverr (Remote)"
+    period: "2021 – 2023"
+    description: >
+      Delivered custom software solutions for 60+ international clients across various domains,
+      developing strong requirement analysis and client communication skills from an early age.
+      Built and deployed proprietary products running on 500+ game servers worldwide,
+      managing production pipelines with zero downtime serving over 50,000 active players.
+      Gained hands-on experience in Java, SQL, server architecture and agile delivery under real constraints.
+    tags: [Java, SQL, Full Stack, Game Servers, Client Management, Production]
+    link: "https://www.fiverr.com"
+
 
 studies:
   - title: "BSc Computer Science & Digital Communication"
     organization: "Università di Camerino"
-    period: "Sep 2023 – 2026"
-    description: "..."
+    period: "Sep 2023 – Jul 2026 (expected)"
+    description: >
+      Bachelor's degree in Computer Science with a focus on digital communication and software engineering.
+      Awarded the WELCOMEINUNICAM scholarship at the highest level upon admission with top marks.
+      Led and organized talks, events and hackathons through the TODO STEM students' association.
+      Selected as the top Erasmus+ candidate for thesis and internship placement at FHNW, Switzerland.
+      Developed a broad technical foundation covering algorithms, AI, software architecture and data systems.
+    tags: [Computer Science, AI, Software Engineering, Erasmus+, Scholarship]
+    link: "https://www.unicam.it"
+
 
 certifications:
-  - title: "Hugging Face Agents Course Certificate"
+  - title: "AI Agents Course Certificate"
     organization: "Hugging Face"
-    period: "2025"
-    description: "..."
+    period: "Jul 2025"
+    description: >
+      Completed the official Hugging Face AI Agents course covering the design and implementation
+      of autonomous AI agents using modern LLM-based frameworks and tool-use patterns.
+      Gained hands-on experience building agents with memory, planning, and multi-step reasoning.
+      Explored integration with Hugging Face's ecosystem including Transformers and the Hub.
+      Applied knowledge directly to personal projects such as BetterAgent and Prompts-Engine.
+    tags: [AI Agents, LLM, Hugging Face, Transformers, Python]
+    link: "https://huggingface.co/learn/agents-course"
+
+  - title: "Statistics for Big Data"
+    organization: "Università degli Studi di Napoli Parthenope"
+    period: "Aug 2025"
+    description: >
+      Completed a specialized course on statistical methods applied to large-scale datasets
+      and big data pipelines, covering probability theory, inferential statistics and data modeling.
+      Gained practical knowledge of analytical techniques relevant to AI and machine learning workflows.
+      Strengthened the mathematical foundation underpinning data-driven research and model evaluation.
+      Complementary to applied AI work carried out during the FHNW research internship.
+    tags: [Statistics, Big Data, Data Science, Mathematics, Analytics]
+    link: "https://www.uniparthenope.it"
+
+  - title: "C1 Advanced — CAE"
+    organization: "Cambridge Assessment English"
+    period: "Jul 2023"
+    description: >
+      Achieved the Cambridge C1 Advanced (CAE) English certification, demonstrating high-level
+      proficiency in reading, writing, listening and speaking in professional and academic contexts.
+      C1 level enables full participation in international research, internships and conferences.
+      Certification used as formal proof of English competency for Erasmus+ and FHNW applications.
+      Reflects consistent use of English across technical documentation, client communication and academic writing.
+    tags: [English, C1, Cambridge, CAE, Language Certification]
+    link: "https://www.cambridgeenglish.org/exams-and-tests/advanced"

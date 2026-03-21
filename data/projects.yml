@@ -1,0 +1,204 @@
+- name: health-app
+  description: Angular web app for daily therapy management, allowing patients, caregivers
+    and pharmacists to track medication adherence, view therapy history via a calendar,
+    and interact via voice commands
+  url: https://github.com/Heron4gf/health-app
+  stars: 0
+  last_updated: '2026-03-20T09:50:32Z'
+  commits: 5
+- name: ai-slides
+  description: Web tool that generates presentation slides from a topic or text input
+    using AI, automating slide structure, content and layout
+  url: https://github.com/Heron4gf/ai-slides
+  stars: 19
+  last_updated: '2026-03-17T21:03:12Z'
+  commits: 2
+- name: FlashcardsFrontend
+  description: Frontend interface for the AI-powered flashcard system, providing a
+    study UI to browse, review and interact with AI-generated flashcards from FlashcardsAPI
+  url: https://github.com/Heron4gf/FlashcardsFrontend
+  stars: 0
+  last_updated: '2026-03-15T18:07:32Z'
+  commits: 60
+- name: AIflashcardsGenerator
+  description: AI service that automatically generates study flashcards from input
+    text or documents, feeding content to the flashcard platform
+  url: https://github.com/Heron4gf/AIflashcardsGenerator
+  stars: 1
+  last_updated: '2026-03-15T18:01:11Z'
+  commits: 22
+- name: FlashcardsAPI
+  description: Backend REST API powering the flashcard platform, handling card storage,
+    retrieval and user management for FlashcardsFrontend and AIflashcardsGenerator
+  url: https://github.com/Heron4gf/FlashcardsAPI
+  stars: 0
+  last_updated: '2026-03-15T17:59:50Z'
+  commits: 27
+- name: voice-clone-rt
+  description: Dockerized REST API service enabling real-time voice cloning using
+    Qwen3-TTS, designed for low-latency streaming scenarios with custom speaker voice
+    profiles
+  url: https://github.com/Heron4gf/voice-clone-rt
+  stars: 0
+  last_updated: '2026-02-09T19:13:09Z'
+  commits: 23
+- name: wav2lip-container
+  description: Dockerized deployment of Wav2Lip, a lip-sync deep learning model that
+    animates a face video to match any audio input
+  url: https://github.com/Heron4gf/wav2lip-container
+  stars: 0
+  last_updated: '2026-02-07T17:32:18Z'
+  commits: 2
+- name: HackEngine
+  description: Software engineering university project implementing a game engine
+    architecture, developed following software design principles and patterns
+  url: https://github.com/Heron4gf/HackEngine
+  stars: 1
+  last_updated: '2026-01-14T18:27:53Z'
+  commits: 45
+- name: ytDownloader-dockerized
+  description: Containerized YouTube media streamer and downloader built with FastAPI,
+    Angular and Docker, supporting video and audio extraction
+  url: https://github.com/Heron4gf/ytDownloader-dockerized
+  stars: 0
+  last_updated: '2025-12-04T11:49:26Z'
+  commits: 1
+- name: pyStickyNotes
+  description: Lightweight desktop sticky notes application built with Python, allowing
+    users to create, edit and persist notes directly on their desktop
+  url: https://github.com/Heron4gf/pyStickyNotes
+  stars: 1
+  last_updated: '2025-11-27T22:05:11Z'
+  commits: 1
+- name: video-factchecker
+  description: AI pipeline that processes video content and performs automated fact-checking
+    on spoken or displayed claims, returning verified results with sources
+  url: https://github.com/Heron4gf/video-factchecker
+  stars: 1
+  last_updated: '2025-10-16T14:13:55Z'
+  commits: 3
+- name: RicetteHackathon
+  description: Hackathon project that uses AI to generate visual step-by-step cooking
+    videos from recipes, combining LLMs and video synthesis to demonstrate how dishes
+    are prepared
+  url: https://github.com/Heron4gf/RicetteHackathon
+  stars: 0
+  last_updated: '2025-10-16T08:17:49Z'
+  commits: 3
+- name: MineData
+  description: Lightweight Java data-collection library for Minecraft servers, enabling
+    plugins to capture, store and query in-game player and world events
+  url: https://github.com/Heron4gf/MineData
+  stars: 0
+  last_updated: '2025-09-15T22:50:30Z'
+  commits: 4
+- name: Budget-Familiare
+  description: Academic JavaFX project for managing household budgets, built with
+    the MVC architectural pattern and a graphical interface for tracking income and
+    expenses
+  url: https://github.com/Heron4gf/Budget-Familiare
+  stars: 0
+  last_updated: '2025-09-12T11:10:00Z'
+  commits: 7
+- name: spese-familiari
+  description: Java project to manage family expenses
+  url: https://github.com/Heron4gf/spese-familiari
+  stars: 0
+  last_updated: '2025-09-10T21:37:24Z'
+  commits: 20
+- name: lavai-ui
+  description: Just the UI for lavai manager
+  url: https://github.com/Heron4gf/lavai-ui
+  stars: 1
+  last_updated: '2025-09-06T10:46:34Z'
+  commits: 4
+- name: lavai
+  description: Just a library to store AI clients and API key for other applications
+  url: https://github.com/Heron4gf/lavai
+  stars: 1
+  last_updated: '2025-09-06T10:25:36Z'
+  commits: 7
+- name: Newfiles
+  description: Create new files and projects with AI
+  url: https://github.com/Heron4gf/Newfiles
+  stars: 1
+  last_updated: '2025-08-27T17:10:56Z'
+  commits: 8
+- name: ContextResizer
+  description: Do more with less tokens
+  url: https://github.com/Heron4gf/ContextResizer
+  stars: 1
+  last_updated: '2025-07-25T14:51:14Z'
+  commits: 3
+- name: HistoryPilot
+  description: 'HistoryPilot is a web extension for chromium-based browsers that lets
+    you instantly verify any historical fact you come across using AI. It''s a great
+    tool for students, researchers, or enthusiasts. '
+  url: https://github.com/Heron4gf/HistoryPilot
+  stars: 0
+  last_updated: '2025-06-26T13:54:01Z'
+  commits: 7
+- name: hackaton-valtellina
+  description: null
+  url: https://github.com/Heron4gf/hackaton-valtellina
+  stars: 1
+  last_updated: '2025-06-16T13:35:12Z'
+  commits: 1
+- name: rag-notes
+  description: Manage clipboard and notes in a vector database
+  url: https://github.com/Heron4gf/rag-notes
+  stars: 2
+  last_updated: '2025-06-09T07:16:10Z'
+  commits: 8
+- name: Prompts-Engine
+  description: A powerful and flexible Python library for generating well-structured
+    prompts for Large Language Models (LLMs)
+  url: https://github.com/Heron4gf/Prompts-Engine
+  stars: 2
+  last_updated: '2025-05-31T20:18:46Z'
+  commits: 8
+- name: HPluginMessanger
+  description: Simple and lightweight Plugin Messanging API for Bukkit and Velocity.
+    Uses DatagramSocket in Async Threads
+  url: https://github.com/Heron4gf/HPluginMessanger
+  stars: 1
+  last_updated: '2025-05-09T14:57:07Z'
+  commits: 14
+- name: BetterAgent
+  description: null
+  url: https://github.com/Heron4gf/BetterAgent
+  stars: 1
+  last_updated: '2025-05-09T14:56:57Z'
+  commits: 7
+- name: hpet
+  description: null
+  url: https://github.com/Heron4gf/hpet
+  stars: 2
+  last_updated: '2025-05-01T21:00:34Z'
+  commits: 60
+- name: portfolio
+  description: My personal portfolio
+  url: https://github.com/Heron4gf/portfolio
+  stars: 0
+  last_updated: '2025-04-16T20:19:25Z'
+  commits: 1
+- name: awesome-hacktoberfest-beryllium-bear
+  description: 'Repository dell''hackathon: Unicam Hacktoberfest v4.0 (code name:
+    Beryllium Bear)'
+  url: https://github.com/Heron4gf/awesome-hacktoberfest-beryllium-bear
+  stars: 1
+  last_updated: '2025-04-13T17:10:18Z'
+  commits: 11
+- name: HVelocityPackFix
+  description: Simply don't reload the same texture pack for players when switching
+    between servers in a proxy
+  url: https://github.com/Heron4gf/HVelocityPackFix
+  stars: 1
+  last_updated: '2025-04-13T17:10:16Z'
+  commits: 2
+- name: Novaverse-InventoryDrops
+  description: A simple configurable Kill chest system for Novaverse server
+  url: https://github.com/Heron4gf/Novaverse-InventoryDrops
+  stars: 1
+  last_updated: '2025-04-13T17:10:06Z'
+  commits: 3

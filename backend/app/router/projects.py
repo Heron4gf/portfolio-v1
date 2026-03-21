@@ -2,12 +2,16 @@ import os
 import re
 import time
 import httpx
-from fastapi import APIRouter, HTTPException
+import yaml
+from fastapi import APIRouter, BackgroundTasks
+from pathlib import Path
 
 router = APIRouter(prefix="/api/v1/projects", tags=["projects"])
 
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "Heron4gf")
 GITHUB_ACCESS_TOKEN = os.getenv("GITHUB_ACCESS_TOKEN", "")
+
+DATA_PATH = Path(os.getenv("DATA_PATH", Path(__file__).parents[2] / "data")) / "projects.yml"
 
 cache = {
     "data": None,
@@ -15,20 +19,25 @@ cache = {
 }
 CACHE_TTL = 3600
 
+def load_projects() -> list:
+    if os.path.exists(DATA_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            return yaml.safe_load(f) or []
+    return []
+
+def save_projects(data: list):
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        yaml.safe_dump(data, f, sort_keys=False)
+
 def github_headers():
     h = {"Accept": "application/vnd.github+json"}
     if GITHUB_ACCESS_TOKEN:
-        print("Using GitHub access token")
         h["Authorization"] = f"Bearer {GITHUB_ACCESS_TOKEN}"
-    else:
-        print("Not using GitHub access token")
     return h
 
-@router.get("")
-async def get_projects():
-    current_time = time.time()
-    if cache["data"] and (current_time - cache["timestamp"] < CACHE_TTL):
-        return cache["data"]
+async def fetch_and_update_cache():
+    loaded_data = load_projects()
+    existing_projects = {p["name"]: p for p in loaded_data if isinstance(p, dict) and "name" in p}
 
     async with httpx.AsyncClient() as client:
         resp = await client.get(
@@ -37,8 +46,8 @@ async def get_projects():
             headers=github_headers(),
         )
         if resp.status_code != 200:
-            raise HTTPException(status_code=resp.status_code, detail=f"GitHub API error: {resp.text}")
-        
+            return
+
         repos = resp.json()
         projects = []
         for repo in repos:
@@ -56,9 +65,12 @@ async def get_projects():
             elif commit_resp.status_code == 200:
                 commit_count = len(commit_resp.json())
 
+            existing_repo = existing_projects.get(repo["name"], {})
+            description = existing_repo.get("description") or repo["description"]
+
             projects.append({
                 "name": repo["name"],
-                "description": repo["description"],
+                "description": description,
                 "url": repo["html_url"],
                 "stars": repo["stargazers_count"],
                 "last_updated": repo["updated_at"],
@@ -67,7 +79,24 @@ async def get_projects():
         
         sorted_projects = sorted(projects, key=lambda x: x["last_updated"], reverse=True)
         
+        save_projects(sorted_projects)
         cache["data"] = sorted_projects
-        cache["timestamp"] = current_time
-        
-        return sorted_projects
+        cache["timestamp"] = time.time()
+
+@router.get("")
+async def get_projects(background_tasks: BackgroundTasks):
+    current_time = time.time()
+    
+    if not cache["data"]:
+        cache["data"] = load_projects()
+        if cache["data"]:
+            cache["timestamp"] = os.path.getmtime(DATA_PATH)
+
+    if not cache["data"]:
+        await fetch_and_update_cache()
+        return cache["data"]
+
+    if current_time - cache["timestamp"] >= CACHE_TTL:
+        background_tasks.add_task(fetch_and_update_cache)
+
+    return cache["data"]

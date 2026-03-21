@@ -1,6 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, signal, computed, inject, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { DomSanitizer } from '@angular/platform-browser';
+import { marked } from 'marked';
 
 export interface Project {
   name: string;
@@ -9,44 +12,64 @@ export interface Project {
   stars: number;
   last_updated: string;
   commits: number;
+  tags?: string[];
 }
 
 @Component({
   selector: 'app-project-card',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, MatIconModule, MatCardModule],
+  encapsulation: ViewEncapsulation.None,
   templateUrl: './project-card.component.html',
-  styleUrl: './project-card.component.css' 
+  styleUrls: ['./project-card.component.css']
 })
 export class ProjectCardComponent {
+  private sanitizer = inject(DomSanitizer);
   @Input({ required: true }) project!: Project;
 
-    openProject() {
-        window.open(this.project.url, '_blank');
+  fullscreenImage = signal<string | null>(null);
+  isExpanded = signal(false);
+
+  parsedDescription = computed(() => {
+    if (!this.project?.description) return null;
+    const rawHtml = marked.parse(this.project.description) as string;
+    return this.sanitizer.bypassSecurityTrustHtml(rawHtml);
+  });
+
+  toggleExpand() {
+    this.isExpanded.update(expanded => !expanded);
+  }
+
+  handleCardClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    if (target.tagName.toLowerCase() === 'img') {
+      this.fullscreenImage.set((target as HTMLImageElement).src);
+      event.stopPropagation();
+    } else if (!target.closest('button')) {
+      this.toggleExpand();
     }
+  }
 
-    formatDate(dateString: string) {
-        const date = new Date(dateString);
-        const today = new Date();
+  closeFullscreen(event: Event) {
+    event.stopPropagation();
+    this.fullscreenImage.set(null);
+  }
 
-        // Normalize times to midnight for accurate day comparison
-        const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-        const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  openProject(event: Event) {
+    event.stopPropagation();
+    window.open(this.project.url, '_blank');
+  }
 
-        const diffInMs = t.getTime() - d.getTime();
-        const diffInDays = diffInMs / (1000 * 60 * 60 * 24);
+  formatDate(dateString: string) {
+    const date = new Date(dateString);
+    const today = new Date();
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const diffInMs = t.getTime() - d.getTime();
+    const diffInDays = diffInMs / (1000 * 60 * 60 * 24);
 
-        if (diffInDays === 0) {
-            return "Today";
-        }
-
-        if (diffInDays === 1) {
-            return "Yesterday";
-        }
-
-        return date.toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long"
-        });
-    }
+    if (diffInDays === 0) return "Today";
+    if (diffInDays === 1) return "Yesterday";
+    return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
+  }
 }

@@ -36,10 +36,9 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-left: 64px;
 }
 
-.resume-item {
+.timeline-card {
   background: rgba(255, 255, 255, 0.02) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -47,57 +46,16 @@
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05) !important;
   transition: all 0.2s ease !important;
-  padding: 20px 24px;
+  padding: 0;
 }
 
-.resume-item:hover {
+.timeline-card:hover {
   border-color: rgba(255, 255, 255, 0.2) !important;
   background: rgba(255, 255, 255, 0.05) !important;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
 }
 
-.item-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 4px;
-}
-
-.item-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #222;
-  margin: 0;
-}
-
-.item-period {
-  font-size: 0.875rem;
-  color: #888;
-  white-space: nowrap;
-}
-
-.item-organization {
-  font-size: 0.95rem;
-  color: #666;
-  margin: 0 0 12px 0;
-}
-
-.item-description {
-  font-size: 0.9rem;
-  color: #555;
-  line-height: 1.6;
-  margin: 0 0 12px 0;
-}
-
-.item-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tag {
+.glass-chip {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -110,17 +68,6 @@
   font-weight: 500;
 }
 
-@media (max-width: 768px) {
-  .subsection-items {
-    padding-left: 0;
-  }
-
-  .item-header {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .item-period {
-    white-space: normal;
-  }
+.fade-overlay {
+  background: linear-gradient(to bottom, transparent, rgba(250, 250, 250, 0.9));
 }

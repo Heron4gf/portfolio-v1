@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
 
 export interface ResumeItem {
   title: string;
@@ -8,6 +9,8 @@ export interface ResumeItem {
   period: string;
   description: string;
   tags?: string[];
+  image?: string;
+  icon?: string;
 }
 
 export interface ResumeSubsectionData {
@@ -19,11 +22,16 @@ export interface ResumeSubsectionData {
 @Component({
   selector: 'app-resume-subsection',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, MatIconModule, MatCardModule],
   templateUrl: './resume-subsection.component.html',
   styleUrls: ['./resume-subsection.component.css']
 })
 export class ResumeSubsectionComponent {
   @Input() data!: ResumeSubsectionData;
   @Input() accentColor: string = '#333';
+  expandedState: Record<string, boolean> = {};
+
+  toggleExpand(title: string) {
+    this.expandedState[title] = !this.expandedState[title];
+  }
 }
