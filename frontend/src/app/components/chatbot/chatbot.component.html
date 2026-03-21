@@ -3,7 +3,7 @@
   @if (response()) {
     <div class="response-popup">
       <button class="close-btn" (click)="closePopup()">✕</button>
-      <p>{{ response() }}</p>
+      <p [innerHTML]="formatBoldText(response())"></p>
     </div>
   }
 

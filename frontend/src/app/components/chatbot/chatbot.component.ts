@@ -1,10 +1,10 @@
-import { Component, signal, output } from '@angular/core';
+import { Component, signal, output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { HttpClient } from '@angular/common/http';
-import { inject } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 export interface ScrollToSectionArgs {
   year: string;
@@ -19,11 +19,19 @@ export interface ScrollToSectionArgs {
 })
 export class ChatbotComponent {
   private http = inject(HttpClient);
+  private sanitizer = inject(DomSanitizer);
 
   queryText = '';
   isLoading = signal(false);
   response = signal<string | null>(null);
   scrollTarget = output<string>(); // emits a year string
+
+  formatBoldText(text: string | null): SafeHtml {
+    if (!text) return '';
+    // Convert **text** to <strong>text</strong>
+    const converted = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    return this.sanitizer.bypassSecurityTrustHtml(converted);
+  }
 
   onSend() {
     const text = this.queryText.trim();
