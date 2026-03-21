@@ -113,6 +113,11 @@ input::placeholder {
 
 .icon-btn {
   color: #1d1d1f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  line-height: 0;
 }
 
 .icon-btn:disabled {

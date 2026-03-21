@@ -20,13 +20,13 @@ def sanitizeQuery(query: str):
 def build_system_prompt() -> str:
     journey_entries = load_journey()
     journey_text = "\n\n".join(
-        f"**{e['title']}** at {e['organization']} ({e['period']})\n{e['description']}"
+        f"{e['title']} at {e['organization']} ({e['period']})\n{e['description']}"
         for e in journey_entries
     )
 
     project_entries = load_projects()
     projects_text = "\n\n".join(
-        f"**{p['title']}**\n{p['description']}"
+        f"{p['name']}\n{p['description']}"
         for p in project_entries
     )
 

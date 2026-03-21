@@ -3,6 +3,7 @@ from ..models.schemas import GenerateRequest, GenerateResponse
 import os
 from openai import AsyncOpenAI
 from ..utils.prompt import build_system_prompt, prevent_jailbreak_prompt, sanitizeQuery
+import re
 
 router = APIRouter(prefix="/api/v1", tags=["generation"])
 
@@ -37,7 +38,8 @@ async def generate_ai_response(request: GenerateRequest):
                 {"role": "user", "content": f"{sanitized_query}"},
                 {"role": "system", "content": f"{prevent_jailbreak_prompt}"}
             ],
-            max_tokens=300
+            max_tokens=300,
+            reasoning_effort="none"
         )
 
         return GenerateResponse(response=completion.choices[0].message.content)
