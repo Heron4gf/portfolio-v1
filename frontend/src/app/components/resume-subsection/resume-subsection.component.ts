@@ -17,7 +17,6 @@ export interface ResumeItem {
 
 export interface ResumeSubsectionData {
   title: string;
-  icon: string;
   items: ResumeItem[];
 }
 
@@ -31,7 +30,6 @@ export interface ResumeSubsectionData {
 })
 export class ResumeSubsectionComponent {
   @Input() data!: ResumeSubsectionData;
-  @Input() accentColor: string = '#333';
   expandedState: Record<string, boolean> = {};
 
   constructor(private sanitizer: DomSanitizer) {}

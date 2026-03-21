@@ -1,204 +1,633 @@
-- name: health-app
-  description: Angular web app for daily therapy management, allowing patients, caregivers
-    and pharmacists to track medication adherence, view therapy history via a calendar,
-    and interact via voice commands
-  url: https://github.com/Heron4gf/health-app
-  stars: 0
-  last_updated: '2026-03-20T09:50:32Z'
-  commits: 5
-- name: ai-slides
-  description: Web tool that generates presentation slides from a topic or text input
-    using AI, automating slide structure, content and layout
-  url: https://github.com/Heron4gf/ai-slides
-  stars: 19
-  last_updated: '2026-03-17T21:03:12Z'
-  commits: 2
 - name: FlashcardsFrontend
-  description: Frontend interface for the AI-powered flashcard system, providing a
-    study UI to browse, review and interact with AI-generated flashcards from FlashcardsAPI
+  description: 'Angular 21 standalone SPA for studying AI-generated flashcards, featuring
+    Firebase email/password and Google authentication.
+
+    Protected routes are enforced via an auth guard, ensuring only logged-in users
+    access the study interface.
+
+    Users can upload PDF files, preview their document library, and launch quiz sessions
+    from any saved file.
+
+    The quiz mode features flip-card animations, score tracking, and full navigation
+    between questions.
+
+    The app supports Angular SSR with an Express server entry, enabling server-side
+    rendering for faster initial load.
+
+    '
   url: https://github.com/Heron4gf/FlashcardsFrontend
   stars: 0
   last_updated: '2026-03-15T18:07:32Z'
   commits: 60
+  featured: false
 - name: AIflashcardsGenerator
-  description: AI service that automatically generates study flashcards from input
-    text or documents, feeding content to the flashcard platform
+  description: 'Containerized FastAPI microservice that automatically generates question-answer
+    flashcards from input text using any OpenAI-compatible LLM.
+
+    The `POST /generate` endpoint accepts up to 20 text strings per request and returns
+    structured JSON flashcard objects.
+
+    Provider, model, and API key are fully configurable via environment variables,
+    supporting Groq, OpenAI, and self-hosted models.
+
+    Docker and Docker Compose setup is included for zero-friction local or cloud deployment.
+
+    Designed as a plug-in microservice for the FlashcardsAPI backend platform.
+
+    '
   url: https://github.com/Heron4gf/AIflashcardsGenerator
   stars: 1
   last_updated: '2026-03-15T18:01:11Z'
   commits: 22
-- name: FlashcardsAPI
-  description: Backend REST API powering the flashcard platform, handling card storage,
-    retrieval and user management for FlashcardsFrontend and AIflashcardsGenerator
-  url: https://github.com/Heron4gf/FlashcardsAPI
-  stars: 0
-  last_updated: '2026-03-15T17:59:50Z'
-  commits: 27
-- name: voice-clone-rt
-  description: Dockerized REST API service enabling real-time voice cloning using
-    Qwen3-TTS, designed for low-latency streaming scenarios with custom speaker voice
-    profiles
-  url: https://github.com/Heron4gf/voice-clone-rt
-  stars: 0
-  last_updated: '2026-02-09T19:13:09Z'
-  commits: 23
+  featured: false
 - name: wav2lip-container
-  description: Dockerized deployment of Wav2Lip, a lip-sync deep learning model that
-    animates a face video to match any audio input
+  description: 'Dockerized deployment wrapper for Wav2Lip, the state-of-the-art deep
+    learning model for lip-sync video generation.
+
+    Wav2Lip animates a face video to accurately match any audio input, producing realistic
+    mouth movements frame by frame.
+
+    The containerization removes the complex native dependency chain, making the model
+    runnable with a single Docker command.
+
+    Useful for dubbing, avatar animation, and AI video pipelines where synchronized
+    speech and facial movement are required.
+
+    Designed to slot into larger multi-container AI workflows as a standalone lip-sync
+    service.
+
+    '
   url: https://github.com/Heron4gf/wav2lip-container
   stars: 0
   last_updated: '2026-02-07T17:32:18Z'
   commits: 2
+  featured: false
 - name: HackEngine
-  description: Software engineering university project implementing a game engine
-    architecture, developed following software design principles and patterns
+  description: 'University software engineering project implementing HackHub, a centralized
+    hackathon management platform built in Java.
+
+    Developed in iterative sprints following structured software design principles,
+    patterns, and UML modeling with Visual Paradigm.
+
+    The architecture applies standard design patterns including MVC and other GoF
+    patterns studied in the IDS course.
+
+    Built collaboratively by a team of three, with each iteration tracked separately
+    in dedicated branches.
+
+    Covers event organization, team monitoring, and participant coordination features
+    for end-to-end hackathon management.
+
+    '
   url: https://github.com/Heron4gf/HackEngine
   stars: 1
   last_updated: '2026-01-14T18:27:53Z'
   commits: 45
+  featured: false
 - name: ytDownloader-dockerized
-  description: Containerized YouTube media streamer and downloader built with FastAPI,
-    Angular and Docker, supporting video and audio extraction
+  description: 'Containerized YouTube media downloader and streamer built with FastAPI
+    on the backend and Angular on the frontend.
+
+    Supports both video and audio extraction from YouTube URLs, with the entire stack
+    orchestrated via Docker Compose.
+
+    The FastAPI backend handles download processing while Angular provides a clean
+    browser-based UI for input and output.
+
+    Single-command startup with Docker makes it immediately runnable on any machine
+    without local Python or Node.js setup.
+
+    Suitable as a self-hosted personal media tool or as a reference for full-stack
+    Angular + FastAPI + Docker projects.
+
+    '
   url: https://github.com/Heron4gf/ytDownloader-dockerized
   stars: 0
   last_updated: '2025-12-04T11:49:26Z'
   commits: 1
+  featured: false
 - name: pyStickyNotes
-  description: Lightweight desktop sticky notes application built with Python, allowing
-    users to create, edit and persist notes directly on their desktop
+  description: 'Lightweight desktop sticky notes application built entirely with Python,
+    requiring no external database or cloud service.
+
+    Notes are persisted locally to disk, surviving restarts and available instantly
+    on the desktop at launch.
+
+    The interface provides simple create, edit, and delete operations through a minimal
+    windowed GUI.
+
+    Designed for users who want a fast, private, offline-first note-taking tool with
+    zero setup friction.
+
+    A clean example of combining Python GUI libraries with straightforward file-based
+    persistence.
+
+    '
   url: https://github.com/Heron4gf/pyStickyNotes
   stars: 1
   last_updated: '2025-11-27T22:05:11Z'
   commits: 1
-- name: video-factchecker
-  description: AI pipeline that processes video content and performs automated fact-checking
-    on spoken or displayed claims, returning verified results with sources
-  url: https://github.com/Heron4gf/video-factchecker
-  stars: 1
-  last_updated: '2025-10-16T14:13:55Z'
-  commits: 3
+  featured: false
 - name: RicetteHackathon
-  description: Hackathon project that uses AI to generate visual step-by-step cooking
-    videos from recipes, combining LLMs and video synthesis to demonstrate how dishes
-    are prepared
+  description: 'Hackathon project combining LLMs and video synthesis to generate visual
+    step-by-step cooking videos from text recipes.
+
+    Given a recipe as input, the system uses AI to produce narrated, visually structured
+    video segments for each cooking step.
+
+    Built under hackathon constraints, the project demonstrates rapid prototyping
+    of multi-modal AI pipelines.
+
+    The architecture connects an LLM for script generation with a video synthesis
+    layer to produce the final output.
+
+    Showcases creative AI application development combining NLP and generative video
+    in a single end-to-end system.
+
+    '
   url: https://github.com/Heron4gf/RicetteHackathon
   stars: 0
   last_updated: '2025-10-16T08:17:49Z'
   commits: 3
+  featured: false
 - name: MineData
-  description: Lightweight Java data-collection library for Minecraft servers, enabling
-    plugins to capture, store and query in-game player and world events
+  description: 'Lightweight Java data-collection library for Minecraft Bukkit/Spigot
+    servers, enabling plugins to capture and store in-game events.
+
+    Provides a simple API for plugins to log player actions, world events, and server-side
+    data into a queryable store.
+
+    Designed to be embedded as a dependency within other plugins, adding analytics
+    capability with minimal overhead.
+
+    Supports structured querying so stored event data can be retrieved and analyzed
+    programmatically.
+
+    Useful for server administrators and developers who need telemetry or audit trails
+    on Minecraft server activity.
+
+    '
   url: https://github.com/Heron4gf/MineData
   stars: 0
   last_updated: '2025-09-15T22:50:30Z'
   commits: 4
+  featured: false
 - name: Budget-Familiare
-  description: Academic JavaFX project for managing household budgets, built with
-    the MVC architectural pattern and a graphical interface for tracking income and
-    expenses
+  description: 'Academic JavaFX project for household budget management, built strictly
+    following the MVC architectural pattern.
+
+    The graphical interface allows users to log income and expense entries, categorize
+    transactions, and view summaries.
+
+    Developed as a university assignment to practice GUI development and software
+    architecture in Java.
+
+    The MVC separation keeps the data model, UI presentation, and controller logic
+    cleanly decoupled and testable.
+
+    Demonstrates competency in JavaFX component design, event handling, and layered
+    application architecture.
+
+    '
   url: https://github.com/Heron4gf/Budget-Familiare
   stars: 0
   last_updated: '2025-09-12T11:10:00Z'
   commits: 7
+  featured: false
 - name: spese-familiari
-  description: Java project to manage family expenses
+  description: 'Java application for tracking and managing family expense records,
+    developed as an early academic project.
+
+    Users can record expenses by category, date, and amount, with the data persisted
+    for later review.
+
+    The project demonstrates core Java object-oriented design applied to a practical
+    personal finance use case.
+
+    Built with 20 commits, reflecting iterative development and incremental feature
+    additions over the project lifecycle.
+
+    Serves as a precursor to the more complete Budget-Familiare JavaFX project with
+    a richer UI and architecture.
+
+    '
   url: https://github.com/Heron4gf/spese-familiari
   stars: 0
   last_updated: '2025-09-10T21:37:24Z'
   commits: 20
+  featured: false
 - name: lavai-ui
-  description: Just the UI for lavai manager
+  description: 'Angular-based user interface for the `lavai` AI client manager, providing
+    a visual layer for managing AI providers and API keys.
+
+    Allows users to configure, switch and monitor AI clients stored in the underlying
+    `lavai` library through a browser UI.
+
+    Built as a standalone frontend that communicates with the `lavai` backend library
+    for state and configuration management.
+
+    Designed to complement the CLI-oriented `lavai` library with a more accessible
+    graphical interface.
+
+    Demonstrates full-stack thinking by pairing a utility library with a dedicated
+    UI for non-technical interaction.
+
+    '
   url: https://github.com/Heron4gf/lavai-ui
   stars: 1
   last_updated: '2025-09-06T10:46:34Z'
   commits: 4
+  featured: false
 - name: lavai
-  description: Just a library to store AI clients and API key for other applications
+  description: 'Python library that centralizes the storage and management of AI provider
+    clients and API keys across multiple applications.
+
+    Acts as a shared credential and client store so different tools and scripts can
+    access AI APIs without duplicating configuration.
+
+    Supports multiple OpenAI-compatible providers, making it easy to switch models
+    or backends from a single config point.
+
+    Designed to be imported as a dependency by other projects in the same ecosystem,
+    including `lavai-ui` and AI tooling scripts.
+
+    Simplifies multi-project AI development by abstracting away repetitive provider
+    initialization and key management boilerplate.
+
+    '
   url: https://github.com/Heron4gf/lavai
   stars: 1
   last_updated: '2025-09-06T10:25:36Z'
   commits: 7
+  featured: false
 - name: Newfiles
-  description: Create new files and projects with AI
+  description: 'CLI tool that scaffolds new files and project structures using AI,
+    generating boilerplate based on a given description or template.
+
+    Users specify what they want to create and the AI generates the initial file content,
+    saving time on repetitive setup tasks.
+
+    Supports multiple file types and project patterns, making it useful for bootstrapping
+    new components, services, or scripts.
+
+    Integrates with OpenAI-compatible APIs, configurable via the `lavai` client library
+    for provider flexibility.
+
+    A productivity tool aimed at developers who want to reduce context-switching and
+    manual boilerplate writing.
+
+    '
   url: https://github.com/Heron4gf/Newfiles
   stars: 1
   last_updated: '2025-08-27T17:10:56Z'
   commits: 8
-- name: ContextResizer
-  description: Do more with less tokens
-  url: https://github.com/Heron4gf/ContextResizer
-  stars: 1
-  last_updated: '2025-07-25T14:51:14Z'
-  commits: 3
+  featured: false
 - name: HistoryPilot
-  description: 'HistoryPilot is a web extension for chromium-based browsers that lets
-    you instantly verify any historical fact you come across using AI. It''s a great
-    tool for students, researchers, or enthusiasts. '
+  description: 'Chromium browser extension that lets users instantly fact-check historical
+    statements directly from any webpage using AI.
+
+    Works by highlighting any historical text, right-clicking, and selecting "Analyze
+    with HistoryPilot" for an immediate AI-powered response with references.
+
+    Compatible with Chrome, Edge, and Opera, with a settings page for configuring
+    your API key and preferred AI model.
+
+    Designed for students, researchers, and curious readers who want to verify historical
+    claims without leaving their browser tab.
+
+    Demonstrates practical browser extension development combined with LLM integration
+    for real-time information verification.
+
+    '
   url: https://github.com/Heron4gf/HistoryPilot
   stars: 0
   last_updated: '2025-06-26T13:54:01Z'
   commits: 7
+  featured: false
 - name: hackaton-valtellina
-  description: null
+  description: 'Hackathon project built for the Valtellina hackathon event, developed
+    rapidly under competition constraints.
+
+    Demonstrates quick prototyping skills and the ability to ship a working product
+    within a tight timeframe.
+
+    Built collaboratively as a team submission, combining multiple contributors''
+    skills toward a shared deliverable.
+
+    The repository reflects a sprint-style development approach typical of hackathon
+    participation.
+
+    A testament to practical, delivery-focused engineering under pressure rather than
+    long-term architectural planning.
+
+    '
   url: https://github.com/Heron4gf/hackaton-valtellina
   stars: 1
   last_updated: '2025-06-16T13:35:12Z'
   commits: 1
-- name: rag-notes
-  description: Manage clipboard and notes in a vector database
-  url: https://github.com/Heron4gf/rag-notes
-  stars: 2
-  last_updated: '2025-06-09T07:16:10Z'
-  commits: 8
+  featured: false
 - name: Prompts-Engine
-  description: A powerful and flexible Python library for generating well-structured
-    prompts for Large Language Models (LLMs)
+  description: 'Python library for composing structured, reusable system prompts for
+    LLMs from modular, categorized components.
+
+    Components cover backgrounds (developer, researcher, teacher), tools (web search,
+    code execution), tone, and instruction presets.
+
+    The `PromptParser` assembles selected components into a well-formatted prompt
+    string, with bullet or numbered list formatting options.
+
+    Integrates natively with the OpenAI API and any compatible provider, with predefined
+    presets like `gentle_dev_agent` for common use cases.
+
+    ![Prompts Engine](https://raw.githubusercontent.com/Heron4gf/Prompts-Engine/main/logo.png)
+
+    '
   url: https://github.com/Heron4gf/Prompts-Engine
   stars: 2
   last_updated: '2025-05-31T20:18:46Z'
   commits: 8
+  featured: false
 - name: HPluginMessanger
-  description: Simple and lightweight Plugin Messanging API for Bukkit and Velocity.
-    Uses DatagramSocket in Async Threads
+  description: 'Lightweight Bukkit and Velocity plugin messaging API that uses `DatagramSocket`
+    in async threads for non-blocking cross-server communication.
+
+    Enables Minecraft plugins to send and receive messages between servers in a proxy
+    network without blocking the main server thread.
+
+    Designed as a simple drop-in dependency for plugin developers who need inter-server
+    messaging without complex broker infrastructure.
+
+    The async thread model ensures high-throughput message passing without impacting
+    server tick performance.
+
+    Compatible with both Bukkit server plugins and Velocity proxy plugins, covering
+    the full PaperMC/Velocity ecosystem.
+
+    '
   url: https://github.com/Heron4gf/HPluginMessanger
   stars: 1
   last_updated: '2025-05-09T14:57:07Z'
   commits: 14
+  featured: false
 - name: BetterAgent
-  description: null
+  description: 'Experimental agentic AI framework focused on improving multi-step
+    task execution reliability and decision quality.
+
+    Addresses common pitfalls in basic LLM agents such as looping, hallucination,
+    and poor tool-use sequencing.
+
+    Provides a structured agent loop with configurable guardrails, making it more
+    robust than vanilla ReAct-style implementations.
+
+    Designed to serve as a foundation for building reliable AI agents that need to
+    complete complex, multi-turn tasks autonomously.
+
+    Part of a broader personal AI tooling ecosystem alongside `lavai`, `Prompts-Engine`,
+    and `ContextResizer`.
+
+    '
   url: https://github.com/Heron4gf/BetterAgent
   stars: 1
   last_updated: '2025-05-09T14:56:57Z'
   commits: 7
+  featured: false
 - name: hpet
-  description: null
+  description: 'Premium Minecraft plugin for packet-based cosmetic pets and cosmetics,
+    supporting Minecraft versions 1.8 through 1.20.x.
+
+    Pets are fully configurable in YAML with custom skins (Base64, HeadDB, MythicMobs,
+    ModelEngine, ItemsAdder), animations, abilities, and levelling systems.
+
+    Supports economy integration via Vault, PlaceholderAPI placeholders, and a full
+    developer API importable via Maven or Gradle.
+
+    Abilities are defined as composable string rules with cooldowns, level requirements,
+    event triggers, and probability modifiers.
+
+    ![HPET](https://i.imgur.com/Y0hEWEY.jpeg)
+
+    '
   url: https://github.com/Heron4gf/hpet
   stars: 2
   last_updated: '2025-05-01T21:00:34Z'
   commits: 60
+  featured: false
 - name: portfolio
-  description: My personal portfolio
+  description: 'First version of my personal portfolio website, serving as the starting
+    point for the current portfolio-v1 rebuild.
+
+    Built as a static site to present personal projects, skills, and background to
+    potential employers and collaborators.
+
+    Established the baseline design language and content structure later iterated
+    upon in the Angular-based portfolio-v1.
+
+    Represents the first public-facing personal brand effort, combining technical
+    and presentation skills.
+
+    Archived as a reference point for design evolution and as a reminder of early-stage
+    full-stack web development work.
+
+    '
   url: https://github.com/Heron4gf/portfolio
   stars: 0
   last_updated: '2025-04-16T20:19:25Z'
   commits: 1
+  featured: false
 - name: awesome-hacktoberfest-beryllium-bear
-  description: 'Repository dell''hackathon: Unicam Hacktoberfest v4.0 (code name:
-    Beryllium Bear)'
+  description: 'Repository for the Unicam Hacktoberfest v4.0 hackathon (code name:
+    Beryllium Bear), built as a collaborative team project.
+
+    Developed as part of the University of Camerino''s annual Hacktoberfest initiative
+    promoting open source contribution.
+
+    The project reflects team-based agile development under event constraints with
+    multiple contributors committing in parallel.
+
+    Demonstrates community participation in the broader open source ecosystem through
+    structured hackathon engagement.
+
+    Part of a broader pattern of active hackathon participation alongside Valtellina
+    and other competition repositories.
+
+    '
   url: https://github.com/Heron4gf/awesome-hacktoberfest-beryllium-bear
   stars: 1
   last_updated: '2025-04-13T17:10:18Z'
   commits: 11
+  featured: false
 - name: HVelocityPackFix
-  description: Simply don't reload the same texture pack for players when switching
-    between servers in a proxy
+  description: "Velocity proxy plugin that prevents redundant texture pack reloads\
+    \ when players switch between servers within the same network.\nSolves a common\
+    \ UX friction point where players see a loading screen for the texture pack on\
+    \ every server switch, even when the pack is identical.\nLightweight and non-intrusive\
+    \ \u2014 simply install and it transparently intercepts pack send events to suppress\
+    \ unnecessary reloads.\nImproves player experience on multi-server Minecraft networks\
+    \ that share a common resource pack across all backend servers.\nA focused, single-purpose\
+    \ utility plugin demonstrating practical Velocity API usage and packet-level server\
+    \ event handling.\n"
   url: https://github.com/Heron4gf/HVelocityPackFix
   stars: 1
   last_updated: '2025-04-13T17:10:16Z'
   commits: 2
+  featured: false
 - name: Novaverse-InventoryDrops
-  description: A simple configurable Kill chest system for Novaverse server
+  description: 'Configurable kill-chest plugin for the Novaverse Minecraft server,
+    dropping a player''s inventory into a persistent chest on death.
+
+    Instead of scattering items on the ground, items are placed into a spawned chest
+    at the death location for clean and fair looting.
+
+    Fully configurable via YAML, allowing server admins to control drop behavior,
+    chest lifetime, and permission-based exclusions.
+
+    Built specifically for the Novaverse server environment but generic enough to
+    be adapted to other PvP or survival servers.
+
+    A practical example of Bukkit event-driven plugin development applied to a real
+    production Minecraft server context.
+
+    '
   url: https://github.com/Heron4gf/Novaverse-InventoryDrops
   stars: 1
   last_updated: '2025-04-13T17:10:06Z'
   commits: 3
+  featured: false
+- name: health-app
+  description: 'Angular web app for daily therapy management, built with Angular,
+    Bootstrap, and the Angular Calendar library.
+
+    Patients, caregivers and pharmacists each have a dedicated login role with a tailored
+    dashboard experience.
+
+    The home screen shows real-time medication adherence status with color-coded indicators
+    (green = taken, red = pending).
+
+    A monthly calendar view lets users navigate therapy history and inspect day-level
+    medication events.
+
+    Voice commands are integrated as an accessibility layer, allowing hands-free interaction
+    with the app.
+
+    '
+  url: https://github.com/Heron4gf/health-app
+  stars: 0
+  last_updated: '2026-03-20T09:50:32Z'
+  commits: 5
+  featured: true
+- name: ai-slides
+  description: 'AI-powered presentation generator that converts any topic or text
+    into a full Quarkdown-formatted slide deck.
+
+    The pipeline runs in 4 sequential steps: web research via DuckDuckGo, image collection,
+    Markdown structuring, and Quarkdown adaptation.
+
+    Each step is driven by a dedicated prompt template stored in the `templates/`
+    folder, making the system highly customizable.
+
+    It supports both a Streamlit web UI and a programmatic Python API for flexible
+    integration.
+
+    The YAML-based configuration allows swapping LLM providers, models, and search
+    parameters without touching code.
+
+    '
+  url: https://github.com/Heron4gf/ai-slides
+  stars: 19
+  last_updated: '2026-03-17T21:03:12Z'
+  commits: 2
+  featured: true
+- name: FlashcardsAPI
+  description: "Microservice backend orchestrating a full document-to-flashcard pipeline:\
+    \ MarkItDown converts documents to Markdown, Unstructured handles semantic chunking,\
+    \ and AIflashcardsGenerator produces the cards.\nAll endpoints require Firebase\
+    \ JWT authentication and ownership scoping \u2014 users can only access their\
+    \ own files.\nNginx acts as a reverse proxy with rate limiting (10 req/s, burst\
+    \ 20) and gzip compression for JSON and text responses.\nBuilt with FastAPI, SQLAlchemy\
+    \ with asyncpg on PostgreSQL 15, and fully orchestrated via Docker Compose.\n\
+    ![Architecture](https://raw.githubusercontent.com/Heron4gf/FlashcardsAPI/main/image.png)\n"
+  url: https://github.com/Heron4gf/FlashcardsAPI
+  stars: 0
+  last_updated: '2026-03-15T17:59:50Z'
+  commits: 27
+  featured: true
+- name: voice-clone-rt
+  description: 'Dockerized REST API for real-time zero-shot voice cloning powered
+    by Qwen3-TTS, optimized for low-latency streaming.
+
+    The `POST /tts` endpoint accepts text and language, returning a `StreamingResponse`
+    WAV audio file for immediate playback.
+
+    Voice profiles are loaded via a `.safetensors` embedding file, mountable locally
+    or fetched remotely from a URL at startup.
+
+    GPU acceleration is supported via NVIDIA Container Toolkit, making it suitable
+    for cloud deployments like RunPod or Lambda.
+
+    Designed for scenarios where custom speaker identity must be preserved in real-time
+    TTS pipelines.
+
+    '
+  url: https://github.com/Heron4gf/voice-clone-rt
+  stars: 0
+  last_updated: '2026-02-09T19:13:09Z'
+  commits: 23
+  featured: true
+- name: video-factchecker
+  description: 'AI pipeline that processes video content and performs automated fact-checking
+    on spoken or displayed claims.
+
+    The system extracts claims from video using transcription or OCR, then routes
+    each one through an LLM-powered verification step.
+
+    Results are returned with source references, making it useful for journalism,
+    research, and media literacy applications.
+
+    The pipeline is designed to be composable, allowing each stage (extraction, checking,
+    sourcing) to be swapped or extended.
+
+    Built as a multi-step agentic workflow that demonstrates LLM tool-use for real-world
+    information verification tasks.
+
+    '
+  url: https://github.com/Heron4gf/video-factchecker
+  stars: 1
+  last_updated: '2025-10-16T14:13:55Z'
+  commits: 3
+  featured: true
+- name: ContextResizer
+  description: 'Python utility that compresses and resizes context passed to LLMs,
+    helping fit more information within token budget constraints.
+
+    Applies summarization and truncation strategies to reduce input size while preserving
+    the most semantically relevant content.
+
+    Addresses the practical problem of long conversation histories or large documents
+    exceeding model context windows.
+
+    Designed to be used as a preprocessing step in agentic pipelines or chatbot backends
+    before sending context to an LLM.
+
+    A focused, single-purpose tool embodying the principle of doing more with fewer
+    tokens.
+
+    '
+  url: https://github.com/Heron4gf/ContextResizer
+  stars: 1
+  last_updated: '2025-07-25T14:51:14Z'
+  commits: 3
+  featured: true
+- name: rag-notes
+  description: "Offline desktop note manager that stores and retrieves notes using\
+    \ a local vector database powered by `BGEM3FlagModel` embeddings.\nSupports semantic\
+    \ search \u2014 find notes by meaning rather than exact keywords \u2014 with configurable\
+    \ similarity thresholds.\nClipboard monitoring automatically detects copied text\
+    \ and offers to save it as a new note, streamlining capture.\nBuilt with CustomTkinter\
+    \ for a modern UI and a clean CRUD API in `vect_db.py` designed to be LLM-ready\
+    \ for future RAG integration.\nA fully offline, privacy-first knowledge management\
+    \ tool that runs entirely on local hardware without any cloud dependency.\n"
+  url: https://github.com/Heron4gf/rag-notes
+  stars: 2
+  last_updated: '2025-06-09T07:16:10Z'
+  commits: 8
+  featured: true

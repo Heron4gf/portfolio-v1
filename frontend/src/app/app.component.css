@@ -14,12 +14,6 @@
   z-index: -1;
 }
 
-.projects-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
 .portfolio-container {
   min-height: 100vh;
   background: #f8f9fa;

@@ -35,52 +35,81 @@ def github_headers():
         h["Authorization"] = f"Bearer {GITHUB_ACCESS_TOKEN}"
     return h
 
+async def fetch_repos(client: httpx.AsyncClient, username: str):
+    resp = await client.get(
+        f"https://api.github.com/users/{username}/repos",
+        params={"sort": "updated", "per_page": 30},
+        headers=github_headers(),
+    )
+
+    if resp.status_code != 200:
+        return None
+
+    return resp.json()
+
+async def fetch_commit_count(client: httpx.AsyncClient, username: str, repo_name: str) -> int:
+    resp = await client.get(
+        f"https://api.github.com/repos/{username}/{repo_name}/commits",
+        params={"per_page": 1},
+        headers=github_headers(),
+    )
+
+    if resp.status_code != 200:
+        return 0
+
+    link = resp.headers.get("Link", "")
+
+    # Pagination trick: extract last page number
+    if 'rel="last"' in link:
+        match = re.search(r'page=(\d+)>; rel="last"', link)
+        if match:
+            return int(match.group(1))
+
+    # No pagination → count returned commits (usually 1)
+    return len(resp.json())
+
+async def build_project_list(repos, existing_projects, client, username: str):
+    projects = []
+
+    for repo in repos:
+        commit_count = await fetch_commit_count(client, username, repo["name"])
+
+        existing_repo = existing_projects.get(repo["name"], {})
+        description = existing_repo.get("description") or repo["description"]
+
+        featured = existing_repo.get("featured", False)
+        projects.append({
+            "name": repo["name"],
+            "description": description,
+            "url": repo["html_url"],
+            "stars": repo["stargazers_count"],
+            "last_updated": repo["updated_at"],
+            "commits": commit_count,
+            "featured": featured,
+        })
+
+    return projects
+
 async def fetch_and_update_cache():
     loaded_data = load_projects()
-    existing_projects = {p["name"]: p for p in loaded_data if isinstance(p, dict) and "name" in p}
+    existing_projects = {
+        p["name"]: p for p in loaded_data
+        if isinstance(p, dict) and "name" in p
+    }
 
     async with httpx.AsyncClient() as client:
-        resp = await client.get(
-            f"https://api.github.com/users/{GITHUB_USERNAME}/repos",
-            params={"sort": "updated", "per_page": 30},
-            headers=github_headers(),
-        )
-        if resp.status_code != 200:
+        repos = await fetch_repos(client, GITHUB_USERNAME)
+        if repos is None:
             return
 
-        repos = resp.json()
-        projects = []
-        for repo in repos:
-            commit_resp = await client.get(
-                f"https://api.github.com/repos/{GITHUB_USERNAME}/{repo['name']}/commits",
-                params={"per_page": 1},
-                headers=github_headers(),
-            )
-            commit_count = 0
-            link = commit_resp.headers.get("Link", "")
-            if 'rel="last"' in link:
-                match = re.search(r'page=(\d+)>; rel="last"', link)
-                if match:
-                    commit_count = int(match.group(1))
-            elif commit_resp.status_code == 200:
-                commit_count = len(commit_resp.json())
+        projects = await build_project_list(repos, existing_projects, client, GITHUB_USERNAME)
+        projects.sort(
+            key=lambda x: (not x["featured"], x["last_updated"]),
+            reverse=True
+        )
 
-            existing_repo = existing_projects.get(repo["name"], {})
-            description = existing_repo.get("description") or repo["description"]
-
-            projects.append({
-                "name": repo["name"],
-                "description": description,
-                "url": repo["html_url"],
-                "stars": repo["stargazers_count"],
-                "last_updated": repo["updated_at"],
-                "commits": commit_count,
-            })
-        
-        sorted_projects = sorted(projects, key=lambda x: x["last_updated"], reverse=True)
-        
-        save_projects(sorted_projects)
-        cache["data"] = sorted_projects
+        save_projects(projects)
+        cache["data"] = projects
         cache["timestamp"] = time.time()
 
 @router.get("")

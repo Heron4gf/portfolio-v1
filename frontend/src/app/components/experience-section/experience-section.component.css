@@ -90,11 +90,49 @@
   font-weight: 700;
 }
 
+.projects-container {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.project-group {
+  position: relative;
+}
+
+.group-marker {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.group-badge {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.group-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.group-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #333, transparent);
+  min-width: 100px;
+}
+
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 24px;
 }
+
 
 .resume-container {
   display: flex;

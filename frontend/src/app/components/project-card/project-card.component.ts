@@ -7,6 +7,7 @@ import { marked } from 'marked';
 
 export interface Project {
   name: string;
+  featured?: boolean;
   description: string | null;
   url: string;
   stars: number;

@@ -43,7 +43,7 @@
               <div class="year-experiences">
                 @for (exp of group.experiences; track exp.id) {
                   <div class="experience-wrapper">
-                    <app-timeline-card [data]="$any(exp)"></app-timeline-card>
+                    <app-timeline-card [data]="exp"></app-timeline-card>
                   </div>
                 }
               </div>
@@ -62,9 +62,39 @@
 
       @if (activeTab === 'projects') {
         @defer (on viewport) {
-          <div class="projects-grid">
-            @for (project of projects(); track project.name) {
-              <app-project-card [project]="project"></app-project-card>
+          <div class="projects-container">
+            @if (featuredProjects().length > 0) {
+              <div class="project-group">
+                <div class="group-marker">
+                  <div class="group-badge">
+                    <span class="group-text">Featured Projects</span>
+                    <div class="group-line"></div>
+                  </div>
+                </div>
+
+                <div class="projects-grid">
+                  @for (project of featuredProjects(); track project.name) {
+                    <app-project-card [project]="project"></app-project-card>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (recentProjects().length > 0) {
+              <div class="project-group">
+                <div class="group-marker">
+                  <div class="group-badge">
+                    <span class="group-text">Recent Projects</span>
+                    <div class="group-line"></div>
+                  </div>
+                </div>
+
+                <div class="projects-grid">
+                  @for (project of recentProjects(); track project.name) {
+                    <app-project-card [project]="project"></app-project-card>
+                  }
+                </div>
+              </div>
             }
           </div>
         } @placeholder {

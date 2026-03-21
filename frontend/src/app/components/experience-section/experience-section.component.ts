@@ -1,10 +1,10 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TimelineCardComponent } from '../timeline-card/timeline-card.component';
 import { ResumeSubsectionComponent, ResumeSubsectionData } from '../resume-subsection/resume-subsection.component';
-import { ProjectCardComponent } from '../project-card/project-card.component';
+import { ProjectCardComponent, Project } from '../project-card/project-card.component';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
 
 @Component({
@@ -35,4 +35,16 @@ export class ExperienceSectionComponent {
   yearGroups = this.dataService.yearGroups;
   projects = this.dataService.projects;
   projectsLoading = this.dataService.projectsLoading;
+
+  // Computed project groups
+  featuredProjects = computed(() => 
+    this.projects().filter(p => p.featured)
+  );
+
+  recentProjects = computed(() => {
+    const sorted = [...this.projects()].sort(
+      (a, b) => new Date(b.last_updated).getTime() - new Date(a.last_updated).getTime()
+    );
+    return sorted.slice(0, 10);
+  });
 }

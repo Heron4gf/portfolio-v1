@@ -1,4 +1,4 @@
-import { Component, effect, inject, PLATFORM_ID, OnInit, computed } from '@angular/core';
+import { Component, inject, PLATFORM_ID, OnInit, computed } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ChatbotComponent } from './components/chatbot/chatbot.component';
 import { HeaderComponent } from './components/header/header.component';
@@ -90,14 +90,13 @@ export class App implements OnInit {
   });
 
   constructor() {
-    effect(() => {
-      if (isPlatformBrowser(this.platformId)) {
-        this.initLenis();
-      }
-    });
+    // Lenis will be initialized in ngOnInit
   }
 
   async ngOnInit() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.initLenis();
+    }
     await this.dataService.loadInitialData();
   }
 

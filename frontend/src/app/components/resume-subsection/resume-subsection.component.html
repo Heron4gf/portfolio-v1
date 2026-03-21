@@ -1,15 +1,20 @@
 <div class="resume-subsection">
   <div class="subsection-header">
-    <div class="subsection-icon" [style.background]="accentColor + '15'">
-      <mat-icon [style.color]="accentColor">{{ data.icon }}</mat-icon>
+    <div class="subsection-badge">
+      <span class="subsection-title">{{ data.title }}</span>
+      <div class="subsection-line"></div>
     </div>
-    <h3 class="subsection-title">{{ data.title }}</h3>
   </div>
 
   <div class="subsection-items">
     @for (item of data.items; track item.title) {
-      <mat-card class="timeline-card group cursor-pointer" [class.expanded]="expandedState[item.title]" (click)="toggleExpand(item.title)">
-        <div class="flex items-start gap-6 p-6">
+      <mat-card
+        class="timeline-card group cursor-pointer"
+        [class.expanded]="expandedState[item.title]"
+        (click)="toggleExpand(item.title)"
+      >
+        <div class="flex items-start gap-4 sm:gap-6 p-6">
+
           <div class="flex-shrink-0">
             <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-md bg-gray-100 flex items-center justify-center">
               @if (item.image) {
@@ -23,29 +28,43 @@
           </div>
 
           <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between gap-4">
-              <div>
+
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
+              <div class="min-w-0 flex-1">
                 <h3 class="text-xl font-semibold text-gray-800 mb-1 font-['Space_Grotesk']">
                   {{ item.title }}
                 </h3>
-                <p class="text-gray-600 font-medium">{{ item.organization }}</p>
+                <div class="sm:hidden text-xs text-gray-400 mb-1">
+                  {{ item.period }}
+                </div>
+                <p class="text-sm text-gray-500 font-medium">{{ item.organization }}</p>
               </div>
-              <div class="flex items-center gap-2 text-gray-400 text-sm">
+              <div class="hidden sm:flex items-center gap-2 text-gray-400 text-sm flex-shrink-0">
                 <mat-icon class="text-lg">calendar_today</mat-icon>
                 <span>{{ item.period }}</span>
               </div>
             </div>
 
-            <div class="flex items-start gap-4 mt-4">
-              <div class="mt-1 flex-shrink-0 transition-transform duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]" [class.rotate-90]="expandedState[item.title]">
+            <div class="relative mt-4">
+              <div
+                class="absolute -left-5 top-0.5 sm:hidden transition-transform duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
+                [class.rotate-90]="expandedState[item.title]"
+              >
                 <mat-icon class="text-gray-400 group-hover:text-gray-800">chevron_right</mat-icon>
               </div>
 
-              <div class="relative overflow-hidden transition-[max-height] duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] w-full" [style.max-height]="expandedState[item.title] ? '800px' : '4.5rem'">
-                <div class="markdown-body text-gray-600 leading-relaxed" 
-                     [innerHTML]="parseMarkdown(item.description)">
-                </div>
-                <div class="absolute bottom-0 left-0 right-0 h-12 fade-overlay pointer-events-none transition-opacity duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]" [class.opacity-0]="expandedState[item.title]"></div>
+              <div
+                class="description-wrapper relative overflow-hidden transition-[max-height] duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] w-full"
+                [style.max-height]="expandedState[item.title] ? '800px' : '4.5rem'"
+              >
+                <div
+                  class="markdown-body text-gray-600 leading-relaxed"
+                  [innerHTML]="parseMarkdown(item.description)"
+                ></div>
+                <div
+                  class="fade-overlay absolute bottom-0 left-0 right-0 h-12 pointer-events-none transition-opacity duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] sm:hidden"
+                  [class.opacity-0]="expandedState[item.title]"
+                ></div>
               </div>
             </div>
 
@@ -56,6 +75,7 @@
                 }
               </div>
             }
+
           </div>
         </div>
       </mat-card>
