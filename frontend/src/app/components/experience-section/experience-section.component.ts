@@ -6,6 +6,7 @@ import { TimelineCardComponent } from '../timeline-card/timeline-card.component'
 import { ResumeSubsectionComponent, ResumeSubsectionData } from '../resume-subsection/resume-subsection.component';
 import { ProjectCardComponent, Project } from '../project-card/project-card.component';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
+import Lenis from 'lenis';
 
 @Component({
   selector: 'app-experience-section',
@@ -25,19 +26,17 @@ export class ExperienceSectionComponent {
   dataService = inject(PortfolioDataService);
 
   @Input() resumeSubsections: () => ResumeSubsectionData[] = () => [];
+  @Input() lenis: Lenis | null = null;
 
-  // Tab state
   activeTab: 'journey' | 'resume' | 'projects' = 'journey';
 
-  // Expose service signals for template
   loading = this.dataService.loading;
   error = this.dataService.error;
   yearGroups = this.dataService.yearGroups;
   projects = this.dataService.projects;
   projectsLoading = this.dataService.projectsLoading;
 
-  // Computed project groups
-  featuredProjects = computed(() => 
+  featuredProjects = computed(() =>
     this.projects().filter(p => p.featured)
   );
 
@@ -48,22 +47,39 @@ export class ExperienceSectionComponent {
     return sorted.slice(0, 10);
   });
 
+  private scrollTo(el: Element) {
+    if (this.lenis) {
+      this.lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.2 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
   goToSection(sectionId: string) {
     this.activeTab = sectionId as 'journey' | 'resume' | 'projects';
     setTimeout(() => {
-      document.querySelector('app-experience-section')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const el = document.querySelector('app-experience-section');
+      if (el) this.scrollTo(el);
     }, 50);
   }
 
   goToCard(cardId: string) {
+    const isProject = this.projects().some(p => p.name === cardId);
+    const isJourney = this.yearGroups().some((g: any) =>
+      g.experiences.some((e: any) => e.title === cardId)
+    );
+
+    if (isProject) this.activeTab = 'projects';
+    else if (isJourney) this.activeTab = 'journey';
+    else this.activeTab = 'resume';
+
     setTimeout(() => {
       const el = document.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        this.scrollTo(el);
         el.classList.add('card-highlight');
         setTimeout(() => el.classList.remove('card-highlight'), 2000);
       }
-    }, 100);
+    }, 150);
   }
 }

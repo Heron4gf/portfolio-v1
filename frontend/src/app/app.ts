@@ -26,7 +26,7 @@ import Lenis from 'lenis';
       <main class="main-content">
         <app-header></app-header>
         <app-hero-section></app-hero-section>
-        <app-experience-section #experienceSection [resumeSubsections]="resumeSubsections"></app-experience-section>
+        <app-experience-section #experienceSection [resumeSubsections]="resumeSubsections" [lenis]="lenis"></app-experience-section>
         <app-chatbot (navigationCommand)="onNavigationCommand($event)"></app-chatbot>
       </main>
 
@@ -66,28 +66,15 @@ export class App implements OnInit {
   
   private platformId = inject(PLATFORM_ID);
   dataService = inject(PortfolioDataService);
-  private lenis: Lenis | null = null;
+  lenis: Lenis | null = null;
 
-  // Resume subsections as computed signal
   resumeSubsections = computed<ResumeSubsectionData[]>(() => {
     const data = this.dataService.resumeData();
     if (!data) return [];
     return [
-      {
-        title: 'Work Experience',
-        icon: 'work',
-        items: data.work_experience || []
-      },
-      {
-        title: 'Studies',
-        icon: 'school',
-        items: data.studies || []
-      },
-      {
-        title: 'Certifications',
-        icon: 'workspace_premium',
-        items: data.certifications || []
-      }
+      { title: 'Work Experience', icon: 'work', items: data.work_experience || [] },
+      { title: 'Studies', icon: 'school', items: data.studies || [] },
+      { title: 'Certifications', icon: 'workspace_premium', items: data.certifications || [] }
     ];
   });
 
@@ -97,10 +84,6 @@ export class App implements OnInit {
     } else if (cmd.type === 'go_to_card') {
       this.experienceSection.goToCard(cmd.payload);
     }
-  }
-
-  constructor() {
-    // Lenis will be initialized in ngOnInit
   }
 
   async ngOnInit() {

@@ -140,6 +140,13 @@
   gap: 60px;
 }
 
+.card-highlight {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
+  transition: outline 0.3s ease;
+}
+
+
 /* Loading & Error States */
 .loading-container {
   display: flex;

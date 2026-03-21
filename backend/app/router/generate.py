@@ -79,7 +79,7 @@ async def generate_ai_response(request: GenerateRequest):
             ],
             tools=TOOLS,
             tool_choice="auto",
-            max_completion_tokens=300,
+            max_completion_tokens=800,
             reasoning_effort="low"
         )
 
