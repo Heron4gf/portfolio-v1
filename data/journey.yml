@@ -8,11 +8,56 @@
   image: "/assets/icons/fhnw.jpg"
   tags: [Multi-Agent Systems, Reinforcement Learning, RAG, LLMs, Python, Research]
   description: |
-    Conducting my Bachelor thesis embedded in the KI-4-KMU research project, focused on
-    accelerating AI adoption for Swiss SMEs. Engineered a multi-agent orchestration system
-    combining Reinforcement Learning and Hybrid-RAG to automate domain-specific reasoning
-    pipelines. Working alongside FHNW researchers in a bilingual (DE/EN) environment in
-    Olten, Switzerland.
+    **KI-4-KMU Project:** Conducting my Bachelor thesis focused on accelerating AI adoption for Swiss SMEs in a bilingual (DE/EN) environment.
+    **System Engineering:** Engineered a multi-agent orchestration system combining Reinforcement Learning and Hybrid-RAG to automate domain-specific reasoning pipelines.
+    [LinkedIn Post](https://www.linkedin.com/posts/aldo-giambuzzi_ai-embeddedai-slm-activity-7435723129320009728-rv3h?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEw1xY4BhMlMPir6Vaq_7NEtA1gqFY2tWvI)
+
+- id: hackathon-macerata-2025
+  year: 2025
+  title: "Honorable Mention — Hackathon Macerata"
+  organization: "Hackathon Macerata"
+  period: "Nov 2025"
+  type: award
+  icon: emoji_events
+  image: "/assets/icons/hackathon_macerata.jpg"
+  tags: [Hackathon, AI, Urban Infrastructure, Honorable Mention]
+  description: |
+    **Project MaceData:** Designed and presented an AI-powered urban infrastructure solution to predict and manage road inaccessibility.
+    **Recognition:** Received an honorable mention for technical design and potential impact on local infrastructure.
+    ![Our Pitch](/assets/images/macedata_present.jpg)
+    ![Reward](/assets/images/macedata_reward.jpg)
+
+- id: linux-day-speaker-2025
+  year: 2025
+  title: 'Speaker — "Openwashing in the AI Era"'
+  organization: "Linux Day"
+  period: "Oct 2025"
+  type: activity
+  icon: mic
+  image: "/assets/icons/fermolug_logo.jpg"
+  tags: [Public Speaking, Open Source, AI Ethics, Linux Day]
+  description: |
+    **Public Talk:** Delivered a presentation at Italy's annual open-source community event exposing "openwashing" in AI.
+    **Key Topics:** Covered real-world case studies, licensing grey zones, and companies falsely marketing proprietary systems for regulatory advantage.
+    ![Speech](/assets/images/speech_linux_day.jpg)
+    [LinkedIn Post](https://www.linkedin.com/posts/aldo-giambuzzi_hackathon-unicam-linuxabrday-activity-7388197718055182337-w7N2?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEw1xY4BhMlMPir6Vaq_7NEtA1gqFY2tWvI)
+
+- id: unicam-organized-hackathon-ai-2025
+  year: 2025
+  title: "Lead Organizer — Hackathon in UNICAM"
+  organization: "UNICAM"
+  image: "/assets/icons/hackathon_in_unicam.jpg"
+  period: "Oct 2025"
+  type: activity
+  icon: event
+  tags: [Event Organization, Hackathon, AI Tools, Rapid Prototyping]
+  description: |
+    **Innovative Format:** Orchestrated a novel hackathon emphasizing AI-assisted development and rapid idea generation over traditional coding constraints.
+    **High Output:** Successfully guided 8 interdisciplinary teams—including participants from non-technical faculties—to deliver fully working MVPs in just 4 hours.
+    Managed also collaborations with local activities to cover all the necessary expenses
+    ![Speech](/assets/images/hackathon_speech.jpg)
+    ![Explaination](/assets/images/hackathon_explaination.jpg)
+    ![Looking at Pitches](/assets/images/hackathon_picture.jpg)
 
 - id: lead-the-future-2025
   year: 2025
@@ -25,25 +70,7 @@
   tags: [Mentorship, STEM, Leadership, Career Development]
   link: "https://leadthefuture.tech"
   description: |
-    Selected among the few Italian STEM students admitted to LeadTheFuture, an elite
-    non-profit mentorship organization with an acceptance rate below 20%. Paired with a
-    high-impact mentor from Silicon Valley, receiving one-on-one guidance on career
-    strategy, AI research, and professional growth in top-tier innovation ecosystems.
-
-- id: linux-day-speaker-2025
-  year: 2025
-  title: 'Speaker — "Openwashing in the AI Era"'
-  organization: "Linux Day"
-  period: "Oct 2025"
-  type: activity
-  icon: mic
-  image: "/assets/icons/fermolug_logo.jpg"
-  tags: [Public Speaking, Open Source, AI Ethics, Linux Day]
-  description: |
-    Delivered a public talk at Linux Day — Italy's annual open-source community event —
-    exposing the phenomenon of "openwashing" in AI: how companies falsely market proprietary
-    systems as open-source to gain trust and regulatory advantage. The talk covered
-    real-world case studies, licensing grey zones, and what true open AI should look like.
+    Selected among top 15% of 2000+ applicants for mentorship with global STEM innovators.
 
 - id: silicon-valley-2025
   year: 2025
@@ -53,41 +80,85 @@
   type: activity
   icon: flight
   image: "/assets/icons/silicon_valley_study_tour_logo.jpg"
-  tags: [Silicon Valley, Innovation, Networking, Tech Culture]
+  tags: [Silicon Valley, Networking, Study Trip]
   description: |
-    Participated in an immersive study tour through Silicon Valley, visiting leading
-    technology companies and innovation hubs. Connected with entrepreneurs, researchers,
-    and engineers shaping the future of AI and software. A defining experience that
-    broadened my perspective on product culture, startup velocity, and global tech trends.
+    Engaged with leading startups, researchers, and companies in Silicon Valley to explore innovation at its core.
+    ![Cisco](/assets/images/cisco.jpg)
+    ![Berkeley](/assets/images/berkeley.jpg)
+    ![Google](/assets/images/google.jpg)
+    ![LinkedIn](/assets/images/linkedin.jpg)
+    ![Golden Gate Bridge](/assets/images/golden_gate_bridge.jpg)
+    [LinkedIn Post](https://www.linkedin.com/posts/aldo-giambuzzi_in-the-heart-of-innovation-the-silicon-activity-7363125920028573696-tNL2?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEw1xY4BhMlMPir6Vaq_7NEtA1gqFY2tWvI)
+
+- id: smart-land-now-2025
+  year: 2025
+  title: "Project Showcase — Smart Land Now"
+  organization: "MIND Milano Innovation District"
+  period: "Jun 17, 2025"
+  type: activity
+  icon: lightbulb
+  image: "/assets/icons/smartlandnow.jpg"
+  tags: [Pitch, Public Speaking, AI, National Event]
+  description: |
+    Invited speaker at Smart Land Now and offered incubation by Le Village by Crédit Agricole.
+    Pitched our startup, XPLODE, from the success of the Hackathon Valtellina
+    ![Pitch](/assets/images/pitch_sln.jpg)
+    [LinkedIn Post](https://www.linkedin.com/posts/aldo-giambuzzi_mindmilano-hackatonvaltellina-startup-activity-7340798325358538753-p6hx?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEw1xY4BhMlMPir6Vaq_7NEtA1gqFY2tWvI)
 
 - id: hackathon-valtellina-2025
   year: 2025
-  title: "1st Place — Hackathon Valtellina & MIND Smart Land Now"
-  organization: "Hackathon Valtellina / MIND Milano"
-  period: "Jun 2025"
+  title: "1st Place — Hackathon L'AI al servizio del territorio"
+  organization: "Hackathon Valtellina"
+  period: "Jun 6-7, 2025"
   type: award
   icon: emoji_events
-  tags: [Hackathon, Streamlit, MVP, Sports Tech, 1st Place]
+  image: "/assets/icons/hackathon_valtellina.jpg"
+  tags: [Hackathon, AI, Pitching, Team Working]
   description: |
-    Won first place in a competitive innovation hackathon by designing and presenting an
-    MVP sports management platform. Built with Streamlit for rapid prototyping, the
-    solution tackled real operational challenges for sports associations in the Valtellina
-    region. Presented the MVP to a jury of industry experts and local stakeholders.
+    Won 1st place for an MVP sports management platform, awarded by a jury of Silicon Valley VCs Fabrizio Capobianco
+    [LinkedIn Post](https://www.linkedin.com/posts/le-village-by-ca-delle-alpi_6-team-6-progetti-innovativi-per-il-territorio-ugcPost-7337495826463690752-Dvri?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEw1xY4BhMlMPir6Vaq_7NEtA1gqFY2tWvI)
+    ![Coding Session](/assets/images/coding.jpg)
+    ![Preparing the Pitch](/assets/images/pitch.jpg)
+    ![Awards](/assets/images/bormio.jpg)
 
-- id: imun-staff-2024
-  year: 2024
-  title: "Technical Staff"
-  organization: "United Network Europa — IMUN Rome"
-  period: "Oct 2024 – Nov 2024"
+- id: hackathon-spring-fest-unicam-2025
+  year: 2025
+  title: "Participant - Spring Fest Hackathon UNICAM"
+  organization: "Associazione #TODO - UNICAM"
+  period: "May 2024"
   type: activity
   icon: groups
   image: "/assets/icons/united_network_europa_logo.jpg"
-  tags: [MUN, Leadership, Event Management, International Relations]
+  tags: [Coding]
   description: |
-    Returned to IMUN Rome — one of Italy's largest Model United Nations simulations —
-    as a member of the technical staff after two prior participations as a student
-    delegate. Coordinated logistical and technical aspects of the conference,
-    supporting committee sessions, delegate communications, and the overall event workflow.
+    I attended as participant of the event and created with my team a solution to database inconsistencies and AI powered categorization of tasks description for a real SME
+    [LinkedIn Post](https://www.linkedin.com/posts/aldo-giambuzzi_hackathon-unicam-ai-activity-7326250587493187584-5NRC?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEw1xY4BhMlMPir6Vaq_7NEtA1gqFY2tWvI)
+    ![Presentation](/assets/images/presentation_spring_fest.jpg)
+
+- id: staff-hackathon-hacktoberfest-unicam-2025
+  year: 2025
+  title: "Technical Staff - Hacktoberfest UNICAM"
+  organization: "Associazione #TODO - UNICAM"
+  period: "October 2025"
+  type: activity
+  icon: groups
+  image: "/assets/icons/hacktoberfest.jpg"
+  tags: [Event Management, Mentorship]
+  description: |
+    Provided assistance with the execution of the Hackathon being a Technical Mentor and part of the challenges Jury
+
+
+- id: hackathon-unicam-2024
+  year: 2024
+  title: "Participant - Hacktoberfest UNICAM"
+  organization: "Associazione #TODO - UNICAM"
+  period: "October 2024"
+  type: activity
+  icon: groups
+  image: "/assets/icons/hacktoberfest.jpg"
+  tags: [Coding]
+  description: |
+    My first participation in my University Hackathon annual events, solved few coding challenges
 
 - id: future-mobility-2023
   year: 2023
@@ -97,26 +168,26 @@
   type: award
   icon: emoji_events
   image: "/assets/icons/abu_dhabi_EEE.jpg"
-  tags: [Telemetry, Electric Vehicles, Embedded Systems, Competition, 3rd Place]
+  tags: [Telemetry, Electric Vehicles, Embedded Systems]
   description: |
-    Achieved third place in the Future Mobility Challenge by developing custom telemetry
-    software for an electric vehicle competing in the UAE Electric Vehicle Grand Prix.
-    The software collected, processed, and visualized real-time sensor data from the
-    vehicle, enabling performance analysis and live race monitoring for the engineering team.
+    Participated in the ADU Future Mobility Challenge (FMC) with my school, where I developed a telemetry software for an electric vehicle built by my teammates. 
+    We achieved third place in the competition! 
+    The challenge consisted of the Electric Vehicle Grand Prix (EVGP) for high schools and the Global Electric Vehicle Challenge (GEVC) for universities.
+    ![Future Mobility](/assets/images/fmc.jpg)
 
 - id: rowing-gold-2022
   year: 2022
   title: "Gold Medal — National Gozzo Boating Championship"
-  organization: "Italian Rowing Federation"
-  period: "Jun 2022"
+  organization: "Lega Navale Ortona"
+  period: "June 2022"
   type: award
   icon: emoji_events
   tags: [Rowing, Gold Medal, National Championship, Sports]
   description: |
-    Won a gold medal at the National Gozzo Boating Championship, competing at the
-    highest national level in traditional Italian coastal rowing. A testament to years
-    of training, team coordination, and physical discipline maintained alongside
-    academic and professional commitments.
+    Won a Gold Medal in the second National Gozzo boating competition. 
+    As part of the LNI Ortona team, I competed in the gozzo senior male category. 
+    The competition included 10 teams from Sicily, Puglia, and Abruzzo, racing in a classic 1500-meter course with three turns.
+    ![Rowing](/assets/images/gozzo.jpg)
 
 - id: imun-delegate-2022
   year: 2022
@@ -126,23 +197,50 @@
   type: award
   icon: military_tech
   image: "/assets/icons/united_network_europa_logo.jpg"
-  tags: [MUN, Public Speaking, Diplomacy, International Relations]
+  tags: [MUN, Public Speaking, Diplomacy]
   description: |
-    Received an Honourable Mention at IMUN Rome for presenting a well-researched Draft
-    Resolution in a committee session. Honed skills in international diplomacy, public
-    speaking, and negotiation by representing a country's position on geopolitical issues
-    before a diverse panel of student delegates from across Europe.
+    Participated in the IMUN (Italian Model United Nations) in Rome, where I had the opportunity to present our Draft Resolution. 
+    Received an Honourable Mention for showing particularly brilliant results after intensive training in international diplomacy English, UN history and structure, and resolution drafting techniques.
+    ![Honorable Mention](/assets/images/imun.jpg)
+
+- id: olimpiadi-informatica-2022
+  year: 2022
+  title: "Fase Territoriale - Olimpiadi Italiane di Informatica"
+  organization: "AICA - IIS Alessandro Volta - Pescara"
+  period: "Feb 2022"
+  type: award
+  icon: military_tech
+  image: "/assets/icons/oii.jpg"
+  tags: [Problem Solving]
+  description: |
+    **Diplomacy:** Received an Honourable Mention for presenting a well-researched Draft Resolution.
+    **Skills Honed:** Improved public speaking and negotiation by representing a country's geopolitical position.
+
 
 - id: rowing-coppa-2021
   year: 2021
   title: "Gold Medal — Coppa Italia di Canottaggio"
-  organization: "Italian Rowing Federation"
+  organization: "Federazione Italiana Canottaggio Sedile Fisso"
   period: "2021"
   type: award
   icon: emoji_events
+  image: "/assets/icons/ficsf.png"
   tags: [Rowing, Gold Medal, Coppa Italia, Sports]
   description: |
-    Won the Coppa Italia di Canottaggio gold medal, one of the most prestigious national
-    rowing competitions in Italy. Demonstrated exceptional athletic performance and
-    teamwork, balancing intensive sports training with the early stages of a freelance
-    software development career.
+    Earned a gold medal in the Coppa Italia di canottaggio a sedile fisso (fixed-seat rowing) held in Arolo. 
+    Representing Ortona, our team excelled in a competition that saw multiple medals for our city across different categories.
+    ![Rowing](/assets/images/rowing.jpg)
+
+- id: first-github-project
+  year: 2020
+  title: "My First GitHub project"
+  image: "/assets/icons/cheatcaptcha.jpg"
+  organization: "CheatCaptcha"
+  period: "July 2020"
+  type: award
+  icon: emoji_events
+  tags: [Coding, Open Source]
+  description: |
+    Developed my first public Minecraft Servers plugin with over 50,000 downloads, 
+    it was a basic Cheat detection system integrated seamlessly into a captcha system, 
+    to detect both bots and cheaters on log-in.
