@@ -19,6 +19,23 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
 }
 
+.markdown-body img {
+  width: 160px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: zoom-in;
+  display: inline-block;
+}
+
+.markdown-body p:has(img):not(:has(a)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+
 @media (min-width: 640px) {
   .description-wrapper {
     max-height: none !important;
