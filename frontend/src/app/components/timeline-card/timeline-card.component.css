@@ -26,7 +26,14 @@
   }
 }
 
-.timeline-card .thumbnail-wrapper {
-  width: 6rem;
-  height: 3.5rem;
+.markdown-body img.markdown-image {
+  max-width: 200px;
+  max-height: 150px;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+  transition: transform 0.2s ease;
+}
+
+.markdown-body img.markdown-image:hover {
+  transform: scale(1.02);
 }

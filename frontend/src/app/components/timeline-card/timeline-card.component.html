@@ -2,14 +2,9 @@
   <div class="flex items-start gap-4 sm:gap-6 p-6">
 
     <div class="flex-shrink-0">
-      <div class="thumbnail-wrapper rounded-2xl overflow-hidden shadow-md bg-gray-100 flex items-center justify-center">
+      <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-md bg-gray-100 flex items-center justify-center">
         @if (experience().image) {
-          <img 
-            [src]="experience().image" 
-            [alt]="experience().organization" 
-            class="w-full h-full object-cover cursor-zoom-in"
-            (click)="openLightbox($event)"
-          />
+          <img [src]="experience().image" [alt]="experience().organization" class="w-full h-full object-cover" />
         } @else {
           <div class="w-full h-full bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center">
             <mat-icon class="text-white text-2xl">{{ experience().icon || 'work' }}</mat-icon>
@@ -48,7 +43,7 @@
           class="description-wrapper relative overflow-hidden transition-[max-height] duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] w-full"
           [style.max-height]="isExpanded() ? '800px' : '4.5rem'"
         >
-          <div class="markdown-body text-gray-600 leading-relaxed" [innerHTML]="parsedDescription()"></div>
+          <div class="markdown-body text-gray-600 leading-relaxed" [innerHTML]="parsedDescription()" (openLightbox)="openLightbox($any($event).detail.src)"></div>
           <div
             class="fade-overlay absolute bottom-0 left-0 right-0 h-12 pointer-events-none transition-opacity duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] sm:hidden"
             [class.opacity-0]="isExpanded()"
@@ -68,12 +63,12 @@
 
 @if (lightboxOpen()) {
   <div 
-    class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center"
+    class="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center"
     (click)="closeLightbox()"
   >
     <img 
-      [src]="experience().image" 
-      [alt]="experience().organization"
+      [src]="lightboxImage()" 
+      alt=""
       class="max-w-[90vw] max-h-[90vh] object-contain rounded-xl shadow-2xl"
       (click)="$event.stopPropagation()"
     />

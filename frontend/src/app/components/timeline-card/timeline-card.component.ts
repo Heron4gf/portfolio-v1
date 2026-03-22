@@ -3,7 +3,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { marked } from 'marked';
+import { marked, Renderer } from 'marked';
 import { Experience } from '../../models/types';
 
 
@@ -30,18 +30,15 @@ export class TimelineCardComponent {
 
   isExpanded = signal(false);
   lightboxOpen = signal(false);
-
-  openLightbox(event: MouseEvent) {
-    event.stopPropagation();
-    this.lightboxOpen.set(true);
-  }
-
-  closeLightbox() {
-    this.lightboxOpen.set(false);
-  }
+  lightboxImage = signal('');
 
   parsedDescription = computed(() => {
-    const rawHtml = marked.parse(this.experience().description || '') as string;
+    const renderer = new Renderer();
+    renderer.image = ({ href, title, text }: { href: string; title: string | null; text: string }) => {
+      return `<img src="${href}" alt="${text}" title="${title || ''}" class="markdown-image cursor-zoom-in" onclick="this.dispatchEvent(new CustomEvent('openLightbox', {bubbles: true, detail: {src: '${href}', alt: '${text}'}}))" />`;
+    };
+    
+    const rawHtml = marked.parse(this.experience().description || '', { renderer }) as string;
     return this.sanitizer.bypassSecurityTrustHtml(rawHtml);
   });
 
@@ -51,5 +48,15 @@ export class TimelineCardComponent {
 
   toggleExpand() {
     this.isExpanded.update(expanded => !expanded);
+  }
+
+  openLightbox(src: string) {
+    this.lightboxImage.set(src);
+    this.lightboxOpen.set(true);
+  }
+
+  closeLightbox() {
+    this.lightboxOpen.set(false);
+    this.lightboxImage.set('');
   }
 }
