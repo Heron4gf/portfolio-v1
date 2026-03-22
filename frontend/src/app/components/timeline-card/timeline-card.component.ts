@@ -29,6 +29,16 @@ export class TimelineCardComponent {
   });
 
   isExpanded = signal(false);
+  lightboxOpen = signal(false);
+
+  openLightbox(event: MouseEvent) {
+    event.stopPropagation();
+    this.lightboxOpen.set(true);
+  }
+
+  closeLightbox() {
+    this.lightboxOpen.set(false);
+  }
 
   parsedDescription = computed(() => {
     const rawHtml = marked.parse(this.experience().description || '') as string;
