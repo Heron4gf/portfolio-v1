@@ -4,7 +4,6 @@ services:
     volumes:
       - ./data:/data
       - ./logs:/app/logs
-      - ./.env:/app/.env:ro
     environment:
       - BASE_URL=${BASE_URL}
       - API_KEY=${API_KEY}

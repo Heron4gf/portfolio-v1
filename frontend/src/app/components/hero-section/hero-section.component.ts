@@ -8,14 +8,18 @@ import { MatIconModule } from '@angular/material/icon';
   template: `
     <section class="hero" #hero>
       <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">
-            <span class="title-line text-gray-800">Aldo Giambuzzi</span>
-          </h1>
-          <p class="hero-description text-gray-500">
-            Builder. CS student & AI developer. <br>Pragmatic, direct, and focused on writing lean code.
-          </p>
-        </div>
+        <img 
+          src="/assets/images/profile.jpg" 
+          alt="Aldo Giambuzzi"
+          class="avatar"
+        />
+        <h1 class="hero-title">
+          <span class="title-line">Aldo Giambuzzi</span>
+        </h1>
+        <p class="hero-description">
+          Builder. CS student & AI developer.<br>
+          Pragmatic, direct, and focused on writing lean code.
+        </p>
         
         <div class="scroll-indicator" #scrollIndicator>
           <mat-icon class="bounce-arrow">keyboard_arrow_down</mat-icon>
@@ -24,9 +28,21 @@ import { MatIconModule } from '@angular/material/icon';
     </section>
   `,
   styles: [`
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 32px;
+      display: block;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      border: 1px solid #eaeaea;
+    }
+
     .hero {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 120px 24px;
@@ -35,37 +51,68 @@ import { MatIconModule } from '@angular/material/icon';
 
     .hero-content {
       text-align: center;
-      max-width: 900px;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .hero-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 24px;
+      letter-spacing: -0.02em;
     }
 
     .title-line {
       display: block;
-      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-size: clamp(3rem, 6vw, 5rem);
       line-height: 1.1;
+      color: #1a1a1a;
     }
 
     .hero-description {
-      font-size: 1.125rem;
-      max-width: 600px;
+      font-size: 1.25rem;
+      max-width: 500px;
       margin: 0 auto;
-      line-height: 1.7;
+      line-height: 1.6;
+      color: #525252;
     }
 
     .scroll-indicator {
-      margin-top: 60px;
+      margin-top: 80px;
       display: flex;
       justify-content: center;
     }
 
+    .bounce-arrow {
+      animation: bounce 2s infinite;
+      color: #a3a3a3;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+
     @media (max-width: 768px) {
       .hero {
-        padding: 100px 16px;
+        padding: 80px 16px;
+      }
+      .avatar {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 24px;
+      }
+      .hero-description {
+        font-size: 1.125rem;
       }
     }
   `]
