@@ -22,12 +22,15 @@ export class ChatbotComponent {
   isLoading = signal(false);
   response = signal<string | null>(null);
   isVisible = signal(true);
+  isInputFocused = signal(false);
   navigationCommand = output<NavigationCommand>();
   
   private lastScrollPosition = 0;
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
+    if (this.isInputFocused()) return;
+
     const currentScroll = window.scrollY || document.documentElement.scrollTop;
     
     if (currentScroll > this.lastScrollPosition && currentScroll > 50) {

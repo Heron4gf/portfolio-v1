@@ -16,6 +16,8 @@
       [(ngModel)]="queryText"
       placeholder="Ask something about me..."
       (keydown.enter)="onSend()"
+      (focus)="isInputFocused.set(true)"
+      (blur)="isInputFocused.set(false)"
     />
     <button mat-icon-button (click)="onSend()" [disabled]="!queryText.trim() || isLoading()" class="icon-btn">
       <mat-icon>send</mat-icon>
