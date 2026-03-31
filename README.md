@@ -1,291 +1,105 @@
-# AI-Powered Portfolio
+# portfolio-v1
 
-An interactive personal portfolio website featuring an AI-powered chatbot that can answer questions about the owner's professional journey, experience, and projects. The chatbot leverages LLMs with RAG (Retrieval Augmented Generation) to provide context-aware responses based on real portfolio data.
+A full-stack personal portfolio with an AI-powered chatbot that answers questions about my professional background, projects, and career journey. Live at [aldo.giambuzzi.it](https://aldo.giambuzzi.it).
 
-## 📋 Overview
+The backend exposes a FastAPI REST API with an agentic LLM pipeline — the model decides which data to retrieve via tool calls, fetches it, then generates a grounded response. The frontend is built with Angular 21 and served via NGINX inside Docker.
 
-This project is a full-stack web application consisting of:
+## How It Works
 
-- **Frontend**: Angular 21 application with a modern, responsive UI
-- **Backend**: FastAPI-based REST API with AI generation capabilities
-- **Data Layer**: YAML-based configuration for resume and journey data
-- **Containerization**: Docker Compose for both development and production environments
+The core feature is the AI chatbot. When a user submits a query, the backend runs a two-step agentic pipeline:
 
-## ✨ Features
+1. The LLM receives the user query alongside a set of tools (journey, resume, projects). It decides which tool to call based on the question.
+2. The backend resolves the tool call — loading the relevant YAML data or fetching GitHub repos — and injects the result back into the context.
+3. The LLM generates a final, grounded response using the retrieved data.
 
-- **AI Chatbot**: Ask questions about the portfolio owner's experience, projects, and career journey
-- **Dynamic Resume**: Data-driven resume section populated from YAML files
-- **Journey Timeline**: Interactive timeline showcasing professional and personal achievements
-- **GitHub Projects**: Automatic fetching and display of GitHub repositories
-- **Responsive Design**: Mobile-friendly interface with smooth animations
-- **LLM Integration**: Configurable LLM backend with OpenAI-compatible API support
+This is a lightweight RAG pattern without a vector database: the data corpus is small enough that full documents fit in context, so embedding-based retrieval would add complexity with no benefit.
 
-## 🏗️ Architecture
+The LLM client uses the OpenAI-compatible API interface, meaning you can swap in any provider (Groq, OpenRouter, a local Ollama instance, etc.) by changing `BASE_URL` and `MODEL_ID` in your `.env`.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      Docker Compose                          │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│  ┌─────────────────────┐         ┌─────────────────────┐   │
-│  │       Frontend      │         │       Backend        │   │
-│  │    (Angular + NGINX) │◄───────►│    (FastAPI)        │   │
-│  │      Port: 80        │         │      Port: 8000     │   │
-│  └─────────────────────┘         └─────────────────────┘   │
-│                                                              │
-│                                          │                   │
-│                                          ▼                   │
-│                                   ┌─────────────┐           │
-│                                   │  LLM API    │           │
-│                                   │ (Groq/etc.) │           │
-│                                   └─────────────┘           │
-└─────────────────────────────────────────────────────────────┘
-```
+## Tech Stack
 
-### Backend (FastAPI)
+**Backend:** Python, FastAPI, OpenAI Python SDK, httpx, PyYAML, Pydantic  
+**Frontend:** Angular 21, Angular Material, Tailwind CSS, GSAP, Lenis, Marked  
+**Infrastructure:** Docker, Docker Compose, NGINX
 
-- **REST API** with endpoints for:
-  - `/api/v1/generate` - AI-powered response generation
-  - `/api/v1/journey` - Career journey data
-  - `/api/v1/resume` - Resume information
-  - `/api/v1/projects` - GitHub repositories
-- **RAG System**: Combines user queries with portfolio journey data
-- **CORS Support**: Configurable origins for cross-origin requests
-- **OpenAI-compatible**: Works with Groq, OpenRouter, and other OpenAI-compatible APIs
-
-### Frontend (Angular)
-
-- **Standalone Components**: Modern Angular architecture
-- **Material Design**: UI components from Angular Material
-- **Smooth Animations**: GSAP and Lenis for scrolling effects
-- **Chat Interface**: Interactive chatbot with loading states
-- **Responsive Layout**: Tailwind CSS for styling
-
-## 📁 Project Structure
-
-```
-portfolio/
-├── docker-compose.yml          # Development Docker Compose
-├── docker-compose.prod.yml      # Production Docker Compose
-├── .env.example                 # Environment variables template
-├── backend/
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── app/
-│       ├── main.py              # FastAPI application entry
-│       ├── router/               # API route handlers
-│       │   ├── generate.py       # AI generation endpoint
-│       │   ├── journey.py        # Journey data endpoint
-│       │   ├── resume.py         # Resume data endpoint
-│       │   └── projects.py      # GitHub projects endpoint
-│       ├── models/
-│       │   └── schemas.py        # Pydantic models
-│       └── prompts/
-│           └── journey_teller.md # System prompt for AI
-├── frontend/
-│   ├── Dockerfile
-│   ├── nginx.conf
-│   ├── package.json
-│   └── src/
-│       ├── app/
-│       │   ├── components/       # Angular components
-│       │   │   ├── chatbot/      # AI chatbot component
-│       │   │   ├── header/        # Header component
-│       │   │   ├── footer/        # Footer component
-│       │   │   ├── timeline-card/ # Journey timeline card
-│       │   │   ├── project-card/  # GitHub project card
-│       │   │   └── resume-subsection/
-│       │   └── app.ts            # Main application
-│       └── environments/         # Environment configs
-└── data/
-    ├── resume.yml                # Resume data
-    └── journey.yml               # Journey/timeline data
-```
-
-## 🚀 Getting Started
+## Setup
 
 ### Prerequisites
 
-- [Docker](https://docs.docker.com/get-docker/) and Docker Compose
-- LLM API key (Groq, OpenAI, OpenRouter, etc.)
+- Docker and Docker Compose
+- An API key for any OpenAI-compatible LLM provider (Groq, OpenRouter, OpenAI, etc.)
 
-### Development Setup
+### Running Locally
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Heron4gf/portfolio-v1.git
-   cd portfolio-v1
-   ```
+```bash
+git clone https://github.com/Heron4gf/portfolio-v1.git
+cd portfolio-v1
+cp .env.example .env
+```
 
-2. **Configure environment variables**
-   ```bash
-   cp .env.example .env
-   ```
+Edit `.env` with your credentials:
 
-3. **Edit `.env`** with your API credentials:
-   ```env
-   BASE_URL="https://api.groq.com/openai/v1"
-   API_KEY="your-api-key"
-   MODEL_ID="openai/gpt-4o"
-   CORS_ORIGINS="*"
-   GITHUB_USERNAME="your_github_username"
-   ```
+```env
+BASE_URL="https://api.groq.com/openai/v1"
+API_KEY="your-api-key"
+MODEL_ID="llama-3.3-70b-versatile"
+CORS_ORIGINS="*"
+GITHUB_USERNAME="your_github_username"
+GITHUB_ACCESS_TOKEN=""
+API_URL="http://localhost:8000"
+```
 
-4. **Start development environment**
-   ```bash
-   docker compose up
-   ```
+Then start the stack:
 
-5. **Access the application**
-   - Frontend: http://localhost
-   - Backend API: http://localhost:8000
-   - API Docs: http://localhost:8000/docs
+```bash
+docker compose up
+```
+
+The frontend will be available at `http://localhost` and the backend API at `http://localhost:8000`. Interactive API docs are at `http://localhost:8000/docs`.
 
 ### Production Deployment
 
-1. **Configure production environment**
-   ```bash
-   cp .env.example .env
-   ```
-
-2. **Edit `.env`** with production values:
-   ```env
-   BASE_URL="https://api.groq.com/openai/v1"
-   API_KEY="your-production-api-key"
-   MODEL_ID="openai/gpt-4o"
-   CORS_ORIGINS="https://yourdomain.com"
-   GITHUB_USERNAME="your_github_username"
-   GITHUB_ACCESS_TOKEN="your-github-token"
-   API_URL="https://yourdomain.com"
-   ```
-
-3. **Deploy with production compose**
-   ```bash
-   docker compose -f docker-compose.prod.yml up -d
-   ```
-
-## 🔧 Environment Variables
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `BASE_URL` | LLM API base URL | `https://api.groq.com/openai/v1` |
-| `API_KEY` | LLM API key | Required |
-| `MODEL_ID` | LLM model identifier | Required |
-| `DATA_PATH` | Path to data directory | `/data` |
-| `CORS_ORIGINS` | Allowed CORS origins | `*` |
-| `API_URL` | Backend API URL | `http://localhost:8000` |
-| `GITHUB_USERNAME` | GitHub username for projects | Required |
-| `GITHUB_TOKEN` | GitHub access token (optional) | Empty |
-
-## 🌐 API Endpoints
-
-### AI Generation
-```
-POST /api/v1/generate
-Body: { "query": "string" }
-Response: { "response": "string" }
+```bash
+docker compose -f docker-compose.prod.yml up -d
 ```
 
-### Journey Data
+In production, set `CORS_ORIGINS` to your actual domain and provide a `GITHUB_ACCESS_TOKEN` to avoid hitting GitHub's unauthenticated rate limits. The GitHub token only needs read access to public repos.
+
+## Environment Variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `BASE_URL` | yes | LLM provider base URL (OpenAI-compatible) |
+| `API_KEY` | yes | LLM API key |
+| `MODEL_ID` | yes | Model identifier, e.g. `llama-3.3-70b-versatile` |
+| `DATA_PATH` | no | Path to data directory, defaults to `/data` |
+| `CORS_ORIGINS` | no | Comma-separated allowed origins, defaults to `*` |
+| `API_URL` | no | Backend URL used by the frontend, defaults to `http://localhost:8000` |
+| `GITHUB_USERNAME` | yes | GitHub username to fetch public repos from |
+| `GITHUB_ACCESS_TOKEN` | no | GitHub PAT for higher API rate limits |
+| `MAX_RETRIES` | no | LLM retry attempts on empty response, defaults to `3` |
+| `RETRY_DELAY` | no | Seconds between retries, defaults to `0.5` |
+
+## API Endpoints
+
 ```
-GET /api/v1/journey
-Response: Array of journey entries
-```
-
-### Resume Data
-```
-GET /api/v1/resume
-Response: Resume object with work, education, certifications
-```
-
-### GitHub Projects
-```
-GET /api/v1/projects
-Response: Array of repository objects with stars, commits, etc.
-```
-
-### Health Check
-```
-GET /health
-Response: { "status": "healthy" }
-```
-
-## 🛠️ Tech Stack
-
-### Backend
-- **FastAPI** - Modern Python web framework
-- **Pydantic** - Data validation
-- **httpx** - Async HTTP client
-- **PyYAML** - YAML parsing
-- **OpenAI Python** - LLM API client
-
-### Frontend
-- **Angular 21** - Frontend framework
-- **Angular Material** - UI components
-- **Tailwind CSS** - Utility-first CSS
-- **GSAP** - Animation library
-- **Lenis** - Smooth scrolling
-- **Marked** - Markdown parsing
-
-### Infrastructure
-- **Docker** - Containerization
-- **NGINX** - Frontend web server
-- **Docker Compose** - Orchestration
-
-## 📝 Data Configuration
-
-### Resume Data (`data/resume.yml`)
-```yaml
-work_experience:
-  - title: "Job Title"
-    organization: "Company"
-    period: "Jan 2020 – Present"
-    description: "Description..."
-    tags: ["Skill1", "Skill2"]
-
-studies:
-  - title: "Degree"
-    organization: "University"
-    period: "2020 – 2024"
-    description: "Description..."
-
-certifications:
-  - title: "Certification"
-    organization: "Issuer"
-    period: "2024"
-    description: "Description..."
+POST /api/v1/generate        body: { "query": string }
+GET  /api/v1/journey
+GET  /api/v1/resume
+GET  /api/v1/projects
+GET  /health
 ```
 
-### Journey Data (`data/journey.yml`)
-```yaml
-- id: unique-id
-  year: 2024
-  title: "Event Title"
-  organization: "Organization"
-  period: "Jan 2024"
-  type: experience  # experience, education, award, activity, project
-  icon: work
-  tags: ["Tag1", "Tag2"]
-  description: "Description..."
-```
+## Customizing Portfolio Data
 
-## 🔒 Security Considerations
+All content is driven by YAML files in `data/`. Editing these is all you need to update what the AI knows and what the UI shows.
 
-- Never commit `.env` files to version control
-- Use GitHub tokens for increased API rate limits
-- Configure strict CORS origins in production
-- Keep API keys in secure secret management
+**`data/resume.yml`** — work experience, studies, certifications. Each entry supports `title`, `organization`, `period`, `description`, `tags`, `link`, and `image`.
 
-## 📜 License
+**`data/journey.yml`** — chronological timeline entries. Each entry supports `id`, `year`, `title`, `organization`, `period`, `type` (one of `experience`, `education`, `award`, `activity`, `project`), `icon`, `tags`, `description`.
 
-This project is for personal portfolio use.
+**`data/projects.yml`** — auto-generated and refreshed from the GitHub API with a 1-hour TTL cache. You can manually set `featured: true` on any entry to pin it to the top of the projects section. Custom descriptions you set here are preserved across cache refreshes.
 
-## 👤 Author
+## Author
 
-**Aldo Giambuzzi**
-- GitHub: [Heron4gf](https://github.com/Heron4gf)
-- Website: Your Portfolio URL
-
----
-
-Built with ❤️ using FastAPI, Angular, and Docker
+Aldo Giambuzzi — [github.com/Heron4gf](https://github.com/Heron4gf)
