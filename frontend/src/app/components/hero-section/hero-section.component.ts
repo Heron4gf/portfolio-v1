@@ -14,11 +14,13 @@ import { MatIconModule } from '@angular/material/icon';
           class="avatar"
         />
         <h1 class="hero-title">
-          <span class="title-line">Aldo Giambuzzi</span>
+          <span class="title-line">
+            CS student & AI developer.<br>
+            Building scalable AI solutions.
+          </span>
         </h1>
         <p class="hero-description">
-          Builder. CS student & AI developer.<br>
-          Pragmatic, direct, and focused on writing lean code.
+          Aldo Giambuzzi
         </p>
         
         <div class="scroll-indicator" #scrollIndicator>
@@ -55,24 +57,27 @@ import { MatIconModule } from '@angular/material/icon';
       display: flex;
       flex-direction: column;
       align-items: center;
+      width: 100%;
     }
 
     .hero-title {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 800;
+      font-size: 1.5rem;
       margin-bottom: 24px;
       letter-spacing: -0.02em;
     }
 
     .title-line {
       display: block;
-      font-size: clamp(3rem, 6vw, 5rem);
+      font-size: clamp(2rem, 5vw + 1rem, 3rem);
       line-height: 1.1;
       color: #1a1a1a;
+      width: 100%;
     }
 
     .hero-description {
-      font-size: 1.25rem;
+      font-size: 1.6rem;
       max-width: 500px;
       margin: 0 auto;
       line-height: 1.6;
@@ -111,8 +116,17 @@ import { MatIconModule } from '@angular/material/icon';
         height: 100px;
         margin-bottom: 24px;
       }
+      .title-line {
+        font-size: clamp(1.75rem, 8vw, 2.25rem);
+      }
+      .hero-title {
+        font-size: 1.25rem;
+      }
       .hero-description {
         font-size: 1.125rem;
+      }
+      .scroll-indicator {
+        margin-top: 50px;
       }
     }
   `]

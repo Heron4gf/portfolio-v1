@@ -1,5 +1,4 @@
-<div class="chatbot-wrapper">
-  <!-- Response popup -->
+<div class="chatbot-wrapper" [class.is-hidden]="!isVisible()">
   @if (response()) {
     <div class="response-popup">
       <button class="close-btn" (click)="closePopup()">✕</button>
@@ -12,9 +11,6 @@
   }
 
   <div class="glass-search-container">
-    <!--<button mat-icon-button class="icon-btn">
-      <mat-icon>mic</mat-icon>
-    </button>-->
     <input
       type="text"
       [(ngModel)]="queryText"
