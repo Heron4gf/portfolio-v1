@@ -31,7 +31,6 @@ export class App {
   failed = signal(false);
   filter = signal<string | null>(null);
   flashId = signal<string | null>(null);
-  theme = signal<'light' | 'dark'>(document.documentElement.dataset['theme'] === 'light' ? 'light' : 'dark');
 
   private allEntries = computed(() => {
     const p = this.profile();
@@ -131,17 +130,6 @@ export class App {
         setTimeout(() => this.flashId() === id && this.flashId.set(null), 2000);
       }
     }, { injector: this.injector });
-  }
-
-  toggleTheme() {
-    const next = this.theme() === 'dark' ? 'light' : 'dark';
-    this.theme.set(next);
-    document.documentElement.dataset['theme'] = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Private mode: the choice just won't persist.
-    }
   }
 
   private scrollBehavior(): ScrollBehavior {

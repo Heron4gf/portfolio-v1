@@ -2,7 +2,7 @@
  * aldo.giambuzzi.it: minimal, one column, liquid glass on the interactive parts.
  * Colours, glass and light/dark themes come from Caustica Design tokens
  * (caustica-design/src/css/tokens, loaded before this file in angular.json).
- * Theme: html[data-theme] is set in index.html from the visitor's choice or system setting.
+ * Theme: html[data-theme] follows the device's light/dark setting (script in index.html). No toggle.
  */
 
 :root {
@@ -163,8 +163,7 @@ button:disabled {
   gap: 0.15rem;
 }
 
-.topbar-links a,
-.theme-toggle {
+.topbar-links a {
   color: var(--muted);
   text-decoration: none;
   padding: 0.3rem 0.75rem;
@@ -174,8 +173,7 @@ button:disabled {
   line-height: 1.6;
 }
 
-.topbar-links a:hover,
-.theme-toggle:hover {
+.topbar-links a:hover {
   color: var(--ink);
   background: var(--glass-surface-strong);
 }

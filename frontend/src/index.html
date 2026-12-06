@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <script>
-    // Set the theme before first paint: saved choice, else the system setting.
+    // Follow the device's light/dark setting, live. Caustica tokens are keyed on html[data-theme].
     (function () {
-      var t;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      document.documentElement.dataset.theme = t;
+      var q = matchMedia('(prefers-color-scheme: dark)');
+      var apply = function () { document.documentElement.dataset.theme = q.matches ? 'dark' : 'light'; };
+      apply();
+      q.addEventListener('change', apply);
     })();
   </script>
   <meta name="theme-color" content="#f5f8fd" media="(prefers-color-scheme: light)">

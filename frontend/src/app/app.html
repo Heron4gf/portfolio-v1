@@ -9,9 +9,6 @@
           <a [href]="l.url">{{ l.label }}</a>
         }
       }
-      <button type="button" class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="'Switch to ' + (theme() === 'dark' ? 'light' : 'dark') + ' theme'">
-        {{ theme() === 'dark' ? 'Light' : 'Dark' }}
-      </button>
     </span>
   </nav>
 
