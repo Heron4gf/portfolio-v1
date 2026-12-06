@@ -1,3 +1,27 @@
+- id: fhnw-research-assistant-2026
+  year: 2026
+  title: "Research Assistant — KI-4-KMU"
+  organization: "FHNW – University of Applied Sciences Northwestern Switzerland"
+  period: "2026 – Present"
+  type: experience
+  icon: science
+  image: "/assets/icons/fhnw.jpg"
+  tags: [Research, Multi-Agent Systems, SLM, RAG, Python]
+  description: |
+    After the thesis I stayed on the **KI-4-KMU** project as a **research assistant**, still working on helping Swiss SMEs adopt AI with small, efficient models.
+
+- id: msc-fhnw-2026
+  year: 2026
+  title: "BSc Graduate → MSc Business Information Systems"
+  organization: "Università di Camerino → FHNW"
+  period: "Oct 2026"
+  type: education
+  icon: school
+  image: "/assets/icons/fhnw.jpg"
+  tags: [Graduation, MSc, Business Information Systems]
+  description: |
+    **Graduated in Computer Science** at the University of Camerino and started the **MSc in Business Information Systems** at FHNW.
+
 - id: fhnw-thesis-2026
   year: 2026
   title: "AI Research Intern — KI-4-KMU"

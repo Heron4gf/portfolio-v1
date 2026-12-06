@@ -1,4 +1,16 @@
 work_experience:
+  - title: "Research Assistant — KI-4-KMU"
+    organization: "FHNW – University of Applied Sciences and Arts Northwestern Switzerland"
+    period: "2026 – Present"
+    image: "/assets/icons/fhnw.jpg"
+    description: >
+      Continuing the KI-4-KMU research project as a research assistant after the bachelor thesis,
+      alongside the MSc in Business Information Systems.
+      Working on multi-agent pipelines that use Small Language Models (SLMs) as cost-effective
+      alternatives to large commercial LLMs, so Swiss SMEs can adopt AI in practice.
+    tags: [AI, Agents, RAG, SLM, Research, Python]
+    link: "https://www.fhnw.ch"
+
   - title: "Thesis & Internship — KI-4-KMU"
     organization: "FHNW – University of Applied Sciences and Arts Northwestern Switzerland"
     period: "Feb 2026 – Jul 2026"
@@ -40,12 +52,22 @@ work_experience:
 
 
 studies:
+  - title: "MSc Business Information Systems"
+    organization: "FHNW – University of Applied Sciences and Arts Northwestern Switzerland"
+    period: "2026 – Present"
+    image: "/assets/icons/fhnw.jpg"
+    description: >
+      Master's degree combining information systems, business and technology management.
+      Studying alongside a research assistant role on the KI-4-KMU applied AI project.
+    tags: [Business Information Systems, Management, AI]
+    link: "https://www.fhnw.ch"
+
   - title: "BSc Computer Science & Digital Communication"
     organization: "Università di Camerino"
-    period: "Sep 2023 – Jul 2026 (expected)"
+    period: "Sep 2023 – Oct 2026"
     image: "/assets/icons/unicam.jpg"
     description: >
-      Bachelor's degree in Computer Science with a focus on digital communication and software engineering.
+      Graduated in October 2026. Bachelor's degree in Computer Science with a focus on digital communication and software engineering.
       Awarded the WELCOMEINUNICAM scholarship at the highest level upon admission with top marks.
       Led and organized talks, events and hackathons through the TODO STEM students' association.
       Selected as the top Erasmus+ candidate for thesis and internship placement at FHNW, Switzerland.
