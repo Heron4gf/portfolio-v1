@@ -2,32 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Aldo Giambuzzi - Portfolio</title>
+  <title>Aldo Giambuzzi — I make complex things simple</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script>
+    // Set the theme before first paint: saved choice, else the system setting.
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <meta name="theme-color" content="#f5f8fd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#050b16" media="(prefers-color-scheme: dark)">
 
 
   <!-- SEO basics -->
-<meta name="description" content="Aldo Giambuzzi — Computer Science graduate, MSc Business Information Systems student and AI research assistant at FHNW. Projects in AI, full-stack development and software engineering.">
+<meta name="description" content="Aldo Giambuzzi — AI developer who makes complex things simple. AI research assistant and MSc Business Information Systems student at FHNW. Working to make language models smaller and more capable.">
 <meta name="author" content="Aldo Giambuzzi">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aldo.giambuzzi.it">
 
 <!-- Open Graph (LinkedIn, WhatsApp, Discord previews) -->
-<meta property="og:title" content="Aldo Giambuzzi - Portfolio">
-<meta property="og:description" content="CS graduate, MSc student and AI research assistant at FHNW. Projects in AI, full-stack development and software engineering.">
+<meta property="og:title" content="Aldo Giambuzzi — I make complex things simple">
+<meta property="og:description" content="AI developer who makes complex things simple. Research assistant and MSc student at FHNW.">
 <meta property="og:url" content="https://aldo.giambuzzi.it">
 <meta property="og:type" content="website">
 
 <!-- Twitter/X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aldo Giambuzzi - Portfolio">
-<meta name="twitter:description" content="CS graduate, MSc student and AI research assistant at FHNW.">
+<meta name="twitter:title" content="Aldo Giambuzzi — I make complex things simple">
+<meta name="twitter:description" content="AI developer who makes complex things simple.">
 </head>
 <body>
   <app-root></app-root>

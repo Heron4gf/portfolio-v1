@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, BackgroundTasks, HTTPException
 from ..models.schemas import GenerateRequest, GenerateResponse, ToolCall
 import os
 import json
@@ -6,6 +6,7 @@ from openai import AsyncOpenAI
 from ..utils.prompt import build_index_prompt, resolve_tool_call
 from ..models.agent_tools import TOOLS
 from ..services.logger_service import logger_service
+from ..services.data_service import get_projects_needs_refresh, _refresh_projects_cache
 
 router = APIRouter(prefix="/api/v1", tags=["generation"])
 
@@ -59,7 +60,7 @@ async def _generate_with_retry(messages: list, max_tokens: int, retry_count: int
 
 
 @router.post("/generate", response_model=GenerateResponse)
-async def generate_ai_response(request: GenerateRequest):
+async def generate_ai_response(request: GenerateRequest, background_tasks: BackgroundTasks):
     if not request.query or not request.query.strip():
         raise HTTPException(
             status_code=400,
@@ -67,7 +68,11 @@ async def generate_ai_response(request: GenerateRequest):
         )
 
     retry_count = 0
-    
+
+    # Keep the GitHub repo list (used by the assistant) fresh; the page itself no longer requests it.
+    if get_projects_needs_refresh():
+        background_tasks.add_task(_refresh_projects_cache)
+
     try:
         messages = [
             {"role": "system", "content": build_index_prompt()},

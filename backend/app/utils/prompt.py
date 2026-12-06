@@ -1,5 +1,11 @@
 from pathlib import Path
-from ..services.data_service import load_journey, get_projects, load_resume
+from ..services.data_service import (
+    PROFILE_SECTIONS,
+    entries_with_skill,
+    find_entry,
+    get_projects,
+    load_profile,
+)
 import json
 
 PROMPTS_DIR = Path(__file__).parent.parent.parent / "prompts"
@@ -8,60 +14,52 @@ with open(PROMPTS_DIR / "journey_teller.md", "r", encoding="utf-8") as f:
     base_system_prompt = f.read()
 
 
+def _entry_line(entry: dict) -> str:
+    org = f" at {entry['org']}" if entry.get("org") else ""
+    return f"- {entry['id']} | {entry['title']}{org} ({entry.get('period', '')})"
+
+
 def build_index_prompt() -> str:
-    journey_entries = load_journey()
-    journey_index = "\n".join(
-        f"- {e['id']} | {e['title']} at {e['organization']} ({e['period']})"
-        for e in journey_entries
+    profile = load_profile()
+    sections = "\n\n".join(
+        f"### {section.capitalize()}\n" + "\n".join(_entry_line(e) for e in profile.get(section, []))
+        for section in PROFILE_SECTIONS
     )
-
-    project_entries = get_projects()
-    projects_index = "\n".join(
-        f"- {p['name']} | {p['name']}"
-        for p in project_entries
-    )
-
-    resume_data = load_resume() or {}
-    resume_index = "\n".join(
-        f"- {item.get('id', item.get('title', ''))} | {item.get('title', '')} at {item.get('organization', '')}"
-        for section in ["work_experience", "studies", "certifications"]
-        for item in resume_data.get(section, [])
-    )
+    skills = sorted({s for sec in PROFILE_SECTIONS for e in profile.get(sec, []) for s in e.get("skills", [])})
+    about = {k: profile.get(k) for k in ("name", "headline", "intro", "location", "email", "links", "now", "more")}
 
     return (
         f"{base_system_prompt}\n\n"
-        f"## Card IDs — use these EXACTLY with go_to_card:\n\n"
-        f"### Journey\n{journey_index}\n\n"
-        f"### Projects\n{projects_index}\n\n"
-        f"### Resume\n{resume_index}\n\n"
-        f"Always call go_to_card or go_to_section before answering questions about a specific entry. "
+        f"## About Aldo\n{json.dumps(about, ensure_ascii=False)}\n\n"
+        f"## Entry IDs — use these EXACTLY with go_to_card:\n\n{sections}\n\n"
+        f"## Skills — use these EXACTLY with filter_by_skill:\n{', '.join(skills)}\n\n"
+        f"Call a tool before answering questions about a specific entry, section or skill. "
         f"Never invent content — only answer after receiving the tool result."
     )
 
+
 def resolve_tool_call(name: str, args: dict) -> str:
     if name == "go_to_card":
-        card_id = args.get("card_id", "")
-        for entry in load_journey():
-            if entry.get("id") == card_id:
-                return json.dumps(entry, ensure_ascii=False)
-        for project in get_projects():
-            if project.get("name") == card_id:
-                return json.dumps(project, ensure_ascii=False)
-        resume_data = load_resume() or {}
-        for section in ["work_experience", "studies", "certifications"]:
-            for item in resume_data.get(section, []):
-                if item.get("id") == card_id:
-                    return json.dumps(item, ensure_ascii=False)
-        return json.dumps({"error": f"Card '{card_id}' not found."})
+        entry = find_entry(args.get("card_id", ""))
+        if entry:
+            return json.dumps(entry, ensure_ascii=False)
+        return json.dumps({"error": f"Entry '{args.get('card_id')}' not found."})
 
-    elif name == "go_to_section":
+    if name == "go_to_section":
         section_id = args.get("section_id", "")
-        if section_id == "journey":
-            return json.dumps(load_journey(), ensure_ascii=False)
-        elif section_id == "projects":
-            return json.dumps(get_projects(), ensure_ascii=False)
-        elif section_id == "resume":
-            return json.dumps(load_resume(), ensure_ascii=False)
-        return json.dumps({"error": f"Unknown section '{section_id}'."})
+        if section_id not in PROFILE_SECTIONS:
+            return json.dumps({"error": f"Unknown section '{section_id}'."})
+        result = {section_id: load_profile().get(section_id, [])}
+        if section_id == "projects":
+            # Repositories not curated on the page, so the assistant can still mention them.
+            result["other_github_repositories"] = [
+                {"name": p["name"], "url": p["url"], "description": (p.get("description") or "")[:200]}
+                for p in get_projects()
+            ]
+        return json.dumps(result, ensure_ascii=False)
+
+    if name == "filter_by_skill":
+        skill = args.get("skill", "")
+        return json.dumps({"skill": skill, "entries": entries_with_skill(skill)}, ensure_ascii=False)
 
     return json.dumps({"error": "Unknown tool."})

@@ -1,0 +1,182 @@
+@if (profile(); as p) {
+  <nav class="topbar glass" aria-label="Site">
+    <a class="topbar-name" href="#top">{{ p.name }}</a>
+    <span class="topbar-links">
+      <a class="hide-sm" href="#experience" (click)="$event.preventDefault(); jumpTo('experience')">Experience</a>
+      <a class="hide-sm" href="#projects" (click)="$event.preventDefault(); jumpTo('projects')">Projects</a>
+      @for (l of p.links; track l.url) {
+        @if (!l.url.startsWith('http')) {
+          <a [href]="l.url">{{ l.label }}</a>
+        }
+      }
+      <button type="button" class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="'Switch to ' + (theme() === 'dark' ? 'light' : 'dark') + ' theme'">
+        {{ theme() === 'dark' ? 'Light' : 'Dark' }}
+      </button>
+    </span>
+  </nav>
+
+  <main class="page" id="top">
+    <header class="intro">
+      @if (p.photo) {
+        <img class="photo" [src]="p.photo" [alt]="p.name" width="88" height="88" />
+      }
+      <div>
+        <h1 class="name">{{ p.name }}</h1>
+        <p class="headline">{{ p.headline }}</p>
+      </div>
+    </header>
+
+    <p class="lede">{{ p.intro }}</p>
+
+    <p class="contact">
+      <span>{{ p.location }}</span>
+      <a [href]="'mailto:' + p.email">{{ p.email }}</a>
+      @for (l of p.links; track l.url) {
+        <a [href]="l.url" [attr.target]="l.url.startsWith('http') ? '_blank' : null" rel="noopener">{{ l.label }}</a>
+      }
+    </p>
+
+    <section class="row" aria-labelledby="now-h">
+      <h2 id="now-h">Now</h2>
+      <ul class="now">
+        @for (line of p.now; track line) {
+          <li [innerHTML]="line | rich"></li>
+        }
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask</h2>
+      <app-ask
+        [labelFor]="labelFor"
+        [email]="p.email"
+        (jump)="jumpTo($event)"
+        (filter)="setFilter($event)"
+      />
+    </section>
+
+    <section class="row" id="filters" aria-labelledby="filter-h">
+      <h2 id="filter-h">Filter</h2>
+      <div>
+        <div class="chips" role="group" aria-label="Filter by skill">
+          @for (c of chips(); track c.name) {
+            <button
+              type="button"
+              class="chip"
+              [class.on]="isActive(c.name)"
+              [attr.aria-pressed]="isActive(c.name)"
+              (click)="setFilter(c.name)"
+            >
+              {{ c.name }} <span class="count">{{ c.count }}</span>
+            </button>
+          }
+        </div>
+        <p class="filter-status" aria-live="polite">
+          @if (filter()) {
+            {{ shownCount() === 0 ? 'Nothing here uses' : 'Showing ' + shownCount() + ' things that use' }}
+            <strong>{{ filter() }}</strong>.
+            <button type="button" class="text-button" (click)="setFilter(null)">Show everything</button>
+          } @else {
+            Pick a skill to see only the work that uses it.
+          }
+        </p>
+      </div>
+    </section>
+
+    @for (s of sections; track s) {
+      @if (visible()[s].length) {
+        <section class="row" [id]="s" tabindex="-1" [attr.aria-labelledby]="s + '-h'">
+          <h2 [id]="s + '-h'">{{ sectionLabels[s] }}</h2>
+          <ol class="entries">
+            @for (e of visible()[s]; track e.id) {
+              <ng-container *ngTemplateOutlet="entry; context: { $implicit: e }" />
+            }
+          </ol>
+          @if (s === 'projects' && !filter()) {
+            <p class="more-link"><a href="https://github.com/Heron4gf" target="_blank" rel="noopener">All my repositories on GitHub</a></p>
+          }
+        </section>
+      }
+    }
+
+    @if (!filter() && p.more.length) {
+      <section class="row" aria-labelledby="more-h">
+        <h2 id="more-h">More</h2>
+        <dl class="more">
+          @for (m of p.more; track m.label) {
+            <div>
+              <dt>{{ m.label }}</dt>
+              <dd>{{ m.value }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+    }
+
+    <footer class="footer">
+      <span>© {{ year }} {{ p.name }}</span>
+      <a [href]="'mailto:' + p.email">{{ p.email }}</a>
+      <a href="https://github.com/Heron4gf/portfolio-v1" target="_blank" rel="noopener">Source</a>
+    </footer>
+  </main>
+
+  <ng-template #entry let-e>
+    <li class="entry" [id]="e.id" tabindex="-1" [class.flash]="flashId() === e.id">
+      <div class="entry-head">
+        <h3>
+          @if (e.link) {
+            <a [href]="e.link" target="_blank" rel="noopener">{{ e.title }}<span class="ext" aria-hidden="true">↗</span></a>
+          } @else {
+            {{ e.title }}
+          }
+        </h3>
+        @if (e.period) {
+          <span class="period">{{ e.period }}</span>
+        }
+      </div>
+      @if (e.org || e.place) {
+        <p class="org">{{ e.org }}@if (e.org && e.place) { · }{{ e.place }}</p>
+      }
+      @if (e.summary) {
+        <p class="summary" [innerHTML]="e.summary | rich"></p>
+      }
+      @if (e.points?.length) {
+        <ul class="points">
+          @for (pt of e.points; track pt) {
+            <li [innerHTML]="pt | rich"></li>
+          }
+        </ul>
+      }
+      @if (e.skills?.length) {
+        <p class="tags">
+          @for (s of e.skills; track s) {
+            <button
+              type="button"
+              class="tag"
+              [class.on]="isActive(s)"
+              [attr.aria-pressed]="isActive(s)"
+              [attr.aria-label]="'Show only work that uses ' + s"
+              (click)="setFilter(s, true)"
+            >{{ s }}</button>
+          }
+        </p>
+      }
+    </li>
+  </ng-template>
+} @else if (failed()) {
+  <main class="page">
+    <h1 class="name">Aldo Giambuzzi</h1>
+    <p class="lede">This page couldn’t load just now.</p>
+    <p class="contact">
+      <button type="button" class="text-button" (click)="load()">Try again</button>
+      <a href="mailto:aldo@giambuzzi.it">aldo@giambuzzi.it</a>
+      <a href="https://www.linkedin.com/in/aldo-giambuzzi/">LinkedIn</a>
+      <a href="/assets/cv/ALDO_GIAMBUZZI_CV.pdf">CV (PDF)</a>
+    </p>
+  </main>
+} @else {
+  <main class="page" aria-busy="true">
+    <h1 class="name">Aldo Giambuzzi</h1>
+    <p class="lede muted">Loading…</p>
+  </main>
+}

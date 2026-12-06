@@ -1,0 +1,223 @@
+# Everything shown on aldo.giambuzzi.it, and everything the AI assistant knows, comes from this file.
+#
+# Text fields accept **bold**. Other Markdown is not rendered.
+# `skills` on an entry drive the filter chips: use the exact same spelling everywhere.
+# `notes` is never shown on the page; only the AI assistant reads it, for extra detail.
+
+name: "Aldo Giambuzzi"
+headline: "I make complex things simple."
+intro: >
+  AI developer prioritizing hands-on execution over theoretical thinking.
+  Working to make language models smaller and more capable.
+location: "Olten, Switzerland"
+email: "aldo@giambuzzi.it"
+photo: "/assets/images/profile.jpg"
+links:
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/aldo-giambuzzi/"
+  - label: "GitHub"
+    url: "https://github.com/Heron4gf"
+  - label: "CV (PDF)"
+    url: "/assets/cv/ALDO_GIAMBUZZI_CV.pdf"
+
+now:
+  - "**AI Research Assistant** at FHNW, building traceable cat-health AI with the Zurich startup AI-Tails."
+  - "**MSc Business Information Systems** (Data Science) at FHNW."
+
+# Chips shown in the filter row, in this order. Each one should appear in at least one entry.
+filters:
+  - Python
+  - LLMs
+  - RAG
+  - AI Agents
+  - Small Language Models
+  - Knowledge Graphs
+  - FastAPI
+  - Docker
+  - Java
+
+experience:
+  - id: ai-tails
+    title: "AI Research Assistant (part-time)"
+    org: "FHNW × AI-Tails"
+    place: "Olten, Switzerland"
+    period: "Oct 2026 – Feb 2027"
+    points:
+      - "Turn research into features the startup can ship, planning the work around AI-Tails' business priorities and deadlines."
+      - "Make cat-health predictions traceable by building **knowledge graphs** that let **agentic AI** observe and reason over the answers of **computer vision** models."
+      - "Work around scarce, biased and unlabelled veterinary data by training and evaluating the vision pipeline on **synthetic data** in Azure."
+    skills: [Knowledge Graphs, AI Agents, Computer Vision, Azure, Python]
+    notes: >
+      AI-Tails is a Zurich-based startup. The role is a part-time research assistant position at FHNW,
+      held alongside the MSc in Business Information Systems.
+
+  - id: ki-4-kmu
+    title: "AI Research Intern (BSc thesis)"
+    org: "FHNW, KI-4-KMU project"
+    place: "Olten, Switzerland"
+    period: "Feb 2026 – Jul 2026"
+    points:
+      - "Improved domain retrieval accuracy by **~30%** on an internal benchmark with a **Hybrid-RAG** platform (vector database + knowledge graph), built with industry partner Axians in a project backed by Swisscom."
+      - "Let SMEs run AI on their own hardware at lower cost and latency by replacing large models with compact **Small Language Models**."
+      - "Shipped ingestion and retrieval as **Docker** microservices built with FastAPI, for reproducible deployments."
+    skills: [RAG, Knowledge Graphs, Small Language Models, LLMs, Python, FastAPI, Docker]
+    link: "https://www.linkedin.com/posts/aldo-giambuzzi_ai-embeddedai-slm-activity-7435723129320009728-rv3h"
+    notes: >
+      One of Aldo's biggest projects. KI-4-KMU helps Swiss SMEs adopt AI. It combined multi-agent orchestration,
+      reinforcement learning and Hybrid-RAG so that small language models could replace large commercial LLMs.
+      It was his bachelor thesis, done as an Erasmus+ internship at FHNW, where he was the top candidate from Camerino.
+
+  - id: unicam-developer
+    title: "Software Developer (part-time)"
+    org: "University of Camerino"
+    place: "Camerino, Italy"
+    period: "Apr 2025 – Sep 2025"
+    points:
+      - "Digitised **university–company agreements** with workflow tools built on SharePoint, PowerApps and Power Automate."
+    skills: [PowerApps, SharePoint]
+
+  - id: fiverr
+    title: "Freelance Full Stack Developer"
+    org: "Fiverr"
+    place: "Remote"
+    period: "2021 – 2023"
+    points:
+      - "Delivered automations and custom **Java** backends to **50+ clients**, owning each project from requirements to deployment."
+      - "Built a networking solution that scaled to **50,000+ concurrent players** by working at datagram-packet level."
+    skills: [Java, SQL]
+    notes: >
+      Started freelancing as a teenager. Products ran on 500+ Minecraft game servers worldwide.
+
+projects:
+  - id: parameter-golf
+    title: "OpenAI Parameter Golf"
+    period: "2026"
+    summary: "Submission on **masked text diffusion** for a 16 MB small language model, trained on 8×H100 GPUs."
+    skills: [Small Language Models, Python]
+
+  - id: ai-slides
+    title: "ai-slides"
+    period: "2026"
+    summary: "Turns any topic into a finished slide deck: web research, images, structure and layout in four LLM steps."
+    skills: [LLMs, AI Agents, Python]
+    link: "https://github.com/Heron4gf/ai-slides"
+
+  - id: flashcards-api
+    title: "FlashcardsAPI"
+    period: "2026"
+    summary: "Upload a document, get flashcards: conversion, semantic chunking and LLM generation as Docker microservices."
+    skills: [LLMs, FastAPI, Docker, Python]
+    link: "https://github.com/Heron4gf/FlashcardsAPI"
+    notes: >
+      Backend with FastAPI, PostgreSQL, Firebase auth and Nginx rate limiting. There is a separate Angular frontend
+      (FlashcardsFrontend) and generator service (AIflashcardsGenerator).
+
+  - id: voice-clone-rt
+    title: "voice-clone-rt"
+    period: "2026"
+    summary: "Real-time zero-shot voice cloning API on Qwen3-TTS, streaming audio with GPU support."
+    skills: [FastAPI, Docker, Python]
+    link: "https://github.com/Heron4gf/voice-clone-rt"
+
+  - id: video-factchecker
+    title: "video-factchecker"
+    period: "2025"
+    summary: "Pulls claims out of a video and checks each one with an LLM, returning sources."
+    skills: [LLMs, AI Agents, Python]
+    link: "https://github.com/Heron4gf/video-factchecker"
+
+  - id: rag-notes
+    title: "rag-notes"
+    period: "2025"
+    summary: "Offline note app with semantic search over a local vector database. Nothing leaves your machine."
+    skills: [RAG, Python]
+    link: "https://github.com/Heron4gf/rag-notes"
+
+  - id: cheatcaptcha
+    title: "CheatCaptcha"
+    period: "2020"
+    summary: "My first open-source project: a Minecraft anti-cheat and captcha plugin with **50,000+ downloads**."
+    skills: [Java]
+    notes: >
+      What began as a hobby became a multi-year run of plugins deployed on thousands of servers.
+
+highlights:
+  - id: hackathon-macerata
+    title: "Hackathon Macerata, honourable mention"
+    period: "Nov 2025"
+    summary: "MaceData: AI that maps accessible routes for people with reduced mobility."
+    skills: [LLMs]
+    notes: >
+      The idea came when the team tried to reach a café 100 metres away with a standard map and got blocked by stairs.
+
+  - id: linux-day
+    title: "Speaker at Linux Day 2025"
+    period: "Oct 2025"
+    summary: "Talk on **openwashing** in AI, at Italy's national open-source event. Also ran a hackathon: 50 people, 7 AI MVPs in 4 hours."
+    link: "https://www.linkedin.com/posts/fermolug_fermolug-ils-linux-activity-7383841780674314240-BV_h"
+    notes: >
+      While picking models for an LLM training workshop he noticed most popular "open" models are not truly open source,
+      and turned the session into a talk about that.
+
+  - id: lead-the-future
+    title: "Lead The Future mentorship"
+    period: "Sep 2025"
+    summary: "Selected among the top 15% of 2,000+ STEM applicants."
+    link: "https://leadthefuture.tech"
+
+  - id: hackathon-valtellina
+    title: "Hackathon Valtellina, 1st place"
+    period: "Jun 2025"
+    summary: "AI sports-management MVP judged by Silicon Valley VCs. Won an incubation offer from Le Village by Crédit Agricole and pitched at MIND Milano."
+    skills: [LLMs]
+    link: "https://www.linkedin.com/posts/aldo-giambuzzi_mindmilano-hackatonvaltellina-startup-activity-7340798325358538753-p6hx"
+    notes: >
+      The product was called XPLODE. After an 8-hour trip to Sondrio, the team coded until 3 AM.
+
+  - id: uae-ev-grand-prix
+    title: "UAE Electric Vehicle Grand Prix, 3rd place"
+    period: "Mar 2023"
+    summary: "Built the team's live telemetry software for race strategy, still used by the school. Selected among the top 10% of students."
+    skills: [Java]
+    notes: >
+      Held in Abu Dhabi as the Future Mobility Challenge by Global EEE, against schools from around the world.
+
+  - id: imun
+    title: "IMUN Rome, honourable mention"
+    period: "Jan 2022"
+    summary: "Model United Nations: presented a draft resolution to 1,000+ people."
+
+education:
+  - id: msc-fhnw
+    title: "MSc Business Information Systems, Data Science"
+    org: "FHNW"
+    place: "Olten, Switzerland"
+    period: "2026 – now"
+    notes: >
+      Chosen to grow from engineering towards management and client-facing roles such as Forward Deployed AI Engineer.
+
+  - id: bsc-unicam
+    title: "BSc Computer Science for Digital Communication"
+    org: "University of Camerino"
+    place: "Camerino, Italy"
+    period: "Sep 2023 – Oct 2026"
+    summary: "Final grade 104/110. Merit scholarship at the maximum level; top candidate for the Erasmus+ thesis internship at FHNW."
+    notes: >
+      Camerino is ranked the #1 small university in Italy (CENSIS). Aldo was an active member of the #TODO
+      computer science students' association, going from hackathon participant to mentor and jury member.
+
+  - id: diploma
+    title: "Technical Diploma"
+    org: "IIS Luigi di Savoia"
+    place: "Chieti, Italy"
+    period: "2018 – 2023"
+    summary: "Final grade 100/100. Elected student representative of the largest school in the province."
+
+# Short label/value rows at the bottom of the page.
+more:
+  - label: "Languages"
+    value: "Italian (native), English (C1, Cambridge), German (A2, learning B1), French (A2)"
+  - label: "Training"
+    value: "McKinsey.org Forward Program (2025), SERICS Entrepreneurship Course (2026), Hugging Face AI Agents Course (2025)"
+  - label: "Also"
+    value: "Gold medals in fixed-seat rowing (Coppa Italia, national championship), 2021 – 2022"

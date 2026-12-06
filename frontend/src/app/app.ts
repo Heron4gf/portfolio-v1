@@ -1,108 +1,150 @@
-import { Component, inject, PLATFORM_ID, OnInit, AfterViewInit, computed, ViewChild } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { ChatbotComponent } from './components/chatbot/chatbot.component';
-import { HeaderComponent } from './components/header/header.component';
-import { FooterComponent } from './components/footer/footer.component';
-import { HeroSectionComponent } from './components/hero-section/hero-section.component';
-import { ExperienceSectionComponent } from './components/experience-section/experience-section.component';
-import { PortfolioDataService } from './services/portfolio-data.service';
-import { ResumeSubsectionData, NavigationCommand } from './models/types';
-import Lenis from 'lenis';
+import { Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { NgTemplateOutlet } from '@angular/common';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../environments/environment';
+import { AskComponent } from './ask.component';
+import { RichPipe } from './rich.pipe';
+import { Entry, Profile, SECTIONS, SectionId } from './types';
+
+const SECTION_LABELS: Record<SectionId, string> = {
+  experience: 'Experience',
+  projects: 'Projects',
+  highlights: 'Highlights',
+  education: 'Education',
+};
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [
-    ChatbotComponent,
-    HeaderComponent,
-    FooterComponent,
-    HeroSectionComponent,
-    ExperienceSectionComponent
-  ],
-  template: `
-    <div class="portfolio-container">
-      <div class="fixed-background"></div>
-      
-      <main class="main-content">
-        <app-header></app-header>
-        <app-hero-section></app-hero-section>
-        <app-experience-section #experienceSection [resumeSubsections]="resumeSubsections" [lenis]="lenis"></app-experience-section>
-        <app-chatbot (navigationCommand)="onNavigationCommand($event)"></app-chatbot>
-      </main>
-
-      <app-footer></app-footer>
-    </div>
-  `,
-  styles: [`
-    :host {
-      display: block;
-      min-height: 100vh;
-    }
-
-    .fixed-background {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f1f3f4 100%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .portfolio-container {
-      min-height: 100vh;
-      background: #f8f9fa;
-    }
-
-    .main-content {
-      position: relative;
-      padding-bottom: 40px;
-    }
-  `]
+  imports: [AskComponent, RichPipe, NgTemplateOutlet],
+  templateUrl: './app.html',
 })
-export class App implements OnInit, AfterViewInit {
-  @ViewChild('experienceSection') experienceSection!: ExperienceSectionComponent;
-  
-  private platformId = inject(PLATFORM_ID);
-  dataService = inject(PortfolioDataService);
-  lenis: Lenis | null = null;
+export class App {
+  private http = inject(HttpClient);
+  private injector = inject(Injector);
 
-  resumeSubsections = computed<ResumeSubsectionData[]>(() => {
-    const data = this.dataService.resumeData();
-    if (!data) return [];
-    return [
-      { title: 'Work Experience', icon: 'work', items: data.work_experience || [] },
-      { title: 'Studies', icon: 'school', items: data.studies || [] },
-      { title: 'Certifications', icon: 'workspace_premium', items: data.certifications || [] }
-    ];
+  readonly sections = SECTIONS;
+  readonly sectionLabels = SECTION_LABELS;
+  readonly year = new Date().getFullYear();
+
+  profile = signal<Profile | null>(null);
+  failed = signal(false);
+  filter = signal<string | null>(null);
+  flashId = signal<string | null>(null);
+  theme = signal<'light' | 'dark'>(document.documentElement.dataset['theme'] === 'light' ? 'light' : 'dark');
+
+  private allEntries = computed(() => {
+    const p = this.profile();
+    return p ? SECTIONS.flatMap((s) => p[s] ?? []) : [];
   });
 
-  onNavigationCommand(cmd: NavigationCommand) {
-    if (cmd.type === 'go_to_section') {
-      this.experienceSection.goToSection(cmd.payload);
-    } else if (cmd.type === 'go_to_card') {
-      this.experienceSection.goToCard(cmd.payload);
+  /** Every skill used on the page, keyed by lower case, with its display spelling and count. */
+  private skillIndex = computed(() => {
+    const index = new Map<string, { name: string; count: number }>();
+    for (const e of this.allEntries()) {
+      for (const s of e.skills ?? []) {
+        const key = s.toLowerCase();
+        const hit = index.get(key);
+        if (hit) hit.count++;
+        else index.set(key, { name: s, count: 1 });
+      }
+    }
+    return index;
+  });
+
+  chips = computed(() => {
+    const index = this.skillIndex();
+    const names = [...(this.profile()?.filters ?? [])];
+    const active = this.filter();
+    if (active && !names.some((n) => n.toLowerCase() === active.toLowerCase())) names.push(active);
+    return names.map((n) => ({ name: index.get(n.toLowerCase())?.name ?? n, count: index.get(n.toLowerCase())?.count ?? 0 }));
+  });
+
+  visible = computed(() => {
+    const p = this.profile();
+    const result = {} as Record<SectionId, Entry[]>;
+    for (const s of SECTIONS) result[s] = (p?.[s] ?? []).filter((e) => this.matches(e));
+    return result;
+  });
+
+  shownCount = computed(() => SECTIONS.reduce((n, s) => n + this.visible()[s].length, 0));
+
+  /** Passed to the assistant so it can label its "Jump to" links. */
+  labelFor = (id: string): string | null => {
+    if ((SECTIONS as readonly string[]).includes(id)) return SECTION_LABELS[id as SectionId];
+    return this.allEntries().find((e) => e.id === id)?.title ?? null;
+  };
+
+  constructor() {
+    const fromUrl = new URLSearchParams(location.search).get('skill');
+    if (fromUrl) this.filter.set(fromUrl);
+    this.load();
+  }
+
+  async load() {
+    this.failed.set(false);
+    try {
+      this.profile.set(await firstValueFrom(this.http.get<Profile>(`${environment.apiUrl}/profile`)));
+    } catch {
+      this.failed.set(true);
     }
   }
 
-  async ngOnInit() {
-    await this.dataService.loadInitialData();
+  isActive(skill: string) {
+    return this.filter()?.toLowerCase() === skill.toLowerCase();
   }
 
-  ngAfterViewInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.initLenis();
+  matches(e: Entry) {
+    const f = this.filter();
+    return !f || (e.skills ?? []).some((s) => s.toLowerCase() === f.toLowerCase());
+  }
+
+  setFilter(skill: string | null, scrollToFilters = false) {
+    const display = skill ? (this.skillIndex().get(skill.toLowerCase())?.name ?? skill) : null;
+    this.filter.set(display && !this.isActive(display) ? display : null);
+
+    const url = new URL(location.href);
+    if (this.filter()) url.searchParams.set('skill', this.filter()!);
+    else url.searchParams.delete('skill');
+    history.replaceState(null, '', url);
+
+    if (scrollToFilters) {
+      afterNextRender(() => {
+        const bar = document.getElementById('filters');
+        if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ behavior: this.scrollBehavior() });
+      }, { injector: this.injector });
     }
   }
-  private initLenis() {
-    this.lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      smoothWheel: true,
-    });
-    const raf = (time: number) => { this.lenis?.raf(time); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
+
+  jumpTo(id: string) {
+    const entry = this.allEntries().find((e) => e.id === id);
+    const isSection = (SECTIONS as readonly string[]).includes(id);
+    if ((entry && !this.matches(entry)) || (isSection && this.filter())) this.setFilter(null);
+
+    afterNextRender(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: this.scrollBehavior(), block: isSection ? 'start' : 'center' });
+      el.focus({ preventScroll: true });
+      if (entry) {
+        this.flashId.set(id);
+        setTimeout(() => this.flashId() === id && this.flashId.set(null), 2000);
+      }
+    }, { injector: this.injector });
+  }
+
+  toggleTheme() {
+    const next = this.theme() === 'dark' ? 'light' : 'dark';
+    this.theme.set(next);
+    document.documentElement.dataset['theme'] = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Private mode: the choice just won't persist.
+    }
+  }
+
+  private scrollBehavior(): ScrollBehavior {
+    return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   }
 }

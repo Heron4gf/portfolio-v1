@@ -25,7 +25,8 @@
               }
             ],
             "styles": [
-              "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+              "node_modules/caustica-design/src/css/tokens/primitives.css",
+              "node_modules/caustica-design/src/css/tokens/semantic.css",
               "src/styles.css"
             ]
           },

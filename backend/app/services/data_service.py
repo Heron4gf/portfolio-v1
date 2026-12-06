@@ -10,38 +10,59 @@ import re
 
 DATA_PATH = Path(os.getenv("DATA_PATH", Path(__file__).parents[2] / "data"))
 
-# Cache for journey and resume data (rarely changes)
-_journey_cache: Optional[list] = None
-_resume_cache: Optional[dict] = None
+# Profile cache, reloaded whenever profile.yml changes on disk
+_profile_cache: Optional[dict] = None
+_profile_mtime: float = 0
 
 # Cache for projects with TTL
 _projects_cache: Optional[list] = None
 _projects_cache_timestamp: float = 0
 _PROJECTS_CACHE_TTL = 3600
 
-
-def load_journey() -> list[dict]:
-    """Load journey data from YAML file."""
-    global _journey_cache
-    if _journey_cache is not None:
-        return _journey_cache
-    
-    journey_path = DATA_PATH / "journey.yml"
-    with open(journey_path, "r", encoding="utf-8") as f:
-        _journey_cache = yaml.safe_load(f) or []
-    return _journey_cache
+PROFILE_SECTIONS = ["experience", "projects", "highlights", "education"]
 
 
-def load_resume() -> dict:
-    """Load resume data from YAML file."""
-    global _resume_cache
-    if _resume_cache is not None:
-        return _resume_cache
-    
-    resume_path = DATA_PATH / "resume.yml"
-    with open(resume_path, "r", encoding="utf-8") as f:
-        _resume_cache = yaml.safe_load(f) or {}
-    return _resume_cache
+def load_profile() -> dict:
+    """Load profile.yml, the single source for the page and the AI assistant."""
+    global _profile_cache, _profile_mtime
+    profile_path = DATA_PATH / "profile.yml"
+    mtime = os.path.getmtime(profile_path)
+    if _profile_cache is None or mtime != _profile_mtime:
+        with open(profile_path, "r", encoding="utf-8") as f:
+            _profile_cache = yaml.safe_load(f) or {}
+        _profile_mtime = mtime
+    return _profile_cache
+
+
+def public_profile() -> dict:
+    """Profile as served to the browser: `notes` are for the AI assistant only."""
+    profile = dict(load_profile())
+    for section in PROFILE_SECTIONS:
+        profile[section] = [
+            {k: v for k, v in entry.items() if k != "notes"}
+            for entry in profile.get(section, [])
+        ]
+    return profile
+
+
+def find_entry(entry_id: str) -> Optional[dict]:
+    profile = load_profile()
+    for section in PROFILE_SECTIONS:
+        for entry in profile.get(section, []):
+            if entry.get("id") == entry_id:
+                return {"section": section, **entry}
+    return None
+
+
+def entries_with_skill(skill: str) -> list[dict]:
+    profile = load_profile()
+    wanted = skill.strip().lower()
+    return [
+        {"section": section, **entry}
+        for section in PROFILE_SECTIONS
+        for entry in profile.get(section, [])
+        if any(s.lower() == wanted for s in entry.get("skills", []))
+    ]
 
 
 # GitHub API helpers

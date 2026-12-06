@@ -1,9 +1,9 @@
-"""Services package for shared backend functionality."""
-from .data_service import load_journey, load_resume, get_projects, get_projects_needs_refresh
+"""Services package."""
+from .data_service import load_profile, public_profile, get_projects, get_projects_needs_refresh
 
 __all__ = [
-    "load_journey",
-    "load_resume", 
+    "load_profile",
+    "public_profile",
     "get_projects",
     "get_projects_needs_refresh",
 ]

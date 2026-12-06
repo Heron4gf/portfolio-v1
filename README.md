@@ -1,6 +1,6 @@
 # portfolio-v1
 
-A full-stack personal portfolio with an AI-powered chatbot that answers questions about my professional background, projects, and career journey. Live at [aldo.giambuzzi.it](https://aldo.giambuzzi.it).
+A minimal, one-page personal portfolio with an AI assistant that answers questions about my work, and skill chips that filter the page to the work that uses each skill. Live at [aldo.giambuzzi.it](https://aldo.giambuzzi.it).
 
 The backend exposes a FastAPI REST API with an agentic LLM pipeline — the model decides which data to retrieve via tool calls, fetches it, then generates a grounded response. The frontend is built with Angular 21 and served via NGINX inside Docker.
 
@@ -8,9 +8,9 @@ The backend exposes a FastAPI REST API with an agentic LLM pipeline — the mode
 
 The core feature is the AI chatbot. When a user submits a query, the backend runs a two-step agentic pipeline:
 
-1. The LLM receives the user query alongside a set of tools (journey, resume, projects). It decides which tool to call based on the question.
-2. The backend resolves the tool call — loading the relevant YAML data or fetching GitHub repos — and injects the result back into the context.
-3. The LLM generates a final, grounded response using the retrieved data.
+1. The LLM receives the user query, an index of every entry on the page, and three tools: `go_to_section`, `go_to_card` and `filter_by_skill`.
+2. The backend resolves the tool call from `data/profile.yml` (plus the GitHub repo list for projects) and injects the result back into the context.
+3. The LLM generates a final, grounded response. The page shows "Jump to" links for the entries it opened, and applies the skill filter if it used one.
 
 This is a lightweight RAG pattern without a vector database: the data corpus is small enough that full documents fit in context, so embedding-based retrieval would add complexity with no benefit.
 
@@ -19,7 +19,7 @@ The LLM client uses the OpenAI-compatible API interface, meaning you can swap in
 ## Tech Stack
 
 **Backend:** Python, FastAPI, OpenAI Python SDK, httpx, PyYAML, Pydantic  
-**Frontend:** Angular 21, Angular Material, Tailwind CSS, GSAP, Lenis, Marked  
+**Frontend:** Angular 21, plain CSS on [Caustica Design](https://caustica-design.com) tokens (glass, colour, light/dark)  
 **Infrastructure:** Docker, Docker Compose, NGINX
 
 ## Setup
@@ -84,21 +84,25 @@ In production, set `CORS_ORIGINS` to your actual domain and provide a `GITHUB_AC
 
 ```
 POST /api/v1/generate        body: { "query": string }
-GET  /api/v1/journey
-GET  /api/v1/resume
+GET  /api/v1/profile
 GET  /api/v1/projects
 GET  /health
 ```
 
 ## Customizing Portfolio Data
 
-All content is driven by YAML files in `data/`. Editing these is all you need to update what the AI knows and what the UI shows.
+All page content lives in one file: **`data/profile.yml`**. Edit it and the page and the AI assistant both update; the backend reloads it when the file changes.
 
-**`data/resume.yml`** — work experience, studies, certifications. Each entry supports `title`, `organization`, `period`, `description`, `tags`, `link`, and `image`.
+- `name`, `headline`, `intro`, `location`, `email`, `links`, `now`: the top of the page.
+- `filters`: the skill chips, in order.
+- `experience`, `projects`, `highlights`, `education`: lists of entries with `id`, `title`, `org`, `place`, `period`, `summary` or `points`, `skills` and `link`. Text accepts `**bold**`.
+- `skills` on an entry drive the filter: use the same spelling everywhere.
+- `notes` on an entry are never shown on the page; only the AI assistant reads them.
+- `more`: short label/value rows at the bottom (languages, training).
 
-**`data/journey.yml`** — chronological timeline entries. Each entry supports `id`, `year`, `title`, `organization`, `period`, `type` (one of `experience`, `education`, `award`, `activity`, `project`), `icon`, `tags`, `description`.
+**`data/projects.yml`** is refreshed from the GitHub API at most once an hour, triggered by assistant questions or `/api/v1/projects`. The page doesn't show it; the assistant uses it to mention repositories that aren't on the page.
 
-**`data/projects.yml`** — auto-generated and refreshed from the GitHub API with a 1-hour TTL cache. You can manually set `featured: true` on any entry to pin it to the top of the projects section. Custom descriptions you set here are preserved across cache refreshes.
+The downloadable CV is `frontend/public/assets/cv/ALDO_GIAMBUZZI_CV.pdf`.
 
 ## Author
 
